@@ -1,4 +1,9 @@
-Blueflood uses Maven as the build system. To create a 
+Blueflood uses Maven as the build system with the following compile dependency (private note
+* thrift 0.9 available (/usr/bin)  
+
+Run the following command to create a new package
+
+"mvn assembly:assembly
 
 Blueflood does not run integration test by default due to the dependency on the environment like Cassandra. When you have the environment set up (to be documented), you can run the integration test with command
 
