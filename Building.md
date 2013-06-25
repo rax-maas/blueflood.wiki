@@ -1,6 +1,6 @@
 # Dependencies
 Blueflood uses Maven as the build system with the following compile dependency (private note
-* thrift 0.9 available (/usr/bin)  
+* thrift 0.9 available at /usr/bin: http://thrift.apache.org/docs/install/
 * Installing to local repository: (in lib directory studyblue:metrics-statsd:jar:2.1.3.0)
 
 > mvn install:install-file -DgroupId=studyblue -DartifactId=metrics-statsd -Dversion=2.1.3.0 -Dpackaging=jar -Dfile=lib/metrics-statsd-2.1.3.0-fixed.jar
