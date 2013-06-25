@@ -42,7 +42,7 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
 
 ## Links to other stuff
 
- * [Building]
+ * [Building](https://github.com/racker/blueflood/wiki/Building)
  * 10 minute guide
  * Configuration/Tuning
  * Monitoring / JMX
