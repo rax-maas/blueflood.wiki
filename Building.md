@@ -1,11 +1,16 @@
+# Dependencies
 Blueflood uses Maven as the build system with the following compile dependency (private note
 * thrift 0.9 available (/usr/bin)  
 * Installing to local repository: (in lib directory studyblue:metrics-statsd:jar:2.1.3.0)
 
+> mvn install:install-file -DgroupId=studyblue -DartifactId=metrics-statsd -Dversion=2.1.3.0 -Dpackaging=jar -Dfile=lib/metrics-statsd-2.1.3.0-fixed.jar
+
+# Build Package
 Run the following command to create a new package
 
 "mvn assembly:assembly
 
 Blueflood does not run integration test by default due to the dependency on the environment like Cassandra. When you have the environment set up (to be documented), you can run the integration test with command
 
+# Test
 "mvn integration-test -P ele,integration-test"
