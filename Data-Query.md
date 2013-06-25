@@ -20,7 +20,7 @@ The majority of the query is composed of one or many series of data, each series
 >
 > }
 
-In the case where there is no data for the given metrics during the time period, the numPoints will be set to 0, e.g.
+**To-do: ** In the case where there is no data for the given metrics during the time period, the numPoints will be set to 0, e.g. 
 > ...
 > { "numPoints": 0, "average": null, "timestamp": 1372112100000 },
 > ...
