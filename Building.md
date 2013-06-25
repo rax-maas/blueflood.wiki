@@ -11,7 +11,9 @@ Blueflood uses Maven as the build system with the following compile dependency (
 # Build Package
 Run the following command to create a new package
 
-"mvn assembly:assembly
+"mvn assembly:assembly"
+
+This will run the unit tests, generate test report (under target/surefire-reports) and code coverage report (under target/site/cobertura), and latest blueflood snapshot (under target).
 
 Blueflood does not run integration test by default due to the dependency on the environment like Cassandra. When you have the environment set up (to be documented), you can run the integration test with command
 
