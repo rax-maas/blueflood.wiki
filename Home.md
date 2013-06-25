@@ -31,7 +31,7 @@ Rollups process full-resolution data into coarser granularies of 5 minutes, 20 m
 
 Blueflood offers a flexible query model so that you get the right data you need for your specific use case.
 
-See [Data Query](Data-Query) for details
+See [Data Query](wiki/Data-Query) for details
 
 ## What Blueflood Does Not Do
 
@@ -44,7 +44,7 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
 
 ## Links to other stuff
 
- * [Building](Building)
+ * [Building](wiki/Building)
  * 10 minute guide
  * Configuration/Tuning
  * Monitoring / JMX
