@@ -31,6 +31,8 @@ Rollups process full-resolution data into coarser granularies of 5 minutes, 20 m
 
 Blueflood offers a flexible query model so that you get the right data you need for your specific use case.
 
+See [Data Query] for details
+
 ## What Blueflood Does Not Do
 
 ### Blueflood is not a data warehouse or ETL system
