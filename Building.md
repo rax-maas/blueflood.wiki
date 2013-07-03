@@ -4,7 +4,7 @@ Blueflood uses Maven as the build system with the following compile dependency
   * Download (http://thrift.apache.org/download/)
   * Prepare environment (http://thrift.apache.org/docs/install/)
   * Compile and install (http://thrift.apache.org/docs/BuildingFromSource/)
-* Installing to local repository: (in lib directory studyblue:metrics-statsd:jar:2.1.3.0)
+* Installing metrics statsd to local repository because it is not yet available at Maven Central: (To do that, install the jar in lib directory: studyblue:metrics-statsd:jar:2.1.3.0 with the following command)
 
 > mvn install:install-file -DgroupId=studyblue -DartifactId=metrics-statsd -Dversion=2.1.3.0 -Dpackaging=jar -Dfile=lib/metrics-statsd-2.1.3.0-fixed.jar
 
