@@ -1,6 +1,6 @@
 # Dependencies
-Blueflood uses Maven as the build system with the following compile dependency (private note
-* Make sure that thrift 0.9 available at /usr/bin. (**Note**: By default it might install under /usr/local/bin, in which case you would need to create a symlink from /usr/bin)
+Blueflood uses Maven as the build system with the following compile dependency
+* Make sure that thrift 0.9 available at /usr/bin. Blueflood uses it to build Java binding (**Note**: By default it might install under /usr/local/bin, in which case you would need to create a symlink from /usr/bin)
   * Download (http://thrift.apache.org/download/)
   * Prepare environment (http://thrift.apache.org/docs/install/)
   * Compile and install (http://thrift.apache.org/docs/BuildingFromSource/)
