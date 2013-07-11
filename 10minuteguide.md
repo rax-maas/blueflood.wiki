@@ -72,6 +72,19 @@ You might also want to create a log4j properties file
     log4j.logger.org.apache.http.headers=INFO
     log4j.rootLogger=INFO
 
+The following command will then start blueflood
+
+    #!/bin/bash
+    /usr/bin/java \
+    	-Dblueflood.config=file:/root/blueflood/blueflood.conf \
+    	-Dlog4j.configuration=file:/root/blueflood/blueflood-log4j.properties \
+    	-Xms2G \
+    	-Xmx2G \
+    	-Dcom.sun.management.jmxremote.authenticate=false \
+    	-Dcom.sun.management.jmxremote.ssl=false \
+    	-Djava.rmi.server.hostname=166.78.105.31 \
+    	-Dcom.sun.management.jmxremote.port=9180 \
+    	-classpath blueflood-1.0.0-SNAPSHOT.jar:blueflood-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.cloudkick.blueflood.service.Main 2>&1
 # Send Metrics
 
 # Retrieve Metrics
