@@ -62,6 +62,15 @@ Second, create blueflood configuration file based on the following template:
     ROLLUP_MODE=true
     QUERY_MODE=true
  
+You might also want to create a log4j properties file
+
+    log4j.logger.httpclient.wire.header=WARN
+    log4j.logger.httpclient.wire.content=WARN
+    log4j.logger.org.apache.http.client.protocol=INFO
+    log4j.logger.org.apache.http.wire=INFO
+    log4j.logger.org.apache.http.impl=INFO
+    log4j.logger.org.apache.http.headers=INFO
+    log4j.rootLogger=INFO
 
 # Send Metrics
 
