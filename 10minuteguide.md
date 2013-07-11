@@ -1,4 +1,7 @@
 # Download
+Before Blueflood becomes available, you can [build](wiki/Building) it. It will generate the following two jar files that you will need to start a blueflood instance
+* blueflood-1.0.0-SNAPSHOT.jar: Blueflood
+* blueflood-1.0.0-SNAPSHOT-jar-with-dependencies.jar: The library that blueflood needs to run
 
 # Deploy
 
@@ -8,7 +11,57 @@ The following needs to be available when deploying Blueflood:
 * Java
 * Cassandra (see http://wiki.apache.org/cassandra/DebianPackaging)
 
+## Set up blueflood
+First create a directory for blueflood and copy the two jar files for blueflood and its libraries. 
 
+Second, create blueflood configuration file based on the following template:
+
+    NAME=<IP of your server>
+    # comma-delimited list of host:port tuples.
+    CASSANDRA_HOSTS=<cassandra host information, e.g., localhost:9160>
+    DEFAULT_CASSANDRA_PORT=9160
+    ROLLUP_KEYSPACE=DATA
+    CLUSTER_NAME=prod-dcass
+    
+    # thrift RPC and threadpool configuration.
+    THRIFT_RPC_TIMEOUT=600000
+    THRIFT_LENGTH=67108864
+    MAX_THREADS=10
+    MIN_THREADS=2
+    
+    # limits the maximum number of concurrent rollups that can be taking place. This number will vary, but should be
+    # kept reasonable. (values as high as 200 are not unreasonable, given suitable hardware.)
+    MAX_ROLLUP_THREADS=100
+    MAX_CASSANDRA_CONNECTIONS=128
+    MAX_TIMEOUT_WHEN_EXHAUSTED=1
+    
+    # indicates how often the scheduler will scavenge for (shard,slots) that need to be rolled up.
+    SCHEDULE_POLL_PERIOD=5000
+    
+    # if you find your system getting behind, but cores are not being fully utilized, follow this procedure:
+    # 1. if RollupServiceMBean.getQueuedRollupCount() is big, you need to increase MAX_ROLLUP_THREADS.
+    
+    # identifies which data shards this node is responsible for. Value values are:
+    # 1. "ALL" indicates this node is responsible for rolling up all shards.
+    # 2. "NONE" indicates this node will not perform rollups. It is a read/write slave.
+    # 3. a comma-delimited list of integers (0-127). E.g.: "0,1,2,3,4,5,6,7"
+    SHARDS=0,1,2,3,4,5,6,7
+    
+    # frequency at which shard state push/pull happens in milliseconds.
+    # pushes happen relatively quickly and should not be delayed.
+    SHARD_PUSH_PERIOD=2000
+    
+    # since pulls take an order of magnitude longer than pushes, they should be spaced out.  The longer the period, the
+    # higher the probability that occasional extra 5m rollups will be scheduled.  Plan on at least 50ms per shard.  So if
+    # your node is managing 10 shards, it will take about 500ms to do a pull.
+    SHARD_PULL_PERIOD=10000
+    
+    # each node can run one or more of INGEST, ROLLUP or QUERY services. This
+    # setting makes that obvious and explicit.
+    INGEST_MODE=true
+    ROLLUP_MODE=true
+    QUERY_MODE=true
+ 
 
 # Send Metrics
 
