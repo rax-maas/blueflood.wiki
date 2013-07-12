@@ -49,3 +49,4 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
  * Configuration/Tuning
  * Monitoring / JMX
  * Future work
+ * [Project Structure](ProjectStructure)
