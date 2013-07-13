@@ -63,14 +63,19 @@ Second, create blueflood configuration file based on the following template:
     QUERY_MODE=true
  
 You might also want to create a log4j properties file
-
+    log4j.appender.console.additionalFields={'environment': 'prod', 'application': 'bf', 'instance_id': '0'}
+    log4j.appender.console.extractStacktrace=true
+    log4j.appender.console.addExtendedInformation=true
+    log4j.appender.console.facilityIsLogger=true
+    log4j.appender.console=org.apache.log4j.ConsoleAppender
+    log4j.appender.console.layout=org.apache.log4j.PatternLayout
     log4j.logger.httpclient.wire.header=WARN
     log4j.logger.httpclient.wire.content=WARN
     log4j.logger.org.apache.http.client.protocol=INFO
     log4j.logger.org.apache.http.wire=INFO
     log4j.logger.org.apache.http.impl=INFO
     log4j.logger.org.apache.http.headers=INFO
-    log4j.rootLogger=INFO
+    log4j.rootLogger=INFO, console
 
 The following command will then start blueflood
 
