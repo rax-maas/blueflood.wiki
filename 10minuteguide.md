@@ -21,7 +21,6 @@ Second, create blueflood configuration file based on the following template:
     CASSANDRA_HOSTS=<cassandra host information, e.g., localhost:9160>
     DEFAULT_CASSANDRA_PORT=9160
     ROLLUP_KEYSPACE=DATA
-    CLUSTER_NAME=prod-dcass
     
     # thrift RPC and threadpool configuration.
     THRIFT_RPC_TIMEOUT=600000
