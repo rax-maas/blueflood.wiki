@@ -9,7 +9,8 @@ Before Blueflood becomes available, you can [build](Building) it. It will genera
 
 The following needs to be available when deploying Blueflood:
 * Java
-* Cassandra (see http://wiki.apache.org/cassandra/DebianPackaging)
+* Install Cassandra (see http://wiki.apache.org/cassandra/DebianPackaging)
+* Set up Cassandra (https://github.com/racker/blueflood/blob/master/src/cassandra/cli/load.script)
 
 ## Set up blueflood
 First create a directory for blueflood and copy the two jar files for blueflood and its libraries. 
