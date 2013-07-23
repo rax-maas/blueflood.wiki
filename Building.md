@@ -12,8 +12,10 @@ Blueflood uses Maven as the build system with the following compile dependency
  -Dversion=2.1.3.0 -Dpackaging=jar -Dfile=lib/metrics-statsd-2.1.3.0-fixed.jar
 ```
 * Installing our custom version of `cassandra-maven-plugin` because we use cassandra 1.0.8 in production:
-> `mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1`
-> `cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/`
+```
+> mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1`
+  cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/
+```
 
 Here is an example of commands used to set up the environment. Thanks [dajobe](https://gist.github.com/dajobe)!
 
