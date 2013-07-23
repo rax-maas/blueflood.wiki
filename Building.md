@@ -13,7 +13,7 @@ Blueflood uses Maven as the build system with the following compile dependency
 ```
 * Installing our custom version of `cassandra-maven-plugin` because we use cassandra 1.0.8 in production:
 ```
-> mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1`
+> mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1
   cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/
 ```
 
