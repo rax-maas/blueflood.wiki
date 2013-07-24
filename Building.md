@@ -22,13 +22,22 @@ Here is an example of commands used to set up the environment. Thanks [dajobe](h
 https://gist.github.com/dajobe/5922470
 
 # Build Package
-Run the following command to create a new package
-
-"mvn assembly:assembly"
-
+Run the following command to create a new executable jar.
+```
+mvn assembly:assembly
+```
 This will run the unit tests, generate test report (under target/surefire-reports) and code coverage report (under target/site/cobertura), and latest blueflood snapshot (under target).
 
+If you want to skip tests when building the jar, run
+```
+mvn assembly:assembly -Dmaven.skip.tests=true
+```
 # Test
-Blueflood runs unit tests and skips integration test by default, due to the dependency on the environment like Cassandra. When you have the environment set up (to be documented), you can run the integration test with command
-
-"mvn integration-test -P ele,integration-test"
+Unit tests:
+```
+mvn test
+```
+Integration tests: (Spins up an embedded Cassandra cluster)
+```
+mvn integration-test -P integration-test
+```
