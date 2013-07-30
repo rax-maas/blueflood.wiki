@@ -17,9 +17,7 @@ Blueflood uses Maven as the build system with the following compile dependency
   cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/
 ```
 
-Here is an example of commands used to set up the environment. Thanks [dajobe](https://gist.github.com/dajobe)!
-
-https://gist.github.com/dajobe/5922470
+Here is an example of commands used to set up the environment. (Thanks [dajobe](https://gist.github.com/dajobe)!): https://gist.github.com/dajobe/5922470
 
 # Build Package
 Run the following command to create a new executable jar.
