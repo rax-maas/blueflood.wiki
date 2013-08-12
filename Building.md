@@ -40,7 +40,7 @@ Integration tests: (Spins up an embedded Cassandra cluster)
 mvn integration-test -P integration-test
 ```
 
-# Code Coverage
+# Code Coverage Report
 To run test and generate the code coverage report
 
 ```
