@@ -41,7 +41,7 @@ mvn integration-test -P integration-test
 ```
 
 # Code Coverage Report
-To run test and generate the code coverage report
+To run test and generate the code coverage report. The report will be generated for each module at <module-root>/target/site/cobertura
 
 ```
 mvn cobertura:cobertura
