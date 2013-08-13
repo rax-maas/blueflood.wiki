@@ -22,7 +22,7 @@ Here is an example of commands used to set up the environment. (Thanks [dajobe](
 # Build Package
 Run the following command to create a new executable jar.
 ```
-mvn assembly:assembly
+mvn package
 ```
 This will run the unit tests, generate test report (under target/surefire-reports).and latest blueflood snapshot (under target).
 
@@ -45,4 +45,11 @@ To run test and generate the code coverage report. The report will be generated 
 
 ```
 mvn cobertura:cobertura
+```
+
+# Continuous Integration
+The continuous integration server should run the verify goal with integration-test profile
+
+```
+mvn -f pom.xml verify -P integration-test
 ```
