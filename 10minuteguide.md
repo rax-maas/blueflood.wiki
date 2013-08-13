@@ -91,7 +91,16 @@ The following command will then start blueflood
     	-classpath blueflood-1.0.0-SNAPSHOT.jar:blueflood-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.cloudkick.blueflood.service.Main 2>&1
 # Send Metrics
 ```
-curl -i -X POST 'http://localhost:19000/metrics' -d '[
-{ "collectionTime": 1375399904037, "ttlInSeconds": 172800, "metricValue": 1.3323233, "accountId": "acDemo", "unit":"seconds", "metricName":"metricDemo"}]'
+curl -i -X POST 'http://localhost:19000/metrics' -d \
+  '[
+     { 
+       "collectionTime": 1375399904037, 
+       "ttlInSeconds": 172800, 
+       "metricValue": 1.3323233, 
+       "accountId": "acDemo", 
+       "unit":"seconds", 
+       "metricName":"metricDemo"
+     }
+    ]'
 ```
 # Retrieve Metrics
