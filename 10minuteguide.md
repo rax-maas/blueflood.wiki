@@ -1,7 +1,6 @@
 # Download
-Before Blueflood becomes available, you can [build](Building) it. It will generate the following two jar files that you will need to start a blueflood instance
-* blueflood-1.0.0-SNAPSHOT.jar: Blueflood
-* blueflood-1.0.0-SNAPSHOT-jar-with-dependencies.jar: The library that blueflood needs to run
+Before Blueflood becomes available, you can [build](Building) it with "package" goal. It will generate the following jar file that you will need to start a blueflood instance
+* blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar
 
 # Deploy
 
