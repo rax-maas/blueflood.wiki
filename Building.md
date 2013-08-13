@@ -35,7 +35,7 @@ This will run the unit tests, generate test report (under target/surefire-report
 
 If you want to skip tests when building the jar, run
 ```
-mvn assembly:assembly -Dmaven.skip.tests=true
+mvn package -Dmaven.skip.tests=true
 ```
 # Test
 Unit tests:
