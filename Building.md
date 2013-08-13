@@ -61,3 +61,5 @@ The continuous integration server should run the verify goal with integration-te
 ```
 mvn -f pom.xml verify -P integration-test
 ```
+
+Please note that the code coverage report will run tests second time with instrumented code by design. For details see here: http://maven.40175.n5.nabble.com/Cobertura-and-Surefire-td3338334.html
