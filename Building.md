@@ -19,6 +19,13 @@ Blueflood uses Maven as the build system with the following compile dependency
 
 Here is an example of commands used to set up the environment. (Thanks [dajobe](https://gist.github.com/dajobe)!): https://gist.github.com/dajobe/5922470
 
+# Before Check-in
+Run the unit tests and integration tests before you checking in code
+
+```
+mvn test integration-test -P integration-test
+```
+
 # Build Package
 Run the following command to create a new executable jar.
 ```
