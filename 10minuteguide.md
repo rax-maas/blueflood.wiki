@@ -105,5 +105,5 @@ curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d 
 ```
 # Retrieve Metrics
 ```
-curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200
+curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200'
 ```
