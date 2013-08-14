@@ -62,33 +62,33 @@ Second, create blueflood configuration file based on the following template:
     QUERY_MODE=true
  
 You might also want to create a log4j properties file
-    log4j.appender.console.additionalFields={'environment': 'prod', 'application': 'bf', 'instance_id': '0'}
-    log4j.appender.console.extractStacktrace=true
-    log4j.appender.console.addExtendedInformation=true
-    log4j.appender.console.facilityIsLogger=true
-    log4j.appender.console=org.apache.log4j.ConsoleAppender
-    log4j.appender.console.layout=org.apache.log4j.PatternLayout
-    log4j.logger.httpclient.wire.header=WARN
-    log4j.logger.httpclient.wire.content=WARN
-    log4j.logger.org.apache.http.client.protocol=INFO
-    log4j.logger.org.apache.http.wire=INFO
-    log4j.logger.org.apache.http.impl=INFO
-    log4j.logger.org.apache.http.headers=INFO
-    log4j.rootLogger=INFO, console
+```
+log4j.appender.console=org.apache.log4j.ConsoleAppender
+log4j.appender.console.layout=org.apache.log4j.PatternLayout
+log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %-20.20c{1}:%-3L - %m%n
+log4j.logger.httpclient.wire.header=WARN
+log4j.logger.httpclient.wire.content=WARN
+log4j.logger.org.apache.http.client.protocol=INFO
+log4j.logger.org.apache.http.wire=INFO
+log4j.logger.org.apache.http.impl=INFO
+log4j.logger.org.apache.http.headers=INFO
+log4j.rootLogger=INFO, console
+```
 
 The following command will then start blueflood
-
-    #!/bin/bash
-    /usr/bin/java \
-    	-Dblueflood.config=file:/root/blueflood/blueflood.conf \
-    	-Dlog4j.configuration=file:/root/blueflood/blueflood-log4j.properties \
-    	-Xms2G \
-    	-Xmx2G \
-    	-Dcom.sun.management.jmxremote.authenticate=false \
-    	-Dcom.sun.management.jmxremote.ssl=false \
-    	-Djava.rmi.server.hostname=166.78.105.31 \
-    	-Dcom.sun.management.jmxremote.port=9180 \
-    	-classpath blueflood-1.0.0-SNAPSHOT.jar:blueflood-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.cloudkick.blueflood.service.Main 2>&1
+```
+#!/bin/bash
+/usr/bin/java \
+        -Dblueflood.config=file:blueflood.conf \
+        -Dlog4j.configuration=file:blueflood-log4j.properties \
+        -Xms1G \
+        -Xmx1G \
+        -Dcom.sun.management.jmxremote.authenticate=false \
+        -Dcom.sun.management.jmxremote.ssl=false \
+        -Djava.rmi.server.hostname=166.78.105.31 \
+        -Dcom.sun.management.jmxremote.port=9180 \
+        -classpath blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.Main 2>&1
+```
 # Send Metrics
 ```
 curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d \
