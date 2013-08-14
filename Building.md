@@ -8,13 +8,20 @@ Blueflood uses Maven as the build system with the following compile dependency
   * Compile and install (http://thrift.apache.org/docs/BuildingFromSource/)
 * Installing metrics statsd to local repository because it is not yet available at Maven Central: (To do that, install the jar in lib directory: studyblue:metrics-statsd:jar:2.1.3.0 with the following command)
 ```
-> mvn install:install-file -DgroupId=studyblue -DartifactId=metrics-statsd\
+mvn install:install-file -DgroupId=studyblue -DartifactId=metrics-statsd \
  -Dversion=2.1.3.0 -Dpackaging=jar -Dfile=lib/metrics-statsd-2.1.3.0-fixed.jar
 ```
 * Installing our custom version of `cassandra-maven-plugin` because we use cassandra 1.0.8 in production:
 ```
-> mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1
-> cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/
+mvn install:install-file -DgroupId=org.codehaus.mojo \
+ -DartifactId=cassandra-maven-plugin -Dversion=1.0.8-1 -Dpackaging=jar \
+ -Dfile=./lib/cassandra-maven-plugin-1.0.8-1.jar \
+ -DpomFile=./lib/cassandra-maven-plugin-1.0.8-1.pom
+```
+If you are getting intermittent failures you can copy the file directly into your local Maven repository
+```
+mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1
+cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/
 ```
 
 Here is an example of commands used to set up the environment. (Thanks [dajobe](https://gist.github.com/dajobe)!): https://gist.github.com/dajobe/5922470
