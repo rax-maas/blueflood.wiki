@@ -210,7 +210,6 @@ The [ingestion script](https://github.com/rackerlabs/blueflood/blob/master/demo/
         "unit": "seconds",
         "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
     },
-...
     {
         "collectionTime": 1376597607053,
         "ttlInSeconds": 172800,
@@ -218,6 +217,7 @@ The [ingestion script](https://github.com/rackerlabs/blueflood/blob/master/demo/
         "unit": "seconds",
         "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
     },
+...
     {
         "collectionTime": 1376597637053,
         "ttlInSeconds": 172800,
