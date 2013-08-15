@@ -196,3 +196,48 @@ Content-Length: 352
   }
 }
 ```
+＃ Metrics Rollups
+The [ingestion script](https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) is created to show how Blueflood performs rollups on raw metrics. If you run it against the blueflood instance, which is localhost:19000 by default, it will generate large number of metric data and push them into Blueflood:
+
+```
+...
+    {
+        "collectionTime": 1376597607053,
+        "ttlInSeconds": 172800,
+        "metricValue": 14,
+        "unit": "seconds",
+        "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
+    },
+    {
+        "collectionTime": 1376597637053,
+        "ttlInSeconds": 172800,
+        "metricValue": 62,
+        "unit": "seconds",
+        "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
+    }
+]
+http://localhost:19000/v1.0/ac10542180-05f1-11e3-bda5-bc764e10e18e/experimental/metrics
+Writing metrics for tenant: ac10542180-05f1-11e3-bda5-bc764e10e18e, metric name: met.10554556-05f1-11e3-bda5-bc764e10e18e,            start: 1376597667053, end: 1376597667053
+<Response [200]>
+```
+The output has the information about the metric name and the tenant ID under which the data are generated. To retrieve the data, you can use the [retrieve script](https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py). (Note: make sure you pick a range that is wide enough to include the rollup)
+```
+./retrieve.py --host localhost --port 20000 --metric met.10554556-05f1-11e3-bda5-bc764e10e18e --tenant ac10542180-05f1-11e3-bda5-bc764e10e18e --from 1306597667053 --to 1396597667053 --points 100
+http://localhost:20000/v1.0/ac10542180-05f1-11e3-bda5-bc764e10e18e/experimental/views/metric_data/met.10554556-05f1-11e3-bda5-bc764e10e18e?from=1306597667052&to=1396597667054&points=100
+{
+  "values": [
+    {
+      "numPoints": 100,
+      "timestamp": 1376524800000,
+      "unit": "seconds",
+      "average": 51
+    }
+  ],
+  "metadata": {
+    "limit": null,
+    "next_href": null,
+    "count": 1,
+    "marker": null
+  }
+}
+```
