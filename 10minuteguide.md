@@ -142,3 +142,57 @@ Content-Length: 232
   }
 }
 ```
+
+# String Metrics
+Blueflood automatically detects String metrics and will only store an entry when the value changes
+```
+curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
+  [ {
+    "collectionTime": 1376509892614, 
+    "ttlInSeconds": 172800, 
+    "metricValue":"FAIL", 
+    "metricName": "example.metric.string.one"
+    },
+    {
+    "collectionTime": 1376509892615, 
+    "ttlInSeconds": 172800, 
+    "metricValue":"FAIL", 
+    "metricName": "example.metric.string.one"
+    },
+    {
+    "collectionTime": 1376509892616, 
+    "ttlInSeconds": 172800, 
+    "metricValue":"OK", 
+    "metricName": "example.metric.string.one"
+    }
+  ]'
+```
+Only the first one or the last one will be restored:
+```
+curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.string.one?from=1376509892614&to=1376509892616&points=200'
+HTTP/1.1 200 OK
+Content-Length: 352
+
+{
+  "values": [
+    {
+      "numPoints": 1,
+      "timestamp": 1376509892614,
+      "unit": "unknown",
+      "average": "FAIL"
+    },
+    {
+      "numPoints": 1,
+      "timestamp": 1376509892616,
+      "unit": "unknown",
+      "average": "OK"
+    }
+  ],
+  "metadata": {
+    "limit": null,
+    "next_href": null,
+    "count": 2,
+    "marker": null
+  }
+}
+```
