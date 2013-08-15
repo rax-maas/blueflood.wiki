@@ -202,6 +202,14 @@ The [ingestion script](https://github.com/rackerlabs/blueflood/blob/master/demo/
 ```
 > ./ingestion.py
 
+[
+    {
+        "collectionTime": 1376594667053,
+        "ttlInSeconds": 172800,
+        "metricValue": 24,
+        "unit": "seconds",
+        "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
+    },
 ...
     {
         "collectionTime": 1376597607053,
