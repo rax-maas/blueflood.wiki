@@ -87,7 +87,7 @@ The following command will then start blueflood
         -Dcom.sun.management.jmxremote.ssl=false \
         -Djava.rmi.server.hostname=166.78.105.31 \
         -Dcom.sun.management.jmxremote.port=9180 \
-        -classpath blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.Main 2>&1
+        -classpath blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
 ```
 # Send Metrics
 ```
@@ -97,9 +97,22 @@ curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d 
         "collectionTime": 1376509892612,
         "ttlInSeconds": 172800,
         "metricValue": 66,
-        "accountId": "tenant-id",
         "unit": "seconds",
         "metricName": "example.metric.one"
+      },
+      {
+        "collectionTime": 1376509892612,
+        "ttlInSeconds": 172800,
+        "metricValue": 66,
+        "unit": "seconds",
+        "metricName": "example.metric.two"
+      },
+      {
+        "collectionTime": 1376509892612,
+        "ttlInSeconds": 172800,
+        "metricValue": 66,
+        "unit": "seconds",
+        "metricName": "example.metric.three"
       }
     ]'
 ```
