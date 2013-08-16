@@ -9,7 +9,7 @@ Before Blueflood becomes available, you can [build](Building) it with "package" 
 The following needs to be available when deploying Blueflood:
 * Java
 * Install Cassandra (see http://wiki.apache.org/cassandra/DebianPackaging)
-* Set up Cassandra (https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script)
+* Set up Cassandra (https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) via cassandra-cli
 
 ## Set up blueflood
 First create a directory for blueflood and copy the jar file for blueflood and its libraries. 
@@ -171,7 +171,7 @@ Only the first one or the last one will be restored:
 ```
 curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.string.one?from=1376509892614&to=1376509892616&points=200'
 HTTP/1.1 200 OK
-Content-Length: 352
+Content-Length: 464
 
 {
   "values": [
@@ -179,19 +179,25 @@ Content-Length: 352
       "numPoints": 1,
       "timestamp": 1376509892614,
       "unit": "unknown",
-      "average": "FAIL"
+      "value": "FAIL"
+    },
+    {
+      "numPoints": 1,
+      "timestamp": 1376509892615,
+      "unit": "unknown",
+      "value": "FAIL"
     },
     {
       "numPoints": 1,
       "timestamp": 1376509892616,
       "unit": "unknown",
-      "average": "OK"
+      "value": "OK"
     }
   ],
   "metadata": {
     "limit": null,
     "next_href": null,
-    "count": 2,
+    "count": 3,
     "marker": null
   }
 }
