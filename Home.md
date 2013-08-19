@@ -14,7 +14,7 @@ series data.
 Written in Java, Blueflood exists as a cluster of distributed services. Data is stored using Cassandra.
 Blueflood is fault-tolerant and highly available.
 
-## What Blueflood Does
+## What Blueflood does?
 
 Blueflood has three primary responsibilities: metric ingestion, rollup consolidation and data query.
 
@@ -33,7 +33,7 @@ Blueflood offers a flexible query model so that you get the right data you need 
 
 See [Data Query](wiki/Data-Query) for details
 
-## What Blueflood Does Not Do
+## What Blueflood does not do?
 
 ### Blueflood is not a data warehouse or ETL system
 
