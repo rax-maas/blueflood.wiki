@@ -1,5 +1,7 @@
 # Blueflood
 
+[![Build Status](https://travis-ci.org/rackerlabs/blueflood.png?branch=master)](https://travis-ci.org/rackerlabs/blueflood)
+
 ## Distributed, Fault-tolerant Metrics Processing
 
 ## Introduction
