@@ -9,7 +9,9 @@ Before Blueflood becomes available, you can [build](Building) it with "package" 
 The following needs to be available when deploying Blueflood:
 * Java
 * Install Cassandra (see http://wiki.apache.org/cassandra/DebianPackaging)
-* Set up Cassandra (https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) via cassandra-cli
+
+## Set up Cassandra
+Use cassandra-cli to run the script at https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script 
 
 ## Set up blueflood
 First create a directory for blueflood and copy the jar file for blueflood and its libraries. 
@@ -170,6 +172,9 @@ curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
 Only the first one or the last one will be restored:
 ```
 curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.string.one?from=1376509892614&to=1376509892616&points=200'
+```
+
+```
 HTTP/1.1 200 OK
 Content-Length: 464
 
@@ -209,7 +214,7 @@ An alternate way to interact with blueflood is to use the [ingest.py] (https://g
 If you run [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) against the blueflood instance that you set up, it will generate large number of metric data and push them into Blueflood:
 
 ```
-> ./ingestion.py
+> ./ingest.py
 
 [
     {
