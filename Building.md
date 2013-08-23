@@ -12,7 +12,7 @@ The libraries in lib directory should be installed by Maven automatically. If it
 Here is an example of commands used to set up the environment. (Thanks [dajobe](https://gist.github.com/dajobe)!): https://gist.github.com/dajobe/5922470
 
 # Before Check-in
-Run the unit tests and integration tests before you checking in code
+Run the unit tests and integration tests before you check in code
 
 ```
 mvn test integration-test -P integration-test
