@@ -58,11 +58,6 @@ Please note that the code coverage report will run tests second time with instru
 
 ## Install local libraries
 (Just in case you need to do it for some reason)
-* Installing metrics statsd to local repository because it is not yet available at Maven Central: (To do that, install the jar in lib directory: studyblue:metrics-statsd:jar:2.1.3.0 with the following command)
-```
-mvn install:install-file -DgroupId=studyblue -DartifactId=metrics-statsd \
- -Dversion=2.1.3.0 -Dpackaging=jar -Dfile=lib/metrics-statsd-2.1.3.0-fixed.jar
-```
 * Installing our custom version of `cassandra-maven-plugin` because we use cassandra 1.0.8 in production:
 ```
 mvn install:install-file -DgroupId=org.codehaus.mojo \
