@@ -7,8 +7,9 @@ Before Blueflood becomes available, you can [build](Building) it with "package" 
 ## Environment Requirement
 
 The following needs to be available when deploying Blueflood:
-* Java
-* Install Cassandra (see http://wiki.apache.org/cassandra/DebianPackaging)
+* Java 6 or Java 7
+* Cassandra 1.0.8, 1.1 or 1.2 (See 
+* Install Cassandra (see [Ubuntu installation instruction](http://wiki.apache.org/cassandra/DebianPackaging))
 
 ## Set up Cassandra
 Use cassandra-cli to run the script at https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script 
