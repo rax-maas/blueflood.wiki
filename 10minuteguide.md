@@ -251,9 +251,14 @@ If you run [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo
 ]
 http://localhost:19000/v1.0/ac10542180-05f1-11e3-bda5-bc764e10e18e/experimental/metrics
 Writing metrics for tenant: ac10542180-05f1-11e3-bda5-bc764e10e18e, metric name: met.10554556-05f1-11e3-bda5-bc764e10e18e,            start: 1376597667053, end: 1376597667053
-<Response [200]>
+
+Respose from server <Response [200]>
+To retrive the generated data with retrieve.py script, use the following command (assuming port number 20000):
+
+./retrieve.py --host localhost --port 20000 --metric met.10554556-05f1-11e3-bda5-bc764e10e18e --tenant ac10542180-05f1-11e3-bda5-bc764e10e18e --from 1376596667053 --to 1376598667053 --points 50
 ```
-The output has the information about the metric name and the tenant ID under which the data are generated. To retrieve the data, you can use the [retrieve.py](https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py). (Note: make sure you pick a range that is wide enough to include the rollup)
+The output has the information about the metric name and the tenant ID under which the data are generated. It also prints out the command to retrieve the data using the [retrieve.py](https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py). You can change the time range to decide see the change on the data being returned.
+
 ```
 >./retrieve.py --host localhost --port 20000 --metric met.10554556-05f1-11e3-bda5-bc764e10e18e --tenant ac10542180-05f1-11e3-bda5-bc764e10e18e --from 1306597667053 --to 1396597667053 --points 100
 
