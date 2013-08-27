@@ -67,6 +67,7 @@ You might also want to create a log4j properties file
 log4j.appender.console=org.apache.log4j.ConsoleAppender
 log4j.appender.console.layout=org.apache.log4j.PatternLayout
 log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %-20.20c{1}:%-3L - %m%n
+log4j.logger.com.rackspacecloud.blueflood=DEBUG # This allows you to see more output from Blueflood
 log4j.logger.httpclient.wire.header=WARN
 log4j.logger.httpclient.wire.content=WARN
 log4j.logger.org.apache.http.client.protocol=INFO
