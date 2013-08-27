@@ -10,10 +10,10 @@ The following needs to be available when deploying Blueflood:
 * Java 6 or Java 7
 * Cassandra 1.0.8, 1.1 or 1.2 (See [Ubuntu installation instruction](http://wiki.apache.org/cassandra/DebianPackaging))
 
-## Set up Cassandra
-Use cassandra-cli to run the script at https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script 
+## Create Blueflood Schema in Cassandra
+Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) 
 
-## Set up blueflood
+## Set up Blueflood Instance
 First create a directory for blueflood and copy the jar file for blueflood and its libraries. 
 
 Second, create blueflood configuration file based on the following template:
