@@ -99,6 +99,7 @@ If your file names match those mentioned above, the following command should sta
 ```
 # Test Blueflood API
 ## Send Numeric Metrics
+The following is the curl command for Blueflood API. The <code>tenant-id</code> is how Blueflood supports mulch-tenant. Metric names under different tenant-id will always treated as different metrics even if they are identical.
 ```
 curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d \
   '[
