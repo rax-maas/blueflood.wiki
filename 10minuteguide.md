@@ -11,12 +11,15 @@ The following needs to be available when deploying Blueflood:
 * Cassandra 1.0.8, 1.1 or 1.2 (See [Ubuntu installation instruction](http://wiki.apache.org/cassandra/DebianPackaging))
 
 ## Create Blueflood Schema in Cassandra
-Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) 
+Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) that will create the keyspace and column families
 
 ## Set up Blueflood Instance
-First create a directory for blueflood and copy the jar file for blueflood and its libraries. 
 
-Second, create blueflood configuration file based on the following template:
+### Copy the blueflood package
+Create a directory for blueflood and copy the [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries: 
+
+### Create blueflood configuration
+Create blueflood configuration file, <code>blueflood.conf</code>, based on the following template:
 ```
 NAME=localhost
 # comma-delimited list of host:port tuples.
@@ -61,8 +64,9 @@ INGEST_MODE=true
 ROLLUP_MODE=true
 QUERY_MODE=true
 ```
- 
-You might also want to create a log4j properties file
+
+### Create Logging Configuration
+Create a log4j properties file, <code>blueflood-log4j.properties</code> based on the following template:
 ```
 log4j.appender.console=org.apache.log4j.ConsoleAppender
 log4j.appender.console.layout=org.apache.log4j.PatternLayout
@@ -77,7 +81,9 @@ log4j.logger.org.apache.http.headers=INFO
 log4j.rootLogger=INFO, console
 ```
 
-The following command will then start blueflood
+### Start blueflood
+If your file names match those mentioned above, the following command should start your blueflood instance from the blueflood directory where you put the files:
+
 ```
 #!/bin/bash
 /usr/bin/java \
@@ -87,11 +93,12 @@ The following command will then start blueflood
         -Xmx1G \
         -Dcom.sun.management.jmxremote.authenticate=false \
         -Dcom.sun.management.jmxremote.ssl=false \
-        -Djava.rmi.server.hostname=166.78.105.31 \
+        -Djava.rmi.server.hostname=localhost \
         -Dcom.sun.management.jmxremote.port=9180 \
         -classpath blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
 ```
-# Send Numeric Metrics
+# Test Blueflood API
+## Send Numeric Metrics
 ```
 curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d \
   '[
@@ -118,7 +125,7 @@ curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d 
       }
     ]'
 ```
-# Retrieve Metrics
+## Retrieve Metrics
 ```
 curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200'
 ```
@@ -146,7 +153,7 @@ Content-Length: 232
 }
 ```
 
-# String Metrics
+## String Metrics
 Blueflood automatically detects String metrics and will only store an entry when the value changes
 ```
 curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
@@ -209,7 +216,7 @@ Content-Length: 464
 }
 ```
 
-# Metrics Rollups
+## Metrics Rollups
 An alternate way to interact with blueflood is to use the [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) and [retrieve.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py) scripts to ingest data into blueflood and retrieve aggregated metrics.
 
 If you run [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) against the blueflood instance that you set up, it will generate large number of metric data and push them into Blueflood:
