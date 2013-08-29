@@ -178,7 +178,7 @@ curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
     }
   ]'
 ```
-Only the first one or the last one will be restored:
+Only the first one and the last data point of the same value will be restored:
 ```
 curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.string.one?from=1376509892614&to=1376509892616&points=200'
 ```
