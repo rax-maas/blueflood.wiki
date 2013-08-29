@@ -8,7 +8,9 @@ Blueflood is now available at [Nexus Repository](https://oss.sonatype.org/conten
 
 The following needs to be available when deploying Blueflood:
 * Java 6 or Java 7
-* Cassandra 1.0.8, 1.1 or 1.2 (See [Ubuntu installation instruction](http://wiki.apache.org/cassandra/DebianPackaging))
+* Cassandra 1.0.8, 1.1 or 1.2
+** [Ubuntu based installation](http://wiki.apache.org/cassandra/DebianPackaging)
+** [Linux based installation](http://wiki.apache.org/cassandra/GettingStarted)
 
 ## Create Blueflood Schema in Cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) that will create the keyspace and column families
