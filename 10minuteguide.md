@@ -1,5 +1,5 @@
 # Download
-Before Blueflood becomes available, you can [build](Building) it with "package" goal. It will generate the following jar file that you will need to start a blueflood instance
+Blueflood is now available at [Nexus Repository](https://oss.sonatype.org/content/repositories/snapshots/com/rackspacecloud/blueflood-all/). You can [build](Building) it with "package" goal. It will generate the following jar file that you will need to start a blueflood instance
 * blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar
 
 # Deploy
