@@ -37,17 +37,6 @@ mvn integration-test -P skip-unit-tests # Runs integration tests only and skips 
 ```
 
 # Code Coverage Report
-To run test and generate the code coverage report. The report will be generated for each module at <module-root>/target/site/cobertura
-
-```
-mvn cobertura:cobertura
-```
-
-# Continuous Integration
-The continuous integration server should run the verify goal with integration-test profile
-
-```
-mvn -f pom.xml verify -P integration-test
-```
+The code coverage report will be generated at <code>blueflood-core/target/site/cobertura</code> as part of the <code>verify</code>
 
 Please note that the code coverage report will run tests second time with instrumented code by design. For details see here: http://maven.40175.n5.nabble.com/Cobertura-and-Surefire-td3338334.html
