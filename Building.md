@@ -51,18 +51,3 @@ mvn -f pom.xml verify -P integration-test
 ```
 
 Please note that the code coverage report will run tests second time with instrumented code by design. For details see here: http://maven.40175.n5.nabble.com/Cobertura-and-Surefire-td3338334.html
-
-## Install local libraries
-(Just in case you need to do it for some reason)
-* Installing our custom version of `cassandra-maven-plugin` because we use cassandra 1.0.8 in production:
-```
-mvn install:install-file -DgroupId=org.codehaus.mojo \
- -DartifactId=cassandra-maven-plugin -Dversion=1.0.8-1 -Dpackaging=jar \
- -Dfile=./lib/cassandra-maven-plugin-1.0.8-1.jar \
- -DpomFile=./lib/cassandra-maven-plugin-1.0.8-1.pom
-```
-If you are getting intermittent failures you can copy the file directly into your local Maven repository
-```
-mkdir -p ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1
-cp lib/cassandra-maven* ~/.m2/repository/org/codehaus/mojo/cassandra-maven-plugin/1.0.8-1/
-```
