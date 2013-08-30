@@ -32,7 +32,7 @@ mvn test
 ```
 Integration tests: (Spins up an embedded Cassandra cluster)
 ```
-mvn integration-test -P integration-test
+mvn integration-test
 mvn integration-test -P skip-unit-tests # Runs integration tests only and skips unit tests
 ```
 
