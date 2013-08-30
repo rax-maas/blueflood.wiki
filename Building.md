@@ -28,9 +28,9 @@ mvn package
 
 This goal will run the unit tests, generate reports and latest blueflood snapshot under <code>blueflood-core/target</code> directory.
 
-If you want to skip tests when building the jar, run
+If you want to skip tests when building the jar, you can turn on the according profile.
 ```
-mvn package -P skip-unit-tests 
+mvn package -P skip-unit-tests,all-modules
 ```
 # Test
 Unit tests:
