@@ -25,7 +25,8 @@ Run the following command will create a new package jar for the blueflood code.
 ```
 mvn package
 ```
-This will run the unit tests, generate reports and latest blueflood snapshot under <code>blueflood-core/target</code> directory of each module.
+
+This goal will run the unit tests, generate reports and latest blueflood snapshot under <code>blueflood-core/target</code> directory.
 
 If you want to skip tests when building the jar, run
 ```
