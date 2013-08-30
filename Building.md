@@ -15,7 +15,13 @@ mvn test integration-test
 ```
 
 # Build Package
-Run the following command to create a new executable jar.
+If you need to build a package to deploy blueflood following the [10 Minute Guide](./10MinuteGuide), you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
+
+```
+mvn package -P all-modules
+```
+
+Run the following command will create a new package jar for the blueflood code.
 ```
 mvn package
 ```
