@@ -11,7 +11,7 @@ The libraries in lib directory should be installed by Maven automatically. If it
 Run the unit tests and integration tests before you check in code
 
 ```
-mvn test integration-test -P integration-test
+mvn test integration-test
 ```
 
 # Build Package
