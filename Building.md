@@ -1,7 +1,7 @@
 # Dependencies
 Blueflood uses Maven as the build system with the following compile dependency
 
-* JDK 1.6 or JDK 1.7
+* JDK 1.6
 
 The libraries in lib directory should be installed by Maven automatically. If it does not for some reason, refer to the "Install Local Libraries" at the bottom of this page.
 
