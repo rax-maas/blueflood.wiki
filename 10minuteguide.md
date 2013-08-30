@@ -1,3 +1,16 @@
+Table of Content
+
+[Deploy](#deploy)
+* [Environment Requirement](#environment-requirement)
+* [Create Blueflood Schema in Cassandra](#create-blueflood-schema-in-cassandra)
+* [Set up Blueflood Instance](#set-up-blueflood-instance)
+
+[Test Blueflood API](#test-blueflood-api)
+* [Send Numeric Metrics with Curl](#send-numeric-metrics)
+* [Retrieve Numeric Metrics with Curl](#retrieve-metrics)
+* [Send and Retrieve String Metrics](#string-metrics)
+* [Test Metrics Rollups with Python Script](#metrics-rollups)
+
 # Download
 Blueflood is now available at [Nexus Repository](https://oss.sonatype.org/content/repositories/snapshots/com/rackspacecloud/blueflood-all/). You can [build](Building) it with "package" goal. It will generate the following jar file that you will need to start a blueflood instance
 * blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar
