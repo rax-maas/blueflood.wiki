@@ -17,11 +17,11 @@ Run the following command to create a new executable jar.
 ```
 mvn package
 ```
-This will run the unit tests, generate test report (under target/surefire-reports).and latest blueflood snapshot (under target).
+This will run the unit tests, generate reports and latest blueflood snapshot under <code>blueflood-core/target</code> directory of each module.
 
 If you want to skip tests when building the jar, run
 ```
-mvn package -Dmaven.skip.tests=true
+mvn package -P skip-unit-tests 
 ```
 # Test
 Unit tests:
