@@ -169,6 +169,10 @@ Content-Length: 232
 }
 ```
 
+You can filter stats displayed by appending a select parameter to the API request like so:
+```
+curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200&select=average&select=min&select=numPoints'
+```
 ## String Metrics
 Blueflood automatically detects string metrics and will only store an entry when the value changes. Currently this model works best when the string values are sent in in separate requests
 ```
