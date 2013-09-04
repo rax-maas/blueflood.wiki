@@ -36,7 +36,6 @@ Create a directory for blueflood and copy the [uber jar file](http://stackoverfl
 ### Create blueflood configuration
 Create blueflood configuration file, <code>blueflood.conf</code>, based on the following template:
 ```
-NAME=localhost
 # comma-delimited list of host:port tuples.
 CASSANDRA_HOSTS=127.0.0.1:9160
 DEFAULT_CASSANDRA_PORT=9160
