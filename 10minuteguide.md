@@ -305,4 +305,4 @@ http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/
 }
 ```
 
-You change the number of points and see how you get different granularities of rolled up data.
+You can change the number of points and see how you get different granularities of rolled up data. The retrieve script also prints out the URL for the retrieve API. You can use curl and add additional parameters that are not supported by the retrieve metrics
