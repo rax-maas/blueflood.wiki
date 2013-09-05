@@ -240,62 +240,66 @@ Content-Length: 350
 ## Metrics Rollups
 An alternate way to interact with blueflood is to use the [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) and [retrieve.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py) scripts to ingest data into blueflood and retrieve aggregated metrics.
 
-If you run [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) against the blueflood instance that you set up, it will generate large number of metric data and push them into Blueflood:
+If you run [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) against the blueflood instance that you set up, it will generate large number of metric data and push them into Blueflood. The following is an example of output. Yours will have different metric name and tenant id.
 
 ```
 > ./ingest.py
 
 [
     {
-        "collectionTime": 1376594667053,
+        "collectionTime": 1378333729069,
         "ttlInSeconds": 172800,
-        "metricValue": 24,
+        "metricValue": 98,
         "unit": "seconds",
-        "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
+        "metricName": "met.2211ecf0-15c2-11e3-a505-bc764e10e18e"
     },
     {
-        "collectionTime": 1376597607053,
+        "collectionTime": 1378333759069,
         "ttlInSeconds": 172800,
-        "metricValue": 14,
+        "metricValue": 19,
         "unit": "seconds",
-        "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
+        "metricName": "met.2211ecf0-15c2-11e3-a505-bc764e10e18e"
     },
 ...
     {
-        "collectionTime": 1376597637053,
+        "collectionTime": 1378336699069,
         "ttlInSeconds": 172800,
-        "metricValue": 62,
+        "metricValue": 3,
         "unit": "seconds",
-        "metricName": "met.10554556-05f1-11e3-bda5-bc764e10e18e"
+        "metricName": "met.2211ecf0-15c2-11e3-a505-bc764e10e18e"
     }
 ]
-http://localhost:19000/v1.0/ac10542180-05f1-11e3-bda5-bc764e10e18e/experimental/metrics
-Writing metrics for tenant: ac10542180-05f1-11e3-bda5-bc764e10e18e, metric name: met.10554556-05f1-11e3-bda5-bc764e10e18e,            start: 1376597667053, end: 1376597667053
-
-Respose from server <Response [200]>
+http://localhost:19000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/metrics
+Writing metrics for tenant: ac2210dd10-15c2-11e3-a505-bc764e10e18e, metric name: met.2211ecf0-15c2-11e3-a505-bc764e10e18e,            start: 1378333729069, end: 1378336729069
+Response from server <Response [200]>
 To retrive the generated data with retrieve.py script, use the following command (assuming port number 20000):
 
-./retrieve.py --host localhost --port 20000 --metric met.10554556-05f1-11e3-bda5-bc764e10e18e --tenant ac10542180-05f1-11e3-bda5-bc764e10e18e --from 1376596667053 --to 1376598667053 --points 50
+./retrieve.py --host localhost --port 20000 --metric met.2211ecf0-15c2-11e3-a505-bc764e10e18e --tenant ac2210dd10-15c2-11e3-a505-bc764e10e18e --from 1378233729069 --to 1378436729069 --points 100
 ```
 The output has the information about the metric name and the tenant ID under which the data are generated. It also prints out the command to retrieve the data using the [retrieve.py](https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py). You can change the time range to decide see the change on the data being returned.
 
 ```
->./retrieve.py --host localhost --port 20000 --metric met.10554556-05f1-11e3-bda5-bc764e10e18e --tenant ac10542180-05f1-11e3-bda5-bc764e10e18e --from 1306597667053 --to 1396597667053 --points 100
-
-http://localhost:20000/v1.0/ac10542180-05f1-11e3-bda5-bc764e10e18e/experimental/views/metric_data/met.10554556-05f1-11e3-bda5-bc764e10e18e?from=1306597667052&to=1396597667054&points=100
+>./retrieve.py --host localhost --port 20000 --metric met.2211ecf0-15c2-11e3-a505-bc764e10e18e --tenant ac2210dd10-15c2-11e3-a505-bc764e10e18e --from 1378233729069 --to 1378436729069 --points 100
+http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/views/metric_data/met.2211ecf0-15c2-11e3-a505-bc764e10e18e?from=1378233729069&to=1378436729069&points=100
 {
   "values": [
     {
-      "numPoints": 100,
-      "timestamp": 1376524800000,
+      "numPoints": 63,
+      "timestamp": 1378332000000,
       "unit": "seconds",
       "average": 51
+    },
+    {
+      "numPoints": 37,
+      "timestamp": 1378335600000,
+      "unit": "seconds",
+      "average": 36
     }
   ],
   "metadata": {
     "limit": null,
     "next_href": null,
-    "count": 1,
+    "count": 2,
     "marker": null
   }
 }
