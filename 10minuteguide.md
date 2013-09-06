@@ -170,8 +170,11 @@ Content-Length: 232
 
 You can filter stats displayed by appending a select parameter to the API request like so:
 ```
-curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200&select=average&select=min&select=numPoints'
+curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200&select=average,min,numPoints'
 ```
+
+The available fields are: average, variance, min, max, numPoints
+
 ## String Metrics
 Blueflood automatically detects string metrics and will only store an entry when the value changes. Currently this model works best when the string values are sent in in separate requests
 ```
@@ -305,4 +308,34 @@ http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/
 }
 ```
 
-You can change the number of points and see how you get different granularities of rolled up data. The retrieve script also prints out the URL for the retrieve API. You can use curl and add additional parameters that are not supported by the retrieve metrics
+You can change the number of points and see how you get different granularities of rolled up data. The retrieve script also prints out the URL for the retrieve API. You can use curl and add additional parameters that are not supported by the retrieve metrics.
+```
+curl -i -X GET 'http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/views/metric_data/met.2211ecf0-15c2-11e3-a505-bc764e10e18e?from=1378233729069&to=1378436729069&points=100&select=average,variance'
+```
+```
+HTTP/1.1 200 OK
+Content-Length: 354
+
+{
+  "values": [
+    {
+      "timestamp": 1378332000000,
+      "unit": "seconds",
+      "variance": 858.74,
+      "average": 49
+    },
+    {
+      "timestamp": 1378335600000,
+      "unit": "seconds",
+      "variance": 694.67,
+      "average": 36
+    }
+  ],
+  "metadata": {
+    "limit": null,
+    "next_href": null,
+    "count": 2,
+    "marker": null
+  }
+}
+```
