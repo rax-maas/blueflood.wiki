@@ -7,7 +7,7 @@ When you build the jars, you will see two jar files also generated in the target
  * `blueflood-udp-1.0.4-SNAPSHOT.jar` - this can be used to start UDP ingestion node
  * `blueflood-udp-1.0.4-SNAPSHOT-tests.jar` - this can be used as the client
 
-# Start UDF Ingestor
+# Start UDP Ingestor
 You need the following jar files for the ingestion node to work
  * `blueflood-udp-1.0.4-SNAPSHOT.jar` - the jar for the udp module
  * `blueflood-all-1.0.4-SNAPSHOT-jar-with-dependencies.jar` - the uber jar
