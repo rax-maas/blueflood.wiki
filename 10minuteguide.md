@@ -77,6 +77,8 @@ SHARD_PULL_PERIOD=10000
 INGEST_MODE=true
 ROLLUP_MODE=true
 QUERY_MODE=true
+INGESTION_MODULES=com.rackspacecloud.blueflood.service.HttpIngestionService
+QUERY_MODULES=com.rackspacecloud.blueflood.service.HttpQueryService
 ```
 
 ### Create Logging Configuration
@@ -121,21 +123,18 @@ curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d 
         "collectionTime": 1376509892612,
         "ttlInSeconds": 172800,
         "metricValue": 66,
-        "unit": "seconds",
         "metricName": "example.metric.one"
       },
       {
         "collectionTime": 1376509892612,
         "ttlInSeconds": 172800,
         "metricValue": 66,
-        "unit": "seconds",
         "metricName": "example.metric.two"
       },
       {
         "collectionTime": 1376509892612,
         "ttlInSeconds": 172800,
         "metricValue": 66,
-        "unit": "seconds",
         "metricName": "example.metric.three"
       }
     ]'
@@ -155,7 +154,6 @@ Content-Length: 232
     {
       "numPoints": 1,
       "timestamp": 1376509892612,
-      "unit": "seconds",
       "average": 66
     }
   ],
@@ -227,7 +225,6 @@ Content-Length: 350
     {
       "numPoints": 1,
       "timestamp": 1406509892616,
-      "unit": "unknown",
       "value": "PASS"
     }
   ],
@@ -289,13 +286,11 @@ http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/
     {
       "numPoints": 63,
       "timestamp": 1378332000000,
-      "unit": "seconds",
       "average": 51
     },
     {
       "numPoints": 37,
       "timestamp": 1378335600000,
-      "unit": "seconds",
       "average": 36
     }
   ],
@@ -320,7 +315,6 @@ Content-Length: 354
   "values": [
     {
       "timestamp": 1378332000000,
-      "unit": "seconds",
       "variance": 858.74,
       "average": 49
     },
