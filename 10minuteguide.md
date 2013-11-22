@@ -237,6 +237,61 @@ Content-Length: 350
 }
 ```
 
+## Retrieve data for list of metrics
+You can also get data for a list of metrics. The maximum number of metrics that can be fetched is set to 100 by default (configurable). Here is the curl command to get two metrics:
+
+```
+curl -i -X POST 'http://localhost:20000/v1.0/ac12a36b5c-5313-11e3-ba22-000c29da7d83/experimental/views/metric_data?from=1384975594392&to=1385178594392&points=100' -d \
+  '[
+      'met.42f287ca-5313-11e3-99ba-000c29da7d83',
+      'met.12a3a658-5313-11e3-ba22-000c29da7d83'
+  ]'
+```
+
+Results:
+```
+HTTP/1.1 200 OK
+Content-Length: 749
+
+{
+  "metrics": [
+    {
+      "unit": "seconds",
+      "metric": "met.12a3a658-5313-11e3-ba22-000c29da7d83",
+      "data": [
+        {
+          "numPoints": 97,
+          "timestamp": 1385074800000,
+          "average": 48
+        },
+        {
+          "numPoints": 3,
+          "timestamp": 1385078400000,
+          "average": 54
+        }
+      ],
+      "type": "number"
+    },
+    {
+      "unit": "seconds",
+      "metric": "met.42f287ca-5313-11e3-99ba-000c29da7d83",
+      "data": [
+        {
+          "numPoints": 94,
+          "timestamp": 1385074800000,
+          "average": 54
+        },
+        {
+          "numPoints": 6,
+          "timestamp": 1385078400000,
+          "average": 62
+        }
+      ],
+      "type": "number"
+    }
+  ]
+}
+```
 ## Metrics Rollups
 An alternate way to interact with blueflood is to use the [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) and [retrieve.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py) scripts to ingest data into blueflood and retrieve aggregated metrics.
 
