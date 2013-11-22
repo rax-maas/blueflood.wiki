@@ -26,7 +26,7 @@ The following needs to be available when deploying Blueflood:
  * [Linux based installation](http://wiki.apache.org/cassandra/GettingStarted)
 
 ## Create Blueflood Schema in Cassandra
-Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/test/resources/cassandra/cli/load.script) that will create the keyspace and column families
+Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) that will create the keyspace and column families
 
 ## Set up Blueflood Instance
 
