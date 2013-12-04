@@ -12,8 +12,10 @@ Table of Content
 * [Test Metrics Rollups with Python Script](10minuteguide#metrics-rollups)
 
 # Download
-Blueflood is now available at [Nexus Repository](https://oss.sonatype.org/content/repositories/snapshots/com/rackspacecloud/blueflood-all/). You can [build](Building) it with "package" goal. It will generate the following jar file that you will need to start a blueflood instance
-* blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar
+Older and final releases of Blueflood are available at [Nexus Repository](https://oss.sonatype.org/content/repositories/snapshots/com/rackspacecloud/blueflood-all/). 
+
+For the latest development version, you should clone the Blueflood repository and build from source. You can [build](Building) it by running `mvn package -P all-modules` from the blueflood directory. It will generate a jar file in the `blueflood-all/target/` directory with the following name (note: name example assumes version 2.0.0, actual version may change faster than this document):
+* blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
 
 # Deploy
 
@@ -26,12 +28,21 @@ The following needs to be available when deploying Blueflood:
  * [Linux based installation](http://wiki.apache.org/cassandra/GettingStarted)
 
 ## Create Blueflood Schema in Cassandra
-Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) that will create the keyspace and column families
+Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
+
+This can be done on the command line via something like this being run from the blueflood directory (assumes cassandra is installed in /opt/, listening on 127.0.0.1, and currently running):
+`/opt/cassandra/bin/cassandra-cli -f ./src/cassandra/cli/load.script -h 127.0.0.1 -p 9160`
 
 ## Set up Blueflood Instance
 
 ### Copy the blueflood package
-Create a directory for blueflood and copy the [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-1.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries: 
+Create a directory for blueflood and copy the [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries: 
+
+```bf.sh
+mkdir ~/blueflood-install
+cp blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar ~/blueflood-install
+cd ~/blueflood-install
+```
 
 ### Create blueflood configuration
 Create blueflood configuration file, <code>blueflood.conf</code>, based on the following template:
@@ -45,9 +56,10 @@ CLUSTER_NAME=TEST\u0020CLUSTER
 #comma-delimited list of host:port tuples.
 ZOOKEEPER_CLUSTER=NONE
 
-# limits the maximum number of concurrent rollups that can be taking place. This number will vary, but should be
+# limits the maximum number of concurrent rollups that can be taking place. These numbers will vary, but should be
 # kept reasonable. (values as high as 200 are not unreasonable, given suitable hardware.)
-MAX_ROLLUP_THREADS=100
+MAX_ROLLUP_READ_THREADS=80
+MAX_ROLLUP_WRITE_THREADS=20
 MAX_CASSANDRA_CONNECTIONS=128
 MAX_TIMEOUT_WHEN_EXHAUSTED=1
 
@@ -55,12 +67,14 @@ MAX_TIMEOUT_WHEN_EXHAUSTED=1
 SCHEDULE_POLL_PERIOD=5000
 
 # if you find your system getting behind, but cores are not being fully utilized, follow this procedure:
-# 1. if RollupServiceMBean.getQueuedRollupCount() is big, you need to increase MAX_ROLLUP_THREADS.
+# 1. if RollupServiceMBean.getQueuedRollupCount() is big, you need to increase MAX_ROLLUP_READ_THREADS.
 
 # identifies which data shards this node is responsible for. Value values are:
 # 1. "ALL" indicates this node is responsible for rolling up all shards.
 # 2. "NONE" indicates this node will not perform rollups. It is a read/write slave.
 # 3. a comma-delimited list of integers (0-127). E.g.: "0,1,2,3,4,5,6,7"
+# Typically, in a distributed deployment, two (or more, depending on desired level of failure tolerance) boxes will be responsible for a given shard.
+# I.e, in a 4-box deployment, one might have both box0 and box1 responsible for 0-63, and both box2 + box3 responsible for 64-128
 SHARDS=All
 
 # frequency at which shard state push/pull happens in milliseconds.
