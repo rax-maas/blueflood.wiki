@@ -1,4 +1,7 @@
 # Dump Metrics
+
+If you want to dump metrics from Cassandra directly without going through the HTTP APIs, you would use this tool. This tool is written with operations in mind. 
+
 ```
 #!/bin/bash
 
