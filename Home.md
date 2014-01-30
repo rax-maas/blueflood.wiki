@@ -44,6 +44,10 @@ Blueflood, on the other hand, keeps data for a fixed period of time before purgi
 This allows Blueflood to operate in near real time.
 The length of time Blueflood keeps data is configurable and is longer for coarser granularities.
 
+### Blueflood does not have a UI component
+
+Blueflood is a timeseries datastore with APIs. It currently does not have a UI component.
+
 ## Links to other stuff
 
  * [Development](wiki/Development)
