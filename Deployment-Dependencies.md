@@ -1,5 +1,3 @@
-## Deployment Dependencies
-
 There are several required and optional dependencies that Blueflood uses.
 
 ### Cassandra (Required)
