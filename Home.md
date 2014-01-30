@@ -63,3 +63,4 @@ Blueflood is a timeseries datastore with APIs. It currently does not have a UI c
  * [Project Structure](wiki/Project+Structure)
  * (Experimental) [UDP Module](wiki/UDP+Module)
  * [Tools](wiki/Tools)
+ * [FAQ](wiki/FAQ)
