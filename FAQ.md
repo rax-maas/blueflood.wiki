@@ -1,5 +1,3 @@
-# FAQ
-
 Following is a common list of questions usually asked on IRC or blueflood-discuss google groups:
 
 ### Does Blueflood have a UI component?
