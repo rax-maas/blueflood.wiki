@@ -45,7 +45,8 @@ cd ~/blueflood-install
 ```
 
 ### Create blueflood configuration
-You will need a single configuation file, <code>blueflood.conf</code> that overrides default configuration values.
+You will need a [single configuation file](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/resources/configDefaults/blueflood.properties), <code>blueflood.conf</code> 
+that overrides default configuration values.
 You can get a good understanding of the defaults and possible settings by examing the defaults stored in the source
 
 *  [CoreConfig.java](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/CoreConfig.java):
