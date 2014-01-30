@@ -1,19 +1,24 @@
 Following is a common list of questions usually asked on IRC or blueflood-discuss google groups:
 
 ### Does Blueflood have a UI component?
-No. Blueflood currently aims to be a timeseries data-store with APIs. We also are trying to integrate with graphite frontend but largely blueflood wants to be good at APIs.
+No. Today, Blueflood is a timeseries data-store with APIs. We're primarily focused on making Blueflood a high-quality backend. We do, however, have plans to provide a modified Graphite-web front-end that is compatible with Blueflood.
 
 ### Do you support other methods of queries apart from querying by metric name?
 Not currently. We call this tags based querying. It is a work in progress. 
 
-### What is your story for indexing metrics?
-We have been playing around with elastic search and looking to use it for our indexing needs. This is an experimental feature at this point. 
+### What is your story for indexing metric names?
+We have been playing around with using Elasticsearch for our indexing needs. The blueflood-elasticsearch module should be considered an experimental feature at this point. 
 
-### Can blueflood accept metrics from statsd?
-Yes. We just added support to accept metrics from statsd. This is also an experimental feature. 
+### Can Blueflood accept metrics from StatsD?
+Yes. We just added support to accept metrics from StatsD. [blueflood-statsd-backend](https://github.com/gdusbabek/blueflood-statsd-backend) is also an experimental feature.
 
 ### What kind of rollups do you support?
-We support basic rollups (min, max, avg, average) of simple numeric data-points. We also build histograms from these samples. We support statsd rollup types such as SET, TIMER, GAUGE, COUNTER.
+
+Rollups occur at 5, 20, 60, 240, and 1440 (1day) minute resolution. We support two types of numeric input data, basic and pre-aggregated. 
+
+Basic data is made up of pairs of (timestamp, numeric value) with an associated metric name. These are rolled up into (min, max, variance, average). We also build histograms from these samples.
+
+Pre-aggregated input data represents multiple numeric values associated with a timestamp and metric name. We support StatsD metric types: SET, TIMER, GAUGE, COUNTER.
 
 ### Can you do custom rollups?
 There is currently no easy way for us to do this.
@@ -34,5 +39,5 @@ If you keep iterating this procedure for every rollup type, you'd end up with a 
 
 At some point, we'd have a tool to compute the storage cost so this would be easier for you.
 
-### I want to contribute. I don't know where to start?
-Welcome! We are a friendly bunch of people. Feel free to join #blueflood on freenode or drop an email on google groups. We'll help you find tasks and work with you.
+### My question wasn't answered, or I want to contribute. Where do I start?
+Welcome! We are a friendly bunch of people and would love to help you use or, better yet, contribute to Blueflood. The fastest way to get in touch is via IRC, in #blueflood on Freenode. Feel free to send an email to our [mailing list](https://groups.google.com/forum/#!forum/blueflood-discuss), or to create a Github Issue. We're always happy to help out.
