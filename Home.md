@@ -46,7 +46,7 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
 
 ## Links to other stuff
 
- * [Building](wiki/Building)
+ * [Development](wiki/Development)
  * [10 minute guide](wiki/10MinuteGuide)
  * [Ingestion](wiki/Ingestion)
  * [Query](wiki/Query)
