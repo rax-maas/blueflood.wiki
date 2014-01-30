@@ -51,8 +51,10 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
  * [Ingestion](wiki/Ingestion)
  * [Query](wiki/Query)
  * [Rollups](wiki/Rollup)
- * Configuration/Tuning
- * Monitoring / JMX
+ * Deployment
+    * [Dependencies](wiki/Deployment-Dependencies.md)
+    * Configuration/Tuning
+    * Monitoring / JMX
  * Future work
  * [Project Structure](wiki/Project+Structure)
  * (Experimental) [UDP Module](wiki/UDP+Module)
