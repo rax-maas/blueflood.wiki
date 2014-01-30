@@ -1,32 +1,25 @@
-# Dependencies
-Blueflood uses Maven as the build system with the following compile dependency
+# Development Dependencies
 
-* JDK 1.6
- * [Mac download](http://support.apple.com/kb/DL1572)
- * [Other OS download](http://www.oracle.com/technetwork/java/javasebusiness/downloads/java-archive-downloads-javase6-419409.html)
+Blueflood is written in [Java](http://www.oracle.com/technetwork/java/index.html)
+and uses [Maven 2](http://maven.apache.org) for building.
 
-The libraries in lib directory should be installed by Maven automatically. If it does not for some reason, refer to the "Install Local Libraries" at the bottom of this page.
+If you develop on a mac, [this knowledge base article](http://support.apple.com/kb/DL1572) may help you with Java.
 
-# Before Check-in
+If it isn't obvious, the Blueflood devs welcome bug reports and pull requests from outside contributors!
+
+# Testing
 Run the unit tests and integration tests before you check in code
 
 ```
-mvn test integration-test
+mvn verify -Pcassandra-1.2
 ```
 
 # Build Package
 If you need to build a package to deploy blueflood following the [10 Minute Guide](./10MinuteGuide), you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
 
 ```
-mvn package -P all-modules
+mvn package -Pall-modules
 ```
-
-Run the following command will create a new package jar for the blueflood code.
-```
-mvn package
-```
-
-This goal will run the unit tests, generate reports and latest blueflood snapshot under <code>blueflood-core/target</code> directory.
 
 If you want to skip tests when building the jar, you can turn on the according profile.
 ```
