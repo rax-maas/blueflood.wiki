@@ -52,7 +52,7 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
  * [Query](wiki/Query)
  * [Rollups](wiki/Rollup)
  * Deployment
-    * [Dependencies](wiki/Deployment-Dependencies.md)
+    * [Dependencies](wiki/Deployment-Dependencies)
     * Configuration/Tuning
     * Monitoring / JMX
  * Future work
