@@ -1,7 +1,7 @@
 Following is a common list of questions usually asked on IRC or blueflood-discuss google groups:
 
 ### Does Blueflood have a UI component?
-No. Blueflood currently aims to be a timeseries data-store with APIs. We also are trying to integrate with graphite frontend but largely blueflood wants to good at APIs.
+No. Blueflood currently aims to be a timeseries data-store with APIs. We also are trying to integrate with graphite frontend but largely blueflood wants to be good at APIs.
 
 ### Do you support other methods of queries apart from querying by metric name?
 Not currently. We call this tags based querying. It is a work in progress. 
