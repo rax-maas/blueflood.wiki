@@ -19,6 +19,10 @@ For the latest development version, you should clone the Blueflood repository an
 
 # Deploy
 
+# Docker 
+[If you want to use docker, you can skip rest of the Deploy section] (Docker-setup)
+
+Note that the docker setup is still experimental. 
 ## Environment Requirement
 
 The following needs to be available when deploying Blueflood:
