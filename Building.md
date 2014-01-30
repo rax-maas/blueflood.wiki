@@ -8,25 +8,12 @@ If you develop on a mac, [this knowledge base article](http://support.apple.com/
 If it isn't obvious, the Blueflood devs welcome bug reports and pull requests from outside contributors!
 
 # Testing
-Run the unit tests and integration tests before you check in code
+Run the unit tests and integration tests before you check in code:
 
 ```
 mvn verify -Pcassandra-1.2
 ```
-
-# Build Package
-If you need to build a package to deploy blueflood following the [10 Minute Guide](./10MinuteGuide), you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
-
-```
-mvn package -Pall-modules
-```
-
-If you want to skip tests when building the jar, you can turn on the according profile.
-```
-mvn package -P skip-unit-tests,all-modules
-```
-# Test
-Unit tests:
+Just the unit tests:
 ```
 mvn test
 ```
@@ -34,6 +21,17 @@ Integration tests: (Spins up an embedded Cassandra cluster)
 ```
 mvn integration-test
 mvn integration-test -P skip-unit-tests # Runs integration tests only and skips unit tests
+```
+
+# Build Package
+If you need to build a package to deploy blueflood following the [10 Minute Guide](./10MinuteGuide), you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
+```
+mvn package -Pall-modules
+```
+
+If you want to skip tests when building the jar, you can turn on the according profile:
+```
+mvn package -P skip-unit-tests,all-modules
 ```
 
 # Code Coverage Report
