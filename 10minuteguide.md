@@ -45,55 +45,36 @@ cd ~/blueflood-install
 ```
 
 ### Create blueflood configuration
-Create blueflood configuration file, <code>blueflood.conf</code>, based on the following template:
-```
-# comma-delimited list of host:port tuples.
-CASSANDRA_HOSTS=127.0.0.1:9160
-DEFAULT_CASSANDRA_PORT=9160
-ROLLUP_KEYSPACE=DATA
-CLUSTER_NAME=TEST\u0020CLUSTER
+You will need a single configuation file, <code>blueflood.conf</code> that overrides default configuration values.
+You can get a good understanding of the defaults and possible settings by examing the defaults stored in the source
 
-#comma-delimited list of host:port tuples.
-ZOOKEEPER_CLUSTER=NONE
+*  [CoreConfig.java](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/CoreConfig.java):
+   The most common settings.
+*  [ElasticIOConfig.java](https://github.com/rackerlabs/blueflood/blob/master/blueflood-elasticsearch/src/main/java/com/rackspacecloud/blueflood/service/ElasticIOConfig.java):
+   Settings related to Elastic Search indexing.
+*  [HttpConfig.java](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/service/HttpConfig.java):
+   Settings related to configuring the HTTP ingest and query endpoints.
 
-# limits the maximum number of concurrent rollups that can be taking place. These numbers will vary, but should be
-# kept reasonable. (values as high as 200 are not unreasonable, given suitable hardware.)
-MAX_ROLLUP_READ_THREADS=80
-MAX_ROLLUP_WRITE_THREADS=20
-MAX_CASSANDRA_CONNECTIONS=128
-MAX_TIMEOUT_WHEN_EXHAUSTED=1
+The most important settings (the ones you probably want to change from the defaults) are documented below:
 
-# indicates how often the scheduler will scavenge for (shard,slots) that need to be rolled up.
-SCHEDULE_POLL_PERIOD=5000
+#### CoreConfig.java
+*  __CASSANDRA\_HOSTS__: A comma delimited list of host:port tuples. These are the primary hosts that blueflood will communicate with.
+*  __DEFAULT\_CASSANDRA\_PORT__: This should be the same port included in `CASSANDRA_HOSTS`.
+*  __ROLLUP\_KEYSPACE__: The cassandra keyspace to connect to.
+*  __INGESTION\_MODULES__: A comma-delimited list of fully qualified class names indicating which ingestion modules you wish to activate.
+                           You probably should start out with `com.rackspacecloud.blueflood.service.HttpIngestionService`.
+*  __QUERY\_MODULES__: Same as above but for query modules. Start with `com.rackspacecloud.blueflood.service.HttpQueryService`.
+*  __ZOO\_KEEPER\_CLUSTER__: A comma delimited list of host:port tuples.
+                             It is recommended to set to `NONE` until you need Zookeeper to coordinate rollup slaves.
+*  __INGEST\_MODE__: Boolean that activates ingestion services.
+*  __QUERY\_MODE__: Boolean that activates query services.
+*  __ROLLUP\_MODE__: Boolean that activates rollup services.
 
-# if you find your system getting behind, but cores are not being fully utilized, follow this procedure:
-# 1. if RollupServiceMBean.getQueuedRollupCount() is big, you need to increase MAX_ROLLUP_READ_THREADS.
-
-# identifies which data shards this node is responsible for. Value values are:
-# 1. "ALL" indicates this node is responsible for rolling up all shards.
-# 2. "NONE" indicates this node will not perform rollups. It is a read/write slave.
-# 3. a comma-delimited list of integers (0-127). E.g.: "0,1,2,3,4,5,6,7"
-# Typically, in a distributed deployment, two (or more, depending on desired level of failure tolerance) boxes will be responsible for a given shard.
-# I.e, in a 4-box deployment, one might have both box0 and box1 responsible for 0-63, and both box2 + box3 responsible for 64-128
-SHARDS=All
-
-# frequency at which shard state push/pull happens in milliseconds.
-# pushes happen relatively quickly and should not be delayed.
-SHARD_PUSH_PERIOD=2000
-
-# since pulls take an order of magnitude longer than pushes, they should be spaced out.  The longer the period, the
-# higher the probability that occasional extra 5m rollups will be scheduled.  Plan on at least 50ms per shard.  So if
-# your node is managing 10 shards, it will take about 500ms to do a pull.
-SHARD_PULL_PERIOD=10000
-
-# each node can run one or more of INGEST, ROLLUP or QUERY services. This
-# setting makes that obvious and explicit.
-INGEST_MODE=true
-ROLLUP_MODE=true
-QUERY_MODE=true
-INGESTION_MODULES=com.rackspacecloud.blueflood.service.HttpIngestionService
-QUERY_MODULES=com.rackspacecloud.blueflood.service.HttpQueryService
-```
+#### HttpConfig.java
+*  __HTTP\_INGESTION\_PORT__: Port where HTTP ingestion will bind.
+*  __HTTP\_INGESTION\_HOST__: Address where HTTP ingestion will listen on.
+*  __HTTP\_METRIC\_DATA\_QUERY\_PORT__: Port where HTTP query will bind.
+*  __HTTP\_METRIC\_DATA\_QUERY\_HOST__: Address where HTTP query will listen on.
 
 ### Create Logging Configuration
 Create a log4j properties file, <code>blueflood-log4j.properties</code> based on the following template:
@@ -117,8 +98,8 @@ If your file names match those mentioned above, the following command should sta
 ```
 #!/bin/bash
 /usr/bin/java \
-        -Dblueflood.config=file:blueflood.conf \
-        -Dlog4j.configuration=file:blueflood-log4j.properties \
+        -Dblueflood.config=file:\\\path\to\blueflood.conf \
+        -Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties \
         -Xms1G \
         -Xmx1G \
         -Dcom.sun.management.jmxremote.authenticate=false \
