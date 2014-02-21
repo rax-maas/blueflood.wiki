@@ -14,7 +14,7 @@ Table of Content
 # Download
 Older and final releases of Blueflood are available at [Nexus Repository](https://oss.sonatype.org/content/repositories/snapshots/com/rackspacecloud/blueflood-all/). 
 
-For the latest development version, you should clone the Blueflood repository and build from source. You can [build](Building) it by running `mvn package -P all-modules` from the blueflood directory. It will generate a jar file in the `blueflood-all/target/` directory with the following name (note: name example assumes version 2.0.0, actual version may change faster than this document):
+For the latest development version, you should clone the Blueflood repository and build from source. You can build it by running `mvn package -P all-modules` from the blueflood directory. It will generate a jar file in the `blueflood-all/target/` directory with the following name (note: name example assumes version 2.0.0, actual version may change faster than this document):
 * blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
 
 # Deploy
