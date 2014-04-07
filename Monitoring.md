@@ -1,4 +1,4 @@
-Blueflood uses (Coda Hale Metrics)[http://metrics.codahale.com/] for metrics collection and reporting.
+Blueflood uses [Coda Hale Metrics](http://metrics.codahale.com/) for metrics collection and reporting.
 
 
 
