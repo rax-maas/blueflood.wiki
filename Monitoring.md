@@ -69,6 +69,6 @@ Indicates redoing a whole chunk of rollup work (redoing 1/128th of all rollups f
 
 It depends entirely on what your usage patterns are, what SLAs you are looking to conform to, and what roles each node is responsible for performing. However, the easiest to monitor and arguably strongest indicators of problems are listed below.
 
-**Insufficient Connections** should never go above 0.
-**Failed Cassandra operations** should not go above 0.
-**Rollup delay in seconds (95th percentile)** should be monitored with thresholds based on the SLA you want to guarantee to users regarding rollup latencies.
+* **Insufficient Connections** should never go above 0.
+* **Failed Cassandra operations** should not go above 0.
+* **Rollup delay in seconds (95th percentile)** should be monitored with thresholds based on the SLA you want to guarantee to users regarding rollup latencies.
