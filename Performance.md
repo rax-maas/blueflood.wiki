@@ -53,3 +53,4 @@ Commitlog on a Cloud Block Storage SSD.
 Blueflood run with -Xms1G -Xmx8G
 Followed http://www.datastax.com/docs/1.1/install/recommended_settings and http://www.datastax.com/documentation/cassandra/2.0/cassandra/install/installRecommendSettings.html (in that order)
 
+Full data is available at: https://docs.google.com/spreadsheet/ccc?key=0AoFIev9DdHuodG4wNXBWQ24zMlpqcGtjdlVWZS1iNHc
