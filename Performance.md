@@ -2,12 +2,14 @@ Ingestion Benchmarks:
 
 Tunables tested:
 Serverside:
+
      Metrics per batch write inside blueflood: 100 200 300 500
      Accept Threads: 1 5 10 20
 
      Write Worker Threads: 10 25 50 75 100
 
 Clientside:
+
      Batches (i.e, concurrent requests): 1 5 10 15 20 30 40 50 75 100 125 150 200
 
      Batch Size (distinct metrics per concurrent request): 1 25 50 100 200 300 400 500 600 700 800 900 1000
