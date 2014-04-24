@@ -2,7 +2,7 @@ Blueflood uses [Coda Hale Metrics](http://metrics.codahale.com/) for metrics col
 
 
 
-With many of these, only the mean is explicitly referenced, but with timers we typically watch both the mean and the 95th percentiles. The most basic and easiest to monitor and set thresholds for items have been bolded.
+With many of these only the mean is explicitly referenced, but with timers we typically watch both the mean and the 95th percentiles. The most basic and easiest to monitor and set thresholds for items have been bolded.
 
 ### Operational Dashboard
 
