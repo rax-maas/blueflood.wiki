@@ -33,7 +33,7 @@ Rollups process full-resolution data into coarser granularies of 5 minutes, 20 m
 
 Blueflood offers a flexible query model so that you get the right data you need for your specific use case.
 
-See [Data Query](wiki/Data-Query) for details
+See [Data Query](wiki/Query) for details
 
 ## What Blueflood does not do?
 
