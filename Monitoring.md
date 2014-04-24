@@ -32,7 +32,7 @@ At Rackspace, our operational dashboard contains graphs for the following metric
 	
 	Normally ~15 ms, short spikes to ~40ms are normal and okay.
 
-1. **average for batch rollups** (we think) (not used currently, we believe)
+1. **Average time taken to grab locators for a shard and schedule rollups for a given slot and gran combination**
 
 	`averageSeries(*.com.rackspacecloud.blueflood.service.RollupService.Locate-and-Schedule-Rollups-for-Slot.mean)`
 	
@@ -62,7 +62,7 @@ At Rackspace, our operational dashboard contains graphs for the following metric
 	
 	Number of metrics buffered for writes. Depends a lot on your ingestion path how to interpret. 
 
-1. **largest queue** (?)
+1. **largest queue**
 	
 	`*.com.rackspacecloud.blueflood.concurrent.InstrumentedThreadPoolExecutor.*-work-queue-size`
 	
