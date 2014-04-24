@@ -1,5 +1,3 @@
-##Ingestion Benchmarks:
-
 ###Tunables tested:
 
 #####Serverside:
