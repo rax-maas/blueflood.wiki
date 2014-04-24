@@ -32,7 +32,7 @@ At Rackspace, our operational dashboard contains graphs for the following metric
 	
 	Normally ~15 ms, short spikes to ~40ms are normal and okay.
 
-1. **Average time taken to grab locators for a shard and schedule rollups for a given slot and gran combination**
+1. **average time taken to grab locators for a shard and schedule rollups for a given slot and gran combination**
 
 	`averageSeries(*.com.rackspacecloud.blueflood.service.RollupService.Locate-and-Schedule-Rollups-for-Slot.mean)`
 	
