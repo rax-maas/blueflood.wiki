@@ -156,14 +156,15 @@ If your file names match those mentioned above, the following command should sta
 ## Setting up blueflood on Intellij IDEA
 
  * Run `mvn idea:idea from the root of your project checkout to create IDEA project files
- * Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify like `INGEST_MODE=true`, `ROLLUP_MODE=false` and `QUERY_MODE=false` in your blueflood.conf and then supply as it as a VM argument in the run configuration i.e `-Dblueflood.config=file://path/to/blueflood.conf`
+ * Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify like `INGEST_MODE=true`, `ROLLUP_MODE=false` and `QUERY_MODE=false` in your blueflood.conf and then supply as it as a VM argument in the run configuration i.e 
+`-Dblueflood.config=file://path/to/blueflood.conf`
  * Other configurations you might want to supply in VM arguments are 
 ```
--Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties
--Dcom.sun.management.jmxremote.authenticate=false
--Dcom.sun.management.jmxremote.ssl=false
--Djava.rmi.server.hostname=localhost
--Dcom.sun.management.jmxremote.port=9180
+  -Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties
+  -Dcom.sun.management.jmxremote.authenticate=false
+  -Dcom.sun.management.jmxremote.ssl=false
+  -Djava.rmi.server.hostname=localhost
+  -Dcom.sun.management.jmxremote.port=9180
 ```
  * Supply the main class as `com.rackspacecloud.blueflood.service.BluefloodServiceStarter` for all the run configurations 
 
