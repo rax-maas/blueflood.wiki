@@ -71,8 +71,6 @@ sudo apt-get install maven
 git clone git@github.com:rackerlabs/blueflood.git
 ```
 
-# If you are using Intellij as IDE generate project files by running `mvn idea:idea` from the root of your blueflood project checkout
-
 ## Create Blueflood Schema in Cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
 
@@ -155,6 +153,11 @@ If your file names match those mentioned above, the following command should sta
         -Dcom.sun.management.jmxremote.port=9180 \
         -classpath blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
 ```
+
+# Setting up blueflood on Intellij IDEA
+
+ * Create IDEA project file by running `mvn idea:idea` from the project root
+
 # Test Blueflood API
 ## Send Numeric Metrics
 The following is the curl command for Blueflood API. The <code>tenant-id</code> is how Blueflood supports mulch-tenant. Metric names under different tenant-id will always treated as different metrics even if they are identical.
