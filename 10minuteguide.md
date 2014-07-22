@@ -54,11 +54,18 @@ sudo apt-get install maven
 ```
 
 
-* Cassandra 1.0.8, 1.1 or 1.2
- * [Ubuntu based installation](http://wiki.apache.org/cassandra/DebianPackaging)
- * [Linux based installation](http://wiki.apache.org/cassandra/GettingStarted)
+* Install cassandra
 
-## Clone blueflood repository
+```
+ * Get the latest version of cassandra from here: http://cassandra.apache.org/download/
+ * Create a directory($CASSANDRA_HOME) where all the cassandra files will reside.
+ * Edit conf/cassandra.yaml to make the following changes:
+   * data_file_directories to ~/$CASSANDRA_HOME/data
+   * commitlog_directory to ~/$CASSANDRA_HOME/commitlog
+   * saved_caches_directory to ~/$CASSANDRA_HOME/saved_cache
+```
+ 
+## Clone blueflood repository 
 
 ```
 git clone git@github.com:rackerlabs/blueflood.git
