@@ -27,7 +27,7 @@ Note that the docker setup is still experimental.
 
 The following needs to be available when deploying Blueflood:
 
-* Java 7 
+ * Java 7 
 
 ```
 For ubuntu based installations:
@@ -37,19 +37,32 @@ sudo apt-get update
 sudo apt-get install oracle-java7-installer
 ```
 
-* Install git
+ * Install git
 
 ```
 For ubuntu based installations:
 
 sudo apt-get install git
 ```
+ 
+ * Install maven
 
+```
+For ubuntu based installations:
+
+sudo apt-get install maven
+```
 
 
 * Cassandra 1.0.8, 1.1 or 1.2
  * [Ubuntu based installation](http://wiki.apache.org/cassandra/DebianPackaging)
  * [Linux based installation](http://wiki.apache.org/cassandra/GettingStarted)
+
+## Clone blueflood repository
+
+```
+git clone git@github.com:rackerlabs/blueflood.git
+```
 
 ## Create Blueflood Schema in Cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
