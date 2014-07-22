@@ -26,7 +26,24 @@ Note that the docker setup is still experimental.
 ## Environment Requirement
 
 The following needs to be available when deploying Blueflood:
-* Java 6 or Java 7
+
+* Java 7 
+For ubuntu based installations:
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java7-installer
+```
+
+* Install git
+For ubuntu based installations:
+```
+sudo apt-get install git
+```
+
+
+
 * Cassandra 1.0.8, 1.1 or 1.2
  * [Ubuntu based installation](http://wiki.apache.org/cassandra/DebianPackaging)
  * [Linux based installation](http://wiki.apache.org/cassandra/GettingStarted)
