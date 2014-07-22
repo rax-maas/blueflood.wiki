@@ -28,6 +28,7 @@ Note that the docker setup is still experimental.
 The following needs to be available when deploying Blueflood:
 
 * Java 7 
+
 For ubuntu based installations:
 
 ```
@@ -37,6 +38,7 @@ sudo apt-get install oracle-java7-installer
 ```
 
 * Install git
+
 For ubuntu based installations:
 ```
 sudo apt-get install git
