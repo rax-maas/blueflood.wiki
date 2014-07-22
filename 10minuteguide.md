@@ -29,9 +29,9 @@ The following needs to be available when deploying Blueflood:
 
 * Java 7 
 
+```
 For ubuntu based installations:
 
-```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java7-installer
@@ -39,8 +39,9 @@ sudo apt-get install oracle-java7-installer
 
 * Install git
 
-For ubuntu based installations:
 ```
+For ubuntu based installations:
+
 sudo apt-get install git
 ```
 
