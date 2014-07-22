@@ -153,10 +153,8 @@ If your file names match those mentioned above, the following command should sta
         -Dcom.sun.management.jmxremote.port=9180 \
         -classpath blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
 ```
+## Setting up blueflood on Intellij IDEA
 
-# Setting up blueflood on Intellij IDEA
-
- * Create IDEA project file by running `mvn idea:idea` from the project root
 
 # Test Blueflood API
 ## Send Numeric Metrics
