@@ -74,8 +74,8 @@ git clone git@github.com:rackerlabs/blueflood.git
 ## Create Blueflood Schema in Cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
 
-This can be done on the command line via something like this being run from the blueflood directory (assumes cassandra is installed in /opt/, listening on 127.0.0.1, and currently running):
-`/opt/cassandra/bin/cassandra-cli -f ./src/cassandra/cli/load.script -h 127.0.0.1 -p 9160`
+This can be done on the command line via something like this being run from the blueflood project checkout root with cassandra running on localhost:9160:
+`$CASSANDRA_HOME/bin/cassandra-cli -f ./src/cassandra/cli/load.script -h 127.0.0.1 -p 9160`
 
 ## Set up Blueflood Instance
 
