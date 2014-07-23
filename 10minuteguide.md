@@ -2,7 +2,7 @@ Table of Content
 
 [Deploy](10minuteguide#deploy)
 * [Environment Requirements](10minuteguide#environment-requirements)
-* [Set up Blueflood](10minuteguide#set-up-blueflood)
+* [Setting up Blueflood](10minuteguide#setting-up-blueflood)
 
 [Test Blueflood API](10minuteguide#test-blueflood-api)
 * [Send Numeric Metrics with Curl](10minuteguide#send-numeric-metrics)
