@@ -13,11 +13,9 @@ Table of Content
  
 ## Environment Requirements
 
-The following needs to be available when deploying Blueflood:
+The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation)
 
  * Java 7 
-
- For ubuntu based installations:
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
@@ -27,20 +25,15 @@ sudo apt-get install oracle-java7-installer
 
  * Install git
 
- For ubuntu based installations:
-
 ```
 sudo apt-get install git
 ```
  
  * Install maven
 
- For ubuntu based installations:
-
 ```
 sudo apt-get install maven
 ```
-
 
 * Install cassandra
 
@@ -59,7 +52,7 @@ sudo apt-get install maven
 git clone git@github.com:rackerlabs/blueflood.git
 ```
 
-## Create Blueflood Schema in Cassandra
+## Load blueflood schema in cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
 
 This can be done on the command line via something like this being run from the blueflood project checkout root with cassandra running on localhost:9160:
