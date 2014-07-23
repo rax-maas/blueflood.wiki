@@ -128,7 +128,7 @@ If your file names match those mentioned above, the following command should sta
         -Dcom.sun.management.jmxremote.port=9180 \
         -classpath blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
 ```
-## Setting up blueflood on Intellig IDEA
+### Setting up blueflood on Intellig IDEA
 
  * Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
  * Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify like `INGEST_MODE=true`, `ROLLUP_MODE=false` and `QUERY_MODE=false` in your blueflood.conf and then supply as it as a VM argument in the run configuration 
