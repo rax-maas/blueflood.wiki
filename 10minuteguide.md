@@ -1,9 +1,8 @@
 Table of Content
 
 [Deploy](10minuteguide#deploy)
-* [Environment Requirement](10minuteguide#environment-requirement)
-* [Create Blueflood Schema in Cassandra](10minuteguide#create-blueflood-schema-in-cassandra)
-* [Set up Blueflood Instance](10minuteguide#set-up-blueflood-instance)
+* [Environment Requirements](10minuteguide#environment-requirements)
+* [Set up Blueflood](10minuteguide#set-up-blueflood)
 
 [Test Blueflood API](10minuteguide#test-blueflood-api)
 * [Send Numeric Metrics with Curl](10minuteguide#send-numeric-metrics)
