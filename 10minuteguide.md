@@ -46,28 +46,15 @@ sudo apt-get install maven
    * saved_caches_directory to ~/$CASSANDRA_HOME/saved_cache
 ```
  
-## Clone blueflood repository 
+## Setting up blueflood
 
-```
-git clone git@github.com:rackerlabs/blueflood.git
-```
+### Checkout the latest source code from github `git clone git@github.com:rackerlabs/blueflood.git`
 
-## Load blueflood schema in cassandra
+### Load blueflood schema in cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
 
 This can be done on the command line via something like this being run from the blueflood project checkout root with cassandra running on localhost:9160:
 `$CASSANDRA_HOME/bin/cassandra-cli -f ./src/cassandra/cli/load.script -h 127.0.0.1 -p 9160`
-
-## Set up Blueflood Instance
-
-### Copy the blueflood package
-Create a directory for blueflood and copy the [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries: 
-
-```bf.sh
-mkdir ~/blueflood-install
-cp blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar ~/blueflood-install
-cd ~/blueflood-install
-```
 
 ### Create blueflood configuration
 You will need a [single configuation file](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/resources/configDefaults/blueflood.properties), <code>blueflood.conf</code> 
@@ -118,7 +105,11 @@ log4j.logger.org.apache.http.headers=INFO
 log4j.rootLogger=INFO, console
 ```
 
-### Start blueflood
+### Packaging the blueflood uber.jar
+
+Create an [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries by running `mvn package -P all-modules` from blueflood project root. The uber jar will be found under $PROJECT_HOME/blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
+
+### Running blueflood
 If your file names match those mentioned above, the following command should start your blueflood instance from the blueflood directory where you put the files:
 
 ```
@@ -134,7 +125,7 @@ If your file names match those mentioned above, the following command should sta
         -Dcom.sun.management.jmxremote.port=9180 \
         -classpath blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
 ```
-## Setting up blueflood on Intellij IDEA
+## Setting up blueflood on Intellig IDEA
 
  * Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
  * Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify like `INGEST_MODE=true`, `ROLLUP_MODE=false` and `QUERY_MODE=false` in your blueflood.conf and then supply as it as a VM argument in the run configuration 
