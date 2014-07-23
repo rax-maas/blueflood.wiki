@@ -48,7 +48,8 @@ sudo apt-get install maven
  
 ## Setting up blueflood
 
-### Checkout the latest source code from github `git clone git@github.com:rackerlabs/blueflood.git`
+### Checkout the latest source code from github 
+`git clone git@github.com:rackerlabs/blueflood.git`
 
 ### Load blueflood schema in cassandra
 Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
