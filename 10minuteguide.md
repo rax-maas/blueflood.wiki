@@ -43,6 +43,8 @@ sudo apt-get install maven
    * data_file_directories to ~/$CASSANDRA_HOME/data
    * commitlog_directory to ~/$CASSANDRA_HOME/commitlog
    * saved_caches_directory to ~/$CASSANDRA_HOME/saved_cache
+ * Run cassandra:
+   * $CASSANDRA_HOME/bin/cassandra
 ```
  
 ## Setting up blueflood
