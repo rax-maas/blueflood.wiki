@@ -12,7 +12,7 @@ Table of Content
  
 ## Environment Requirements
 
-The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation; osx specific installation differences are also mentioned.)
+The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation; OSX specific installation differences are also mentioned.)
 
  *    Java 7 
 
