@@ -12,14 +12,18 @@ Table of Content
  
 ## Environment Requirements
 
-The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation)
+The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation; osx specific installation differences are also mentioned.)
 
- * Java 7 
+ *    Java 7 
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java7-installer
+```
+  For OSX: 
+```
+download the JDK from the Oracle website: http://www.oracle.com/technetwork/java/javase/downloads/index.html
 ```
 
  * Install git
@@ -27,11 +31,19 @@ sudo apt-get install oracle-java7-installer
 ```
 sudo apt-get install git
 ```
+  For OSX: 
+```
+brew install git
+```
  
  * Install maven
 
 ```
 sudo apt-get install maven
+```
+  For OSX: 
+```
+brew install maven
 ```
 
 * Install cassandra
