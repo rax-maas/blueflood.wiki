@@ -162,7 +162,7 @@ i.e `-Dblueflood.config=file://path/to/blueflood.conf`
 ## API Version
 
 The current API version is '`2.0`'.
-The [deprecated v1.0](wiki/v1.0-endpoints) endpoints still work but will be replaced in a future release of Blueflood.
+The [deprecated v1.0](v1.0-endpoints) endpoints still work but will be replaced in a future release of Blueflood.
 
 ## Send Numeric Metrics
 The following is the curl command for Blueflood API. The <code>tenant-id</code> is how Blueflood supports mulch-tenant. Metric names under different tenant-id will always treated as different metrics even if they are identical.
