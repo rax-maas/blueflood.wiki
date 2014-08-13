@@ -158,10 +158,16 @@ i.e `-Dblueflood.config=file://path/to/blueflood.conf`
 
 
 # Test Blueflood API
+
+## API Version
+
+The current API version is '`2.0`'.
+The [deprecated v1.0](wiki/v1.0-endpoints) endpoints still work but will be replaced in a future release of Blueflood.
+
 ## Send Numeric Metrics
 The following is the curl command for Blueflood API. The <code>tenant-id</code> is how Blueflood supports mulch-tenant. Metric names under different tenant-id will always treated as different metrics even if they are identical.
 ```
-curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d \
+curl -i -X POST 'http://localhost:19000/v2.0/tenant-id/ingest' -d \
   '[
       {
         "collectionTime": 1376509892612,
@@ -185,7 +191,7 @@ curl -i -X POST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d 
 ```
 ## Retrieve Metrics
 ```
-curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.one?from=1376509892611&to=1376509892613&points=200'
+curl -i -X GET 'http://localhost:20000/v2.0/tenant-id/views/example.metric.one?from=1376509892611&to=1376509892613&points=200'
 ```
 
 This will retrieve the metrics data as
@@ -218,30 +224,31 @@ curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_
 The available fields are: average, variance, min, max, numPoints
 
 ## String Metrics
-Blueflood automatically detects string metrics and will only store an entry when the value changes. Currently this model works best when the string values are sent in in separate requests
+Blueflood automatically detects string metrics and will only store an entry when the value changes. Currently this model works best when the string values are sent in in separate requests.
+
 ```
-curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
+curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
   [{
     "collectionTime": 1406509892614,
     "ttlInSeconds": 172800,
     "metricValue":"FAIL",
     "metricName": "example.metric.string.one"
     }]'
-curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
+curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
   [{
     "collectionTime": 1406509892614,
     "ttlInSeconds": 172800,
     "metricValue":"FAIL",
     "metricName": "example.metric.string.one"
     }]'
-curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
+curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
   [{
     "collectionTime": 1406509892615,
     "ttlInSeconds": 172800,
     "metricValue":"FAIL",
     "metricName": "example.metric.string.one"
     }]'
-curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
+curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
   [{
     "collectionTime": 1406509892616,
     "ttlInSeconds": 172800,
@@ -251,7 +258,7 @@ curl -i -XPOST 'http://localhost:19000/v1.0/tenant-id/experimental/metrics' -d '
 ```
 With the following command, you will see that only the first "FAIL" and the last "PASS" will be restored:
 ```
-curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_data/example.metric.string.one?from=1406509892614&to=1406509892616&points=200'
+curl -i -X GET 'http://localhost:20000/v2.0/tenant-id/views/example.metric.string.one?from=1406509892614&to=1406509892616&points=200'
 ```
 Result:
 ```
@@ -285,7 +292,7 @@ Content-Length: 350
 You can also get data for a list of metrics. The maximum number of metrics that can be fetched is set to 100 by default (configurable). Here is the curl command to get two metrics:
 
 ```
-curl -i -X POST 'http://localhost:20000/v1.0/ac12a36b5c-5313-11e3-ba22-000c29da7d83/experimental/views/metric_data?from=1384975594392&to=1385178594392&points=100' -d \
+curl -i -X POST 'http://localhost:20000/v2.0/ac12a36b5c-5313-11e3-ba22-000c29da7d83/views?from=1384975594392&to=1385178594392&points=100' -d \
   '[
       'met.42f287ca-5313-11e3-99ba-000c29da7d83',
       'met.12a3a658-5313-11e3-ba22-000c29da7d83'
@@ -340,6 +347,8 @@ Content-Length: 749
 An alternate way to interact with blueflood is to use the [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) and [retrieve.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/retrieve.py) scripts to ingest data into blueflood and retrieve aggregated metrics.
 
 If you run [ingest.py] (https://github.com/rackerlabs/blueflood/blob/master/demo/ingest.py) against the blueflood instance that you set up, it will generate large number of metric data and push them into Blueflood. The following is an example of output. Yours will have different metric name and tenant id.
+
+<b>NOTE:</b> These scripts currently use the v1.0 endpoints, which are deprecated.
 
 ```
 > ./ingest.py
@@ -404,7 +413,7 @@ http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/
 
 You can change the number of points and see how you get different granularities of rolled up data. The retrieve script also prints out the URL for the retrieve API. You can use curl and add additional parameters that are not supported by the retrieve metrics.
 ```
-curl -i -X GET 'http://localhost:20000/v1.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/experimental/views/metric_data/met.2211ecf0-15c2-11e3-a505-bc764e10e18e?from=1378233729069&to=1378436729069&points=100&select=average,variance'
+curl -i -X GET 'http://localhost:20000/v2.0/ac2210dd10-15c2-11e3-a505-bc764e10e18e/views/met.2211ecf0-15c2-11e3-a505-bc764e10e18e?from=1378233729069&to=1378436729069&points=100&select=average,variance'
 ```
 ```
 HTTP/1.1 200 OK
