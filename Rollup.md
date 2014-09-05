@@ -88,14 +88,15 @@ At the end of ingestion, these states of shard and slot are updated in the class
 ```
 
 Schedule Context is passed to the BatchWriter during ingestion [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/inputs/handlers/HttpMetricsIngestionServer.java#L141).
+
 This ScheduleContext (update method) will use the ShardStateManager and SlotState to save which slots need to be rolled up [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ScheduleContext.java#L92)
-, ie the slots managed that need to be rolled up are marked dirty in ShardStateManager. 
-[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L186)
+, ie the slots managed that need to be rolled up are marked dirty in ShardStateManager 
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L186).
 
 ### ShardStatePusher 
 This is an independent service that is started in the BlueFloodServiceStarter class when Ingestion, Rollup, Query services are started. This service takes the slots marked dirty in ShardStateManager and pushes their state to Cassandra in the Metrics_State cf.
 
-[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java):
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java)
 
 ### ShardStatePuller 
 Does the exact inverse of the ShardStatePusher. Reads Metrics_State cf and populates the ShardStateManager data structures. 
