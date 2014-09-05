@@ -20,10 +20,10 @@ Notes on RollupTool.java:
 
    Example:
 ```
-key                                                                             | column1     | value
----------------------------------------------------------------------------------+-------------+------------------------
-                                                    tg_tenant.example.metric.one | rollup_type | 0x040842465f4241534943
-                                                    tg_tenant.example.metric.one |        type |               0x040149
+                        key  | column1     | value
+-----------------------------+-------------+------------------------
+tg_tenant.example.metric.one | rollup_type | 0x040842465f4241534943
+tg_tenant.example.metric.one |        type |               0x040149
 ```
 
 1. For each granularity, RollupTool.java gets the discrete range of time intervals that lie between the specified start and stop times.
@@ -58,24 +58,50 @@ The metrics are partitioned into shards.  ie., each shard is responsible for a s
 If the collectionTime at the 5m granularity falls in the slot 100, after rollups the corresponding collectionTime slot for granularity 20m will be 100/4 = 25. [Granularity Code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/rollup/Granularity.java#L44)
 
 ### Ingestion:
-Schedule Context is passed to the BatchWriter during ingestion. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/inputs/handlers/HttpMetricsIngestionServer.java#L141)
+During ingestion itself, a shard is assigned to the incoming metric. Following is a snap shot of the Metrics_Locator CF after Ingestion. 
 
+```
+ key | column1                             | value
+-----+-------------------------------------+-------
+  13 | tgtenantrollup.example.metric.three |      
+  13 |           tgtest.example.metric.one |      
+  96 |   tgtenantrollup.example.metric.two |      
+  22 |   tgtenantrollup.example.metric.one |  
+```
+In this example, the key column contains the Shard, column1 contains the metrics locator. For example, **tgtenantrollup.example.metric.three** has been assigned shard 13, **tgtenantrollup.example.metric.two** has been assigned the shard 96. 
+
+Also during ingestion, the Slot will for each Granularity will also be calculate. In the following example, Shard 96 (_tgtenantrollup.example.metric.two_) is managing Slot 6 for the granularity 1440m (1 day), 
+Slot 448 for the 20m granularity and so on. The **A** represents **Active** state ie rollups have not completed for this Shard-Slot-Granularity tuple. This example is from the **Metrics_State** cf.
+ 
+At the end of ingestion, these states of Shard and Slot are updated in the class ShardStateManager. This is in-memory representation is regularly written to the database, namely the Metrics_State cf by ShardStatePusher. 
+
+```
+ key | column1           | value
+-----+-------------------+---------------
+  96 | metrics_1440m,6,A | 1206509892855
+  96 | metrics_20m,448,A | 1206509892855
+  96 | metrics_240m,37,A | 1206509892855
+  96 | metrics_5m,1795,A | 1206509892855
+  96 | metrics_60m,149,A | 1206509892855
+```
+
+Schedule Context is passed to the BatchWriter during ingestion. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/inputs/handlers/HttpMetricsIngestionServer.java#L141)
 This ScheduleContext (update method) will use the ShardStateManager and SlotState to save which slots need to be rolled up [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ScheduleContext.java#L92)
 , ie the slots managed that need to be rolled up are marked dirty in ShardStateManager. 
 [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L186)
 
 ### ShardStatePusher 
-[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java):
-This is an independent service that is started when Ingestion, Rollup Services are started. 
-This service takes the Slots marked dirty in ShardStateManager and pushes their state to Cassandra in the Metrics_State column family. The following means that the slot 6 for granularity metrics_1440m is Active(A). And this slot is managed by shard 13. 
+This is an independent service that is started in the BlueFloodServiceStarter class when Ingestion, Rollup, Query services are started. This service takes the Slots marked dirty in ShardStateManager and pushes their state to Cassandra in the Metrics_State cf. The following means that the slot 6 for granularity metrics_1440m is Active(A). And this slot is managed by shard 13. 
 ```
  13 | metrics_1440m,6,A | 1206509892814
  13 | metrics_20m,448,A | 1206509892814
 ```
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java):
 
 ### ShardStatePuller 
+Does the exact inverse of the ShardStatePusher. Reads Metrics_State cf and populates the ShardStateManager data structures. 
+
 [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePuller.java)
-Does the exact inverse of the ShardStatePusher. Reads metrics_state column family and populates the ShardStateManager data structures (maps)
 
 ### RollupService 
 It has 3 thread pools - LocatorFetch, RollupRead, RollupWrite
