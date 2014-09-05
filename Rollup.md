@@ -110,7 +110,7 @@ It has 3 thread pools - LocatorFetch, RollupRead, RollupWrite [code](https://git
 [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L83)
 Retrieves all the locators of the metrics that need to be rolled up for a particular _shard_ from Metrics_Locator cf. The ScheduleContext tells the RollupService which _SlotKey_ (combination of shard, granularity and slot) needs to be rolledup. 
 
-The shard to the LocatorFetchRunnable to retrieve all locators.
+The shard is extracted from the slotkey and given to the LocatorFetchRunnable to retrieve all locators.
 It then creates an ExecutionContext for executing the rollups. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L145) If any exception occurs while executing the rollups, the ExecutionContext is marked successful or unsuccessful. If it is marked unsuccessful, the ScheduleContext is told to schedule the whole batch of rollups again. 
 
 **RollupRunnable:**
