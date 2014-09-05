@@ -1,0 +1,98 @@
+# Rollup Tool 
+Understanding Rollups is easier once you follow the logic of the rollup operation for a single metric for a single tenant. 
+
+### Rolling up a single metric for a single tenant between start and end times: 
+File: [RollupTool.java](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/tools/ops/RollupTool.java)
+
+Inputs expected are:
+
+   * tenant id
+   * metric id
+   * start timestamp
+   * end timestamp
+   
+
+Notes on RollupTool.java:
+
+1. For each granularity, the rollups are recomputed from the adjacent lower granularity.
+
+1. RollupTool.java gets 'rollup type' from columnFamily metrics_metadata. Mostly, the 'rollup type' will be BF_BASIC for the simplest case.
+
+   Example:
+```
+key                                                                             | column1     | value
+---------------------------------------------------------------------------------+-------------+------------------------
+                                                    tg_tenant.example.metric.one | rollup_type | 0x040842465f4241534943
+                                                    tg_tenant.example.metric.one |        type |               0x040149
+```
+
+1. For each granularity, RollupTool.java gets the discrete range of time intervals that lie between the specified start and stop times.
+
+1. For each interval, RollupTool.java gets the data to be rolled up from the previous granularity.
+   * For example, if the granularity to rollup is 5m then the previous lower granularity is FULL. Therefore, the source data will be from the 'metrics_full' column family and the destination data will be going into metrics_5m
+
+1. The rollup is different depending on whether the rollup is rolling up raw data or rollup data
+   * If we are computing the 5m rollups, the previous granularity will be FULL.  In this case, RollupTool.java will use the RollupComputer class 'Rollup.BasicFromRaw.'
+   * If we are rolling up the 20m granularity the previous granularity will be 5m which is itself rollup data. Since we are computing a rollup from previously rolled up data RollupTool.java will use the RollupComputer class 'Rollup.BasicFromBasic.' 
+
+   * The difference is demonstrated here: 
+```
+average.handleFullResMetric(numericMetric.getValue()); ///Rollup from RAW
+average.handleRollupMetric(basicRollup); //Rollup from Rollup
+```
+
+# Rollup Service
+
+### Important Terms
+
+**Shards**: 
+The metrics are partitioned into shards.  ie., each shard is responsible for a set of slots. 
+
+**Slots**: The number of locations to save a metric within a certain time period.  This is equal to the number of times a discrete 'granularity' occurs over a given time range.  For example:
+
+  * Over a 14 day period, the number of 5-minute blocks is 4032.  Hence, the number of 5m slots over a 14-day period is 4032.
+     * (14 days * 24 hours * 12 five-minute periods in an hour = 4032)
+  * For the 20m granularity over 14 days, the number of slots is 1008.
+     * (14 days * 24 hours * 3 twenty-minute periods in an hour = 1008)
+
+If the collectionTime at the 5m granularity falls in the slot 100, after rollups the corresponding collectionTime slot for granularity 20m will be 100/4 = 25. [Granularity Code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/rollup/Granularity.java#L44)
+
+### Ingestion:
+Schedule Context is passed to the BatchWriter during ingestion. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/inputs/handlers/HttpMetricsIngestionServer.java#L141)
+
+This ScheduleContext (update method) will use the ShardStateManager and SlotState to save which slots need to be rolled up [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ScheduleContext.java#L92)
+, ie the slots managed that need to be rolled up are marked dirty in ShardStateManager. 
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L186)
+
+### ShardStatePusher 
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java):
+This is an independent service that is started when Ingestion, Rollup Services are started. 
+This service takes the Slots marked dirty in ShardStateManager and pushes their state to Cassandra in the Metrics_State column family. The following means that the slot 6 for granularity metrics_1440m is Active(A). And this slot is managed by shard 13. 
+```
+ 13 | metrics_1440m,6,A | 1206509892814
+ 13 | metrics_20m,448,A | 1206509892814
+```
+
+### ShardStatePuller 
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePuller.java)
+Does the exact inverse of the ShardStatePusher. Reads metrics_state column family and populates the ShardStateManager data structures (maps)
+
+### RollupService 
+It has 3 thread pools - LocatorFetch, RollupRead, RollupWrite
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/RollupService.java#L135)
+
+**LocatorFetchRunnable:**
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L83)
+Retrieves all the locators of the metrics that need to be rolled up for a particular shard from metrics_locator column family. The ScheduleContext tells the RollupService which slotKey (combination of shard, Granularity and slot) needs to 
+be rolledup. The Rollup Service passes the shard to the LocatorFetch Runnable to retrieve all locators.
+It then creates an ExecutionContext for executing the rollups. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L145) If any exception occurs while executing the rollups, the ExecutionContext is marked successful or unsuccessful. If it is marked unsuccessful, the ScheduleContext is told to schedule the whole batch of rollups again. 
+
+**RollupRunnable:**
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/RollupRunnable.java)
+This is the runnable that actually performs the work of doing the rollups. The logic of this runnable is very similar to the RollupTool documented above. 
+
+**SlotStateManager:**
+It manages the slots for a particular Shard. It is a part of ShardStateManager
+Quirk for delayed metrics [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L190):
+
+In createOrUpdateForSlotAndMillisecond(), if a metric is ingested for which data has already been rolled up (X), then the rolled up data is again marked Active (A). So that it gets picked up again for rollups by the ScheduleContext. 
