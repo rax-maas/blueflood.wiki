@@ -57,7 +57,7 @@ The metrics are partitioned into shards.  ie., each shard is responsible for a s
 
 If the collectionTime at the 5m granularity falls in the slot 100, after rollups the corresponding collectionTime slot for granularity 20m will be 100/4 = 25. [Granularity Code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/rollup/Granularity.java#L44)
 
-### Ingestion:
+### Setup for Rollups during Ingestion:
 During ingestion itself, a shard is assigned to the incoming metric. Following is a snap shot of the Metrics_Locator CF after Ingestion. 
 
 ```
