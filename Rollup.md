@@ -70,7 +70,7 @@ During ingestion itself, a shard is assigned to the incoming metric. Following i
 ```
 In this example, the key column contains the Shard, column1 contains the metrics locator. For example, **tgtenantrollup.example.metric.three** has been assigned shard 13, **tgtenantrollup.example.metric.two** has been assigned the shard 96. 
 
-Also during ingestion, the Slot will for each Granularity will also be calculate. In the following example, Shard 96 (_tgtenantrollup.example.metric.two_) is managing Slot 6 for the granularity 1440m (1 day), 
+Also during ingestion, the slot for each granularity will also be calculated. In the following example, Shard 96 (_tgtenantrollup.example.metric.two_) is managing Slot 6 for the granularity 1440m (1 day), 
 Slot 448 for the 20m granularity and so on. The **A** represents **Active** state ie rollups have not completed for this Shard-Slot-Granularity tuple. This example is from the **Metrics_State** cf.
  
 At the end of ingestion, these states of Shard and Slot are updated in the class ShardStateManager. This is in-memory representation is regularly written to the database, namely the Metrics_State cf by ShardStatePusher. 
