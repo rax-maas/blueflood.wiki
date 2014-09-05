@@ -96,3 +96,13 @@ It manages the slots for a particular Shard. It is a part of ShardStateManager
 Quirk for delayed metrics [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L190):
 
 In createOrUpdateForSlotAndMillisecond(), if a metric is ingested for which data has already been rolled up (X), then the rolled up data is again marked Active (A). So that it gets picked up again for rollups by the ScheduleContext. 
+
+
+### Total number of Rollups a day:
+
+* 5m rollups = 288
+* 20m rollups = 72
+* 1h rollups = 24
+* 4h rollups = 6
+* 1d rollups = 1
+* Total = 391
