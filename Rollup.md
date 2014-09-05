@@ -96,7 +96,7 @@ This is an independent service that is started in the BlueFloodServiceStarter cl
  13 | metrics_1440m,6,A | 1206509892814
  13 | metrics_20m,448,A | 1206509892814
 ```
-[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java):
+[code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStatePusher.java)
 
 ### ShardStatePuller 
 Does the exact inverse of the ShardStatePusher. Reads Metrics_State cf and populates the ShardStateManager data structures. 
@@ -109,16 +109,21 @@ It has 3 thread pools - LocatorFetch, RollupRead, RollupWrite
 
 **LocatorFetchRunnable:**
 [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L83)
-Retrieves all the locators of the metrics that need to be rolled up for a particular shard from metrics_locator column family. The ScheduleContext tells the RollupService which slotKey (combination of shard, Granularity and slot) needs to 
-be rolledup. The Rollup Service passes the shard to the LocatorFetch Runnable to retrieve all locators.
-It then creates an ExecutionContext for executing the rollups. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L145) If any exception occurs while executing the rollups, the ExecutionContext is marked successful or unsuccessful. If it is marked unsuccessful, the ScheduleContext is told to schedule the whole batch of rollups again. 
+
+Retrieves all the locators of the metrics that need to be rolled up for a particular shard from metrics_locator column family. 
+
+The ScheduleContext tells the RollupService which SlotKey (combination of shard, granularity and slot) needs to be rolledup. The RollupService passes the shard (that it gets from the SlotKey) to the LocatorFetchRunnable. It then retrieve all metric locators for that particular shard from the database. 
+
+It then creates an ExecutionContext for executing the rollups [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/LocatorFetchRunnable.java#L145). If any exception occurs while executing the rollups, the ExecutionContext is marked successful or unsuccessful. If it is marked unsuccessful, the ScheduleContext is told to schedule the whole batch of rollups again. 
 
 **RollupRunnable:**
 [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/RollupRunnable.java)
+
 This is the runnable that actually performs the work of doing the rollups. The logic of this runnable is very similar to the RollupTool documented above. 
 
 **SlotStateManager:**
-It manages the slots for a particular Shard. It is a part of ShardStateManager
+It manages the slots for a particular Shard. It is a part of ShardStateManager.
+
 Quirk for delayed metrics [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L190):
 
 In createOrUpdateForSlotAndMillisecond(), if a metric is ingested for which data has already been rolled up (X), then the rolled up data is again marked Active (A). So that it gets picked up again for rollups by the ScheduleContext. 
