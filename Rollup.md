@@ -87,7 +87,7 @@ At the end of ingestion, these states of shard and slot are updated in the class
   96 | metrics_60m,149,A | 1206509892855
 ```
 
-Schedule Context is passed to the BatchWriter during ingestion. [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/inputs/handlers/HttpMetricsIngestionServer.java#L141)
+Schedule Context is passed to the BatchWriter during ingestion [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-http/src/main/java/com/rackspacecloud/blueflood/inputs/handlers/HttpMetricsIngestionServer.java#L141).
 This ScheduleContext (update method) will use the ShardStateManager and SlotState to save which slots need to be rolled up [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ScheduleContext.java#L92)
 , ie the slots managed that need to be rolled up are marked dirty in ShardStateManager. 
 [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L186)
