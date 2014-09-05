@@ -118,6 +118,7 @@ This is the runnable that actually performs the work of doing the rollups. The l
 
 **SlotStateManager:**
 It manages the slots for a particular Shard. It is a part of ShardStateManager
+
 Quirk for delayed metrics [code](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ShardStateManager.java#L190):
 
 In createOrUpdateForSlotAndMillisecond(), if a metric is ingested for which data has already been rolled up (X), then the rolled up data is again marked Active (A). So that it gets picked up again for rollups by the ScheduleContext. 
