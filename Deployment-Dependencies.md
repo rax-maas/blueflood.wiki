@@ -5,17 +5,7 @@ There are several required and optional dependencies that Blueflood uses.
 [Cassandra](http://cassandra.apache.org) is a required dependency for ingestion, rollup and query.
 This is where Blueflood stores __ALL__ of its data.
 
-Blueflood works with all recent versions of Cassandra (1.0, 1.1, 1.2), except 2.x.
-
-#### Cassandra 2.x
-
-Blueflood uses the [Astyanax](https://github.com/Netflix/astyanax) library to access Cassandra data.
-Astyanax does not currently support Cassandra 2.x.
-
-Options for supporting Cassandra 2.x are:
-
-1. Wait for Astyanax to support it.
-2. Create Reader/Writer implementations that utilize the [Datastax java driver](https://github.com/datastax/java-driver).
+Blueflood works with all recent versions of Cassandra (1.0, 1.1, 1.2, 2.0)
 
 ### Zookeeper (Optional)
 
