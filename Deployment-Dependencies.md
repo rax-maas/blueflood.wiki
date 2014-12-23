@@ -18,9 +18,8 @@ Zookeeper is used by nodes to claim active 'ownership' of a particular shard so 
 
 In the absense of Zookeeper (e.g., it is down or disabled by configuration), all nodes that own a particular shard will actively roll up metrics belonging to that shard.
 
-### Elastic Search (Optional)
+### Elasticsearch (Required (pretty much))
 
-When fully integrated, Elastic Search will give you the ability to discover metrics by running queries on your Elastic Search index.
+Elasticsearch gives you the ability to discover metrics by running queries on your Elastic Search index.
 
-There currently is no support for this in the Blueflood API, but it is planned.
-
+While you could run without ES, your ability to find metrics would be extremely rudimentary and would make most integrations with other tools useless.
