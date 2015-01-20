@@ -445,3 +445,26 @@ Content-Length: 354
   }
 }
 ```
+
+## Metrics List Query 
+You can list all metrics of a given tenant, if you have ElasticSearch setup. You can also do wildcard searches on metric names. See examples below:
+
+```
+curl -X GET http://localhost:20000/v2.0/1000101/metrics/search?query=*
+```
+
+Results follow:
+```
+[
+    {
+        "metric": "example.metric.one"
+    },
+    {
+        "metric": "example.metric.two"
+    },
+    {
+        "metric": "example.metric.three"
+    }
+]
+```
+
