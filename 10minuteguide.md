@@ -58,6 +58,10 @@ brew install maven
  * Run cassandra:
    * $CASSANDRA_HOME/bin/cassandra
 ```
+
+* Install ES (Optional Dependency) 
+
+https://github.com/rackerlabs/blueflood/wiki/Setup-ElasticSearch
  
 ## Setting up blueflood
 
