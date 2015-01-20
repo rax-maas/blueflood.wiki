@@ -61,7 +61,7 @@ brew install maven
 
 * Install ES (Optional Dependency) 
 
-https://github.com/rackerlabs/blueflood/wiki/Setup-ElasticSearch
+[Setup ES](https://github.com/rackerlabs/blueflood/wiki/Setup-ElasticSearch)
  
 ## Setting up blueflood
 
