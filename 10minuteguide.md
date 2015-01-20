@@ -468,3 +468,9 @@ Results follow:
 ]
 ```
 
+Few more examples of wildcard searches are:
+```
+curl -X GET http://localhost:20000/v2.0/tenant-id/metrics/search?query=example.*
+curl -X GET http://localhost:20000/v2.0/tenant-id/metrics/search?query=example.metric.*
+```
+
