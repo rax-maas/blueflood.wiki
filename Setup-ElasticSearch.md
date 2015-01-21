@@ -1,4 +1,4 @@
-Blueflood indexes all metric names in Elastic Search (ES). This is an optional dependency, however, to get a list of metrics you need to have ES setup. 
+Blueflood indexes all metric names in Elastic Search (ES). While this is an optional dependency, to get a list of metrics you will need to have ES set up. 
  
 1. There are APT (and YUM) based repos for ES. Follow instructions given in the following link to add those repositories and install ElasticSearch using your favorite package manager. 
 
