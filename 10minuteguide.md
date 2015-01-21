@@ -1,4 +1,4 @@
-Table of Content
+Table of Contents
 
 [Deploy](10minuteguide#deploy)
 * [Environment Requirements](10minuteguide#environment-requirements)
@@ -9,7 +9,8 @@ Table of Content
 * [Retrieve Numeric Metrics with Curl](10minuteguide#retrieve-metrics)
 * [Send and Retrieve String Metrics](10minuteguide#string-metrics)
 * [Test Metrics Rollups with Python Script](10minuteguide#metrics-rollups)
- 
+* [Metrics List Query](10minuteguide#metrics-list-query)
+
 ## Environment Requirements
 
 The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation; OSX specific installation differences are also mentioned.)
@@ -473,4 +474,3 @@ Few more examples of wildcard searches are:
 curl -X GET http://localhost:20000/v2.0/tenant-id/metrics/search?query=example.*
 curl -X GET http://localhost:20000/v2.0/tenant-id/metrics/search?query=example.metric.*
 ```
-
