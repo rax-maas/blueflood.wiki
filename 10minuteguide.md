@@ -194,6 +194,72 @@ curl -i -X POST 'http://localhost:19000/v2.0/tenant-id/ingest' -d \
       }
     ]'
 ```
+
+## Send Aggregated Metrics
+Blueflood accepts aggregated metrics, such as the ones sent by [statsd](https://github.com/etsy/statsd/blob/master/docs/metric_types.md)
+The following is the curl command for sending aggregated metrics to Blueflood for the tenant with id 123456. 
+```
+curl -i -XPOST 'http://localhost:19000/v2.0/123456/ingest/aggregated' -d '
+  {
+  "tenantId": "123456",
+  "timestamp": 111111111,
+ 
+  "gauges": [
+    { 
+      "name": "gauge_name",
+      "value": 42
+    },
+    { 
+      "name":"another_gauge",
+      "value": 4343
+    }
+  ],
+ 
+  "counters": [
+    {
+      "name": "counter_name",
+      "value": 32,
+      "rate": 2.32
+    },
+    {
+      "name": "another_counter",
+      "value": 4424,
+      "rate": 52.1
+    }
+  ],
+ 
+  "timers": [
+    {
+      "name": "timer_name",
+      "count": 32,
+      "rate": 2.3,
+      "min": 1,
+      "max": 5,
+      "sum": 21,
+      "avg": 2.1,
+      "median": 3,
+      "std": 1.01,
+      "histogram": {
+        "bin_50": 0,
+        "bin_100": 0,
+        "bin_inf": 0
+      }
+    }
+  ],
+ 
+  "sets": [
+    {
+      "name": "set_name",
+      "values": ["foo", "bar", "baz"]
+    },
+    {
+      "name": "another_set",
+      "values": ["boo", "far", "zab"]
+    }
+  ]
+}'
+```
+
 ## Retrieve Metrics
 ```
 curl -i -X GET 'http://localhost:20000/v2.0/tenant-id/views/example.metric.one?from=1376509892611&to=1376509892613&points=200'
