@@ -196,7 +196,7 @@ curl -i -X POST 'http://localhost:19000/v2.0/tenant-id/ingest' -d \
 ```
 
 ## Send Aggregated Metrics
-Blueflood accepts aggregated metrics, such as the ones sent by [statsd](https://github.com/etsy/statsd/blob/master/docs/metric_types.md)
+Blueflood accepts aggregated metrics, such as the ones sent by [statsd].(https://github.com/etsy/statsd/blob/master/docs/metric_types.md)
 The following is the curl command for sending aggregated metrics to Blueflood for the tenant with id 123456. 
 ```
 curl -i -XPOST 'http://localhost:19000/v2.0/123456/ingest/aggregated' -d '
