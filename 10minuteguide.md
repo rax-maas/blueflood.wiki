@@ -6,6 +6,7 @@ Table of Contents
 
 [Test Blueflood API](10minuteguide#test-blueflood-api)
 * [Send Numeric Metrics with Curl](10minuteguide#send-numeric-metrics)
+* [Send Aggregated Metrics with Curl](10minuteguide#send-aggregated-metrics)
 * [Retrieve Numeric Metrics with Curl](10minuteguide#retrieve-metrics)
 * [Send and Retrieve String Metrics](10minuteguide#string-metrics)
 * [Test Metrics Rollups with Python Script](10minuteguide#metrics-rollups)
