@@ -99,7 +99,7 @@ The most important settings (the ones you probably want to change from the defau
 *  __INGESTION\_MODULES__: A comma-delimited list of fully qualified class names indicating which ingestion modules you wish to activate.
                            You probably should start out with `com.rackspacecloud.blueflood.service.HttpIngestionService`.
 *  __QUERY\_MODULES__: Same as above but for query modules. Start with `com.rackspacecloud.blueflood.service.HttpQueryService`.
-*  __ZOO\_KEEPER\_CLUSTER__: A comma delimited list of host:port tuples.
+*  __ZOOKEEPER\_CLUSTER__: A comma delimited list of host:port tuples.
                              It is recommended to set to `NONE` until you need Zookeeper to coordinate rollup slaves.
 *  __INGEST\_MODE__: Boolean that activates ingestion services.
 *  __QUERY\_MODE__: Boolean that activates query services.
