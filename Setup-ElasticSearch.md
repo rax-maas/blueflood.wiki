@@ -4,6 +4,13 @@ Blueflood indexes all metric names in Elastic Search (ES). While this is an opti
 
   *  [Ubuntu ES Download Instructions](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html) 
 
+Alternatively for OSX, you can use homebrew (http://brew.sh/), an OSX package manager.
+```
+brew update
+brew install elasticsearch
+brew info elasticsearch
+```
+
 2.  After downloading and installing ES, you should see a directory containing ES. In my case, for eg, it is 
 elasticsearch-1.4.2
 
@@ -11,4 +18,30 @@ elasticsearch-1.4.2
 ```
 cd elasticsearch-1.4.2
 bin/elasticsearch
+```
+
+4.  Setting up blueflood to use elasticsearch
+Run the health check to verify that the service is started and to retrieve the clustername.
+```
+curl -XGET http://localhost:9200/_cluster/health?pretty
+
+# example output
+{
+  "cluster_name" : "elasticsearch_brew",
+  "status" : "yellow",
+  "timed_out" : false,
+  "number_of_nodes" : 1,
+  "number_of_data_nodes" : 1,
+  "active_primary_shards" : 10,
+  "active_shards" : 10,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 10
+}
+```
+
+Edit your blueflood.conf file and add the following properties.
+```
+ELASTICSEARCH_HOSTS=localhost:9300
+ELASTICSEARCH_CLUSTERNAME=elasticsearch_brew
 ```
