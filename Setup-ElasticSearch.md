@@ -24,9 +24,9 @@ elasticsearch-1.4.2
 
 3.  Setting up blueflood to use elasticsearch  
 
-  * Run the health check to verify that the service is started and to retrieve the clustername.
+  * Run the health check to verify that the service is started and to retrieve the cluster name.
     ```
-    curl -XGET http://localhost:9200/_cluster/health?pretty
+    curl -X GET http://localhost:9200/_cluster/health?pretty
     # example output
     {
       "cluster_name" : "elasticsearch_brew",
