@@ -109,7 +109,7 @@ The most important settings (the ones you probably want to change from the defau
 *  __HTTP\_INGESTION\_PORT__: Port where HTTP ingestion will bind.
 *  __HTTP\_INGESTION\_HOST__: Address where HTTP ingestion will listen on.
 *  __HTTP\_METRIC\_DATA\_QUERY\_PORT__: Port where HTTP query will bind.
-*  __HTTP\_METRIC\_DATA\_QUERY\_HOST__: Address where HTTP query will listen on.
+*  __HTTP\_QUERY\_HOST__: Address where HTTP query will listen on.
 
 ### Create Logging Configuration
 Create a log4j properties file, <code>blueflood-log4j.properties</code> based on the following template:
