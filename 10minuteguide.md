@@ -51,7 +51,7 @@ brew install maven
 * Install cassandra
 
 ```
- * Get the latest version of cassandra from here: http://cassandra.apache.org/download/
+ * Get cassandra 2.0 from here: http://cassandra.apache.org/download/
  * Create a directory($CASSANDRA_HOME) where all the cassandra files will reside.
  * Edit conf/cassandra.yaml to make the following changes:
    * data_file_directories to ~/$CASSANDRA_HOME/data
