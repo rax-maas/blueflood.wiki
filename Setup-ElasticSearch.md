@@ -50,5 +50,7 @@ elasticsearch-1.4.2
 
 4. Setup index and mapping 
 
-CURL -XPOST http://localhost:9200/metric_metadata/ -d @index_settings.json
-CURL –XPOST http://localhost:9200/metric_metadata/metrics/_mappings –d @metrics_mapping.json
+* ```
+    CURL -XPOST http://localhost:9200/metric_metadata/ -d @index_settings.json
+    CURL –XPOST http://localhost:9200/metric_metadata/metrics/_mappings –d @metrics_mapping.json
+```
