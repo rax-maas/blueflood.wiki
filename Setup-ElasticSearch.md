@@ -47,3 +47,8 @@ elasticsearch-1.4.2
     ELASTICSEARCH_HOSTS=localhost:9300
     ELASTICSEARCH_CLUSTERNAME=elasticsearch_brew
     ```  
+
+4. Setup index and mapping 
+
+CURL -XPOST http://localhost:9200/metric_metadata/ -d @index_settings.json
+CURL –XPOST http://localhost:9200/metric_metadata/metrics/_mappings –d @metrics_mapping.json
