@@ -54,4 +54,8 @@ elasticsearch-1.4.2
       CURL -XPOST http://localhost:9200/metric_metadata/ -d @index_settings.json
       CURL –XPOST http://localhost:9200/metric_metadata/metrics/_mappings –d @metrics_mapping.json
       ```  
-    
+    * Verify the index and mapping using 
+      ```
+      CURL -XGET http://localshot:9200/metric_metadata/_settings?pretty
+      CURL –XGET http://localhost:9200/metric_metadata/metrics/_mapping?pretty
+      ```  
