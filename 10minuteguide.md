@@ -78,6 +78,10 @@ This can be done on the command line via something like this being run from the 
 
 `$CASSANDRA_HOME/bin/cassandra-cli -f ./src/cassandra/cli/load.script -h 127.0.0.1 -p 9160`
 
+### Packaging the blueflood uber.jar
+
+Create an [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries by running `mvn package -P all-modules` from blueflood project root. The uber jar will be found under $PROJECT_HOME/blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
+
 ### Create blueflood configuration
 You will need a [single configuation file](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/resources/configDefaults/blueflood.properties), <code>blueflood.conf</code> 
 that overrides default configuration values.
@@ -126,10 +130,6 @@ log4j.logger.org.apache.http.impl=INFO
 log4j.logger.org.apache.http.headers=INFO
 log4j.rootLogger=INFO, console
 ```
-
-### Packaging the blueflood uber.jar
-
-Create an [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries by running `mvn package -P all-modules` from blueflood project root. The uber jar will be found under $PROJECT_HOME/blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
 
 ### Running blueflood
 If your file names match those mentioned above, the following command should start your blueflood instance from the blueflood directory where you put the files:
