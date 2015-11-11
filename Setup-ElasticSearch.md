@@ -8,7 +8,7 @@ Blueflood indexes all metric names in Elastic Search (ES). While this is an opti
     ```
     brew update
 
-    brew install elasticsearch
+    brew install elasticsearch14
 
     brew info elasticsearch
     ```  
@@ -49,14 +49,16 @@ elasticsearch-1.4.2
     ```  
 
 4. Setup index and mapping 
+First, ensure the blueflood project is cloned on your system.
 
       ```
+      cd blueflood/blueflood-elasticsearch/src/main/resources
       CURL -XPOST http://localhost:9200/metric_metadata/ -d @index_settings.json
       CURL –XPOST http://localhost:9200/metric_metadata/metrics/_mappings –d @metrics_mapping.json
       ```  
     * Verify the index and mapping using 
       
       ```
-      CURL -XGET http://localshot:9200/metric_metadata/_settings?pretty
+      CURL -XGET http://localhost:9200/metric_metadata/_settings?pretty
       CURL –XGET http://localhost:9200/metric_metadata/metrics/_mapping?pretty
       ```  
