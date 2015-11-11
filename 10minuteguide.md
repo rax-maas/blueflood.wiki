@@ -60,8 +60,13 @@ brew install maven
  * Run cassandra:
    * $CASSANDRA_HOME/bin/cassandra
 ```
+For OSX:
 
-* Install ES (Optional Dependency) 
+```
+brew install cassandra20
+```
+
+* Install ES
 
   * [Setup ES](https://github.com/rackerlabs/blueflood/wiki/Setup-ElasticSearch)
  
