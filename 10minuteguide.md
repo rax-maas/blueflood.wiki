@@ -87,8 +87,8 @@ This can be done on the command line via something like this being run from the 
 
 Create an [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries by running `mvn package -P all-modules` from blueflood project root. The uber jar will be found under $PROJECT_HOME/blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
 
-### Create blueflood configuration
-A sample <code>blueflood.conf</code> resides at (https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf), <code>blueflood.conf</code>.
+### blueflood configuration
+A sample <code>blueflood.conf</code> resides at [demo/local/config/blueflood.conf](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf).
 
 You can get a good understanding of these settings by examining the defaults stored in the source
 
@@ -120,8 +120,8 @@ The most important settings (the ones you probably want to change from the defau
 *  __HTTP\_METRIC\_DATA\_QUERY\_PORT__: Port where HTTP query will bind.
 *  __HTTP\_QUERY\_HOST__: Address where HTTP query will listen on.
 
-### Create Logging Configuration
-A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at (https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
+### Logging Configuration
+A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
 
 ### Running blueflood
 If your file names match those mentioned above, the following command should start your blueflood instance from the blueflood directory where you put the files:
