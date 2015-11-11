@@ -88,9 +88,9 @@ This can be done on the command line via something like this being run from the 
 Create an [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries by running `mvn package -P all-modules` from blueflood project root. The uber jar will be found under $PROJECT_HOME/blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
 
 ### Create blueflood configuration
-You will need a [single configuation file](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/resources/configDefaults/blueflood.properties), <code>blueflood.conf</code> 
-that overrides default configuration values.
-You can get a good understanding of the defaults and possible settings by examining the defaults stored in the source
+A sample <code>blueflood.conf</code> resides at (https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf), <code>blueflood.conf</code>.
+
+You can get a good understanding of these settings by examining the defaults stored in the source
 
 *  [CoreConfig.java](https://github.com/rackerlabs/blueflood/blob/master/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/CoreConfig.java):
    The most common settings.
@@ -121,20 +121,7 @@ The most important settings (the ones you probably want to change from the defau
 *  __HTTP\_QUERY\_HOST__: Address where HTTP query will listen on.
 
 ### Create Logging Configuration
-Create a log4j properties file, <code>blueflood-log4j.properties</code> based on the following template:
-```
-log4j.appender.console=org.apache.log4j.ConsoleAppender
-log4j.appender.console.layout=org.apache.log4j.PatternLayout
-log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %-20.20c{1}:%-3L - %m%n
-log4j.logger.com.rackspacecloud.blueflood=INFO # Change to DEBUG for more output from Blueflood
-log4j.logger.httpclient.wire.header=WARN
-log4j.logger.httpclient.wire.content=WARN
-log4j.logger.org.apache.http.client.protocol=INFO
-log4j.logger.org.apache.http.wire=INFO
-log4j.logger.org.apache.http.impl=INFO
-log4j.logger.org.apache.http.headers=INFO
-log4j.rootLogger=INFO, console
-```
+A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at (https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
 
 ### Running blueflood
 If your file names match those mentioned above, the following command should start your blueflood instance from the blueflood directory where you put the files:
