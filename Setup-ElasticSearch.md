@@ -20,12 +20,12 @@ elasticsearch-1.7.3
   Locate the ```elasticsearch.yaml``` file. This should be in the ```/usr/local/etc/elasticsearch``` directory, if you are using brew. 
   Optionally, you can change your Elastic Search cluster name by changing the ```cluster.name``` property. 
 
-3.  To run ES:
+3.  To run ES: 
       ```
       cd elasticsearch-1.7.3
       bin/elasticsearch
       ```  
-
+    Note: When installed thru brew, elastic search is already in the path, so we can just type `elasticsearch` from the command line.
 4.  Setting up blueflood to use elasticsearch  
 
   * Run the health check to verify that the service is started and to retrieve the cluster name.
