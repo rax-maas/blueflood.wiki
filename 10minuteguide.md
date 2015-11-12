@@ -124,7 +124,7 @@ The most important settings (the ones you probably want to change from the defau
 A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
 
 ### Running blueflood
-You can start your blueflood instance from the blueflood directory by running the below script. The script uses the config files present under `demo/local/config`
+You can start your blueflood instance from the blueflood directory by running the below command. It uses the config files present under `demo/local/config`
 
 ```
 sh bin/blueflood-start.sh
