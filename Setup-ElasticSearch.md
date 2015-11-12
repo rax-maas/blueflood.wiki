@@ -52,17 +52,3 @@ elasticsearch-1.7.3
     ELASTICSEARCH_CLUSTERNAME=<cluster_name>
     ```  
 
-5. Setup index and mapping 
-First, ensure the blueflood project is cloned on your system.
-
-      ```
-      cd blueflood/blueflood-elasticsearch/src/main/resources
-      curl -X POST http://localhost:9200/metric_metadata/ -d@./index_settings.json
-      curl –X POST http://localhost:9200/metric_metadata/metrics/_mappings –d@./metrics_mapping_v1.json
-      ```  
-    * Verify the index and mapping using 
-      
-      ```
-      curl -X GET http://localhost:9200/metric_metadata/_settings?pretty
-      curl –X GET http://localhost:9200/metric_metadata/metrics/_mapping?pretty
-      ```  
