@@ -45,7 +45,7 @@ elasticsearch-1.7.3
   * Edit your blueflood.conf file and add the following properties.  The cluster name should match the name from the curl command output above.
     ```
     ELASTICSEARCH_HOSTS=localhost:9300
-    ELASTICSEARCH_CLUSTERNAME=elasticsearch_brew
+    ELASTICSEARCH_CLUSTERNAME=<cluster name>
     ```  
 
 4. Setup index and mapping 
