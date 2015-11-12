@@ -13,16 +13,20 @@ Blueflood indexes all metric names in Elastic Search (ES). While this is an opti
     brew info elasticsearch
     ```  
    
-   After downloading and installing ES, you should see a directory containing ES. In my case, for eg, it is 
+  After downloading and installing ES, you should see a directory containing ES. In my case, for eg, it is 
 elasticsearch-1.7.3
 
-2.  To run ES:
+2.  (Optional) To configure ES:
+  Locate the ```elasticsearch.yaml``` file. This should be in the ```/usr/local/etc/elasticsearch``` directory, if you are using brew. 
+  Optionally, you can change your Elastic Search cluster name by changing the ```cluster.name``` property. 
+
+3.  To run ES:
       ```
       cd elasticsearch-1.7.3
       bin/elasticsearch
       ```  
 
-3.  Setting up blueflood to use elasticsearch  
+4.  Setting up blueflood to use elasticsearch  
 
   * Run the health check to verify that the service is started and to retrieve the cluster name.
     ```
@@ -48,17 +52,17 @@ elasticsearch-1.7.3
     ELASTICSEARCH_CLUSTERNAME=<cluster_name>
     ```  
 
-4. Setup index and mapping 
+5. Setup index and mapping 
 First, ensure the blueflood project is cloned on your system.
 
       ```
       cd blueflood/blueflood-elasticsearch/src/main/resources
-      curl -XPOST http://localhost:9200/metric_metadata/ -d @index_settings.json
-      curl –XPOST http://localhost:9200/metric_metadata/metrics/_mappings –d @metrics_mapping_v1.json
+      curl -X POST http://localhost:9200/metric_metadata/ -d@./index_settings.json
+      curl –X POST http://localhost:9200/metric_metadata/metrics/_mappings –d@./metrics_mapping_v1.json
       ```  
     * Verify the index and mapping using 
       
       ```
-      curl -XGET http://localhost:9200/metric_metadata/_settings?pretty
-      curl –XGET http://localhost:9200/metric_metadata/metrics/_mapping?pretty
+      curl -X GET http://localhost:9200/metric_metadata/_settings?pretty
+      curl –X GET http://localhost:9200/metric_metadata/metrics/_mapping?pretty
       ```  
