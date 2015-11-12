@@ -124,20 +124,10 @@ The most important settings (the ones you probably want to change from the defau
 A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
 
 ### Running blueflood
-If your file names match those mentioned above, the following command should start your blueflood instance from the blueflood directory where you put the files:
+You can start your blueflood instance from the blueflood directory by running the below script. The script uses the config files present under `demo/local/config`
 
 ```
-#!/bin/bash
-/usr/bin/java \
-        -Dblueflood.config=file:\\\path\to\blueflood.conf \
-        -Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties \
-        -Xms1G \
-        -Xmx1G \
-        -Dcom.sun.management.jmxremote.authenticate=false \
-        -Dcom.sun.management.jmxremote.ssl=false \
-        -Djava.rmi.server.hostname=localhost \
-        -Dcom.sun.management.jmxremote.port=9180 \
-        -classpath blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar com.rackspacecloud.blueflood.service.BluefloodServiceStarter 2>&1
+sh bin/blueflood-start.sh
 ```
 ### Setting up blueflood on Intellij IDEA
 
