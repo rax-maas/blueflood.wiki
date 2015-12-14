@@ -26,7 +26,11 @@ elasticsearch-1.7.3
       bin/elasticsearch
       ```  
     Note: When installed thru brew, elastic search is already in the path, so we can just type `elasticsearch` from the command line.
-4.  Setting up blueflood to use elasticsearch  
+
+4. Run this script to init the BF aliases, and mappings in ES:
+      blueflood-elasticsearch/src/main/resources/init-es.sh
+
+5.  Setting up blueflood to use elasticsearch  
 
   * Run the health check to verify that the service is started and to retrieve the cluster name.
     ```
