@@ -8,7 +8,6 @@ Table of Contents
 * [Send Numeric Metrics with Curl](10minuteguide#send-numeric-metrics)
 * [Send Aggregated Metrics with Curl](10minuteguide#send-aggregated-metrics)
 * [Retrieve Numeric Metrics with Curl](10minuteguide#retrieve-metrics)
-* [Send and Retrieve String Metrics](10minuteguide#string-metrics)
 * [Test Metrics Rollups with Python Script](10minuteguide#metrics-rollups)
 * [Metrics List Query](10minuteguide#metrics-list-query)
 
@@ -276,71 +275,6 @@ curl -i -X GET 'http://localhost:20000/v1.0/tenant-id/experimental/views/metric_
 ```
 
 The available fields are: average, variance, min, max, numPoints
-
-## String Metrics
-Blueflood automatically detects string metrics and will only store an entry when the value changes. Currently this model works best when the string values are sent in in separate requests.
-
-```
-curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
-  [{
-    "collectionTime": 1406509892614,
-    "ttlInSeconds": 172800,
-    "metricValue":"FAIL",
-    "metricName": "example.metric.string.one"
-    }]'
-curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
-  [{
-    "collectionTime": 1406509892614,
-    "ttlInSeconds": 172800,
-    "metricValue":"FAIL",
-    "metricName": "example.metric.string.one"
-    }]'
-curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
-  [{
-    "collectionTime": 1406509892615,
-    "ttlInSeconds": 172800,
-    "metricValue":"FAIL",
-    "metricName": "example.metric.string.one"
-    }]'
-curl -i -XPOST 'http://localhost:19000/v2.0/tenant-id/ingest' -d '
-  [{
-    "collectionTime": 1406509892616,
-    "ttlInSeconds": 172800,
-    "metricValue":"PASS",
-    "metricName": "example.metric.string.one"
-    }]'
-```
-With the following command, you will see that only the first "FAIL" and the last "PASS" will be restored:
-```
-curl -i -X GET 'http://localhost:20000/v2.0/tenant-id/views/example.metric.string.one?from=1406509892614&to=1406509892616&points=200'
-```
-Result:
-```
-HTTP/1.1 200 OK
-Content-Length: 350
-
-{
-  "values": [
-    {
-      "numPoints": 1,
-      "timestamp": 1406509892614,
-      "unit": "unknown",
-      "value": "FAIL"
-    },
-    {
-      "numPoints": 1,
-      "timestamp": 1406509892616,
-      "value": "PASS"
-    }
-  ],
-  "metadata": {
-    "limit": null,
-    "next_href": null,
-    "count": 2,
-    "marker": null
-  }
-}
-```
 
 ## Retrieve data for list of metrics
 You can also get data for a list of metrics. The maximum number of metrics that can be fetched is set to 100 by default (configurable). Here is the curl command to get two metrics:
