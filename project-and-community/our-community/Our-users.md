@@ -7,7 +7,7 @@ Although still a young platform, Blueflood has already been deployed by various 
 | **Company_Name**           | **Blueflood Use Case**                                                                               |
 |:---------------------------|:-------------------------------------------------------------------------------------------|
 | ![rackspace-logo] [rackspace-logo] | [Rackspace] [rackspace-site] founded Blueflood in their [Rackspace Monitoring][rackspace-monitoring-site] team. Not only does Blueflood power the metrics behind the Rackspace Monitoring product (a free service), but its success led to the creation of the [Rackspace Metrics][rackspace-metrics-site] product (also a free service). Rackspace uses Blueflood to gain insight into both external services and internal infrastructure.| 
-| ![square-logo] [square-logo] | [Square] [square-site]is a financial services, merchant services aggregator and mobile payment company based in San Francisco, California. Square uses Blueflood to monitor its internal systems.|
+| ![square-logo] [square-logo] | [Square] [square-site] is a financial services, merchant services aggregator and mobile payment company based in San Francisco, California. Square uses Blueflood to monitor its internal systems.|
 | **Your company here!**     | Please email [blueflood@blueflood.io] [blueflood-email] if you want to be listed here. Listed users will be added to our first swag order.|
 
 
