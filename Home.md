@@ -48,26 +48,9 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
 
 ### Blueflood does not have a UI component
 
-Blueflood is a timeseries datastore with APIs. It currently does not have a UI component.
+Blueflood is a time-series datastore with APIs. It currently does not have a UI component.
 
-## Links to other stuff
-
- * [Development](wiki/Development)
- * [10 minute guide](wiki/10MinuteGuide)
- * [Ingestion](wiki/Ingestion)
- * [Query](wiki/Query)
- * [Rollups](wiki/Rollup)
- * Deployment
-    * [Dependencies](wiki/Deployment-Dependencies)
-    * Configuration/Tuning
-    * Monitoring / JMX
- * Future work
- * [Project Structure](wiki/Project+Structure)
- * (Experimental) [UDP Module](wiki/UDP+Module)
- * [Tools](wiki/Tools)
- * [FAQ](wiki/FAQ)
- * [Monitoring](wiki/Monitoring)
- * [Performance](wiki/Performance)
+Instead, Blueflood integrates with existing metrics UI's, notably grafana and graphite.
 
 
 [travis-image]: https://secure.travis-ci.org/rackerlabs/blueflood.png?branch=master
