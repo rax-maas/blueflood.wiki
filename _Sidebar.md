@@ -16,8 +16,7 @@
 * **General**
   * [Performance](https://github.com/rackerlabs/blueflood/wiki/Performance)
   * [Project Structure](https://github.com/rackerlabs/blueflood/wiki/Project-Structure)
-  * [Rollups](https://github.com/rackerlabs/blueflood/wiki/Rollu]p)
-* **Project and Community**
-  * [[Blueflood-project-and-community]] 
+  * [Rollups](https://github.com/rackerlabs/blueflood/wiki/Rollup)
+* [**Project and Community**](https://github.com/rackerlabs/blueflood/wiki/Blueflood-project-and-community) 
 * [**FAQ**](https://github.com/rackerlabs/blueflood/wiki/FAQ)
 
