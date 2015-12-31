@@ -1,6 +1,8 @@
-# Blueflood
-
-[![Build Status](https://travis-ci.org/rackerlabs/blueflood.png?branch=master)](https://travis-ci.org/rackerlabs/blueflood)
+# Blueflood 
+[ ![Build Status] [travis-image] ] [travis]
+[ ![Coveralls] [coveralls-image] ] [coveralls]
+[ ![Release] [release-image] ] [releases]
+[ ![License] [license-image] ] [license]
 
 ## Distributed, Fault-tolerant Metrics Processing
 
@@ -66,3 +68,13 @@ Blueflood is a timeseries datastore with APIs. It currently does not have a UI c
  * [FAQ](wiki/FAQ)
  * [Monitoring](wiki/Monitoring)
  * [Performance](wiki/Performance)
+
+
+[travis-image]: https://secure.travis-ci.org/rackerlabs/blueflood.png?branch=master
+[travis]: http://travis-ci.org/rackerlabs/blueflood
+[coveralls-image]: https://coveralls.io/repos/rackerlabs/blueflood/badge.svg?branch=master
+[coveralls]: https://coveralls.io/github/rackerlabs/blueflood
+[release-image]: http://img.shields.io/badge/rax-release-v1.0.1956.svg
+[releases]: https://github.com/rackerlabs/blueflood/releases
+[license-image]: https://img.shields.io/badge/license-Apache%202-blue.svg
+[license]: http://www.apache.org/licenses/LICENSE-2.0
