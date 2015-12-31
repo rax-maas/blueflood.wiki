@@ -19,4 +19,3 @@
   * [Rollups](https://github.com/rackerlabs/blueflood/wiki/Rollup)
 * [**Project and Community**](https://github.com/rackerlabs/blueflood/wiki/Blueflood-project-and-community) 
 * [**FAQ**](https://github.com/rackerlabs/blueflood/wiki/FAQ)
-
