@@ -25,6 +25,7 @@
 - [[Talk to us]]  
 - [[Our users]]  
 - [[Our contributors]] 
+- [[In the Media|Media]]
 
 **[[Contributing]]** 
 - [[Development|Contributing-to-development]]
