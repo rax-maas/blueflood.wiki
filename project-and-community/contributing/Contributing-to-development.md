@@ -1,7 +1,5 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT & COMMUNITY**](Blueflood-project-and-community) > [**CONTRIBUTING**](Contributing) > [Development](Contributing-to-development)
-
 The easiest way to contribute to the code base is to give us feedback with new issues:
 
 And if you feel adventurous, we welcome all the pull requests you can muster.

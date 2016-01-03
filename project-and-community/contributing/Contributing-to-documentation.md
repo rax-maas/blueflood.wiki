@@ -1,7 +1,5 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT & COMMUNITY**](Blueflood-project-and-community) > [**CONTRIBUTING**](Contributing) > [Documentation](Contributing-to-documentation)
-
 We welcome contributors to the Blueflood documentation with open arms - just as we welcome contributors to the Blueflood codebase!
 
 Our wiki is here:

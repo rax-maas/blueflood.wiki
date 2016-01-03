@@ -1,7 +1,5 @@
 <a name="top" />
 
-[**HOME**](Home) > [**PROJECT & COMMUNITY**](Blueflood-project-and-community) > [**CONTRIBUTING**](Contributing)
-
 Blueflood is open source software - we welcome contributors! We would love help with anything, like documentation, new features and bugfixes.  Some links to get you started:
 
 1. [[Contributing to development]]
