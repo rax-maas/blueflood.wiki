@@ -1,6 +1,6 @@
 # Get Started with Blueflood
 
-Here's a quick set of steps that will get blueflood set up and working
+Here is a quick set of steps that will get Blueflood set up and running.
 
 ## Install the Blueflood Demo
 
