@@ -1,64 +1,13 @@
-* [Environment Requirements](10minuteguide#environment-requirements)
-* [Setting up Blueflood](10minuteguide#setting-up-blueflood)
-
-
 ## Environment Requirements
 
-The following needs to be available while running blueflood (Note: These instructions assume you are running an ubuntu based installation; OSX specific installation differences are also mentioned.)
+Blueflood has several key requirements to run. We have a couple pages to install these requirements.
 
- *    Java 7 
-
-```
-sudo add-apt-repository ppa:webupd8team/java
-sudo apt-get update
-sudo apt-get install oracle-java7-installer
-```
-  For OSX: 
-```
-download the JDK from the Oracle website: http://www.oracle.com/technetwork/java/javase/downloads/index.html
-```
-
- * Install git
-
-```
-sudo apt-get install git
-```
-  For OSX: 
-```
-brew install git
-```
- 
- * Install maven
-
-```
-sudo apt-get install maven
-```
-  For OSX: 
-```
-brew install maven
-```
-
-* Install cassandra
-
-```
- * Get cassandra 2.0 from here: http://cassandra.apache.org/download/
- * Create a directory($CASSANDRA_HOME) where all the cassandra files will reside.
- * Edit conf/cassandra.yaml to make the following changes:
-   * data_file_directories to ~/$CASSANDRA_HOME/data
-   * commitlog_directory to ~/$CASSANDRA_HOME/commitlog
-   * saved_caches_directory to ~/$CASSANDRA_HOME/saved_cache
- * Run cassandra:
-   * $CASSANDRA_HOME/bin/cassandra
-```
-For OSX:
-
-```
-brew install cassandra20
-```
-
-* Install ES
-
-  * [Setup ES](https://github.com/rackerlabs/blueflood/wiki/Setup-ElasticSearch)
+  * Installing Java, Cassandra, git and maven are explained here:
+    * [[Blueflood Dependencies|Deployment-Dependencies]]
+  * While installing Elasticsearch for Blueflood is explained here:
+    * [[Install Elasticsearch for Blueflood|Setup-ElasticSearch]]
+    
+Once these dependencies are installed, we can move on to installing and compiling Blueflood:
  
 ## Setting up blueflood
 
@@ -66,19 +15,36 @@ brew install cassandra20
 
 `git clone git@github.com:rackerlabs/blueflood.git`
 
-### Load blueflood schema in cassandra
-Use [cassandra-cli](http://wiki.apache.org/cassandra/CassandraCli) to run the [load script](https://github.com/rackerlabs/blueflood/blob/master/src/cassandra/cli/load.script) to create the keyspace and column families
+### Packaging the Blueflood [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar)
 
-This can be done on the command line via something like this being run from the blueflood project checkout root with cassandra running on localhost:9160
+Create a <code>blueflood-all-<version>.jar</code>, that contains blueflood and its libraries by running:
 
-`$CASSANDRA_HOME/bin/cassandra-cli -f ./src/cassandra/cli/load.script -h 127.0.0.1 -p 9160`
+```
+cd blueflood
+mvn package -P all-modules
+``` 
 
-### Packaging the blueflood uber.jar
+The uber jar will be found here:
 
-Create an [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar), <code>blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>, that contains blueflood and its libraries by running `mvn package -P all-modules` from blueflood project root. The uber jar will be found under $PROJECT_HOME/blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar
+```
+blueflood/blueflood-all/target/blueflood-all-<version>.jar
+```
 
-### blueflood configuration
-A sample <code>blueflood.conf</code> resides at [demo/local/config/blueflood.conf](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf).
+Note: '`<version>`' will look something like '`2.0.0-SNAPSHOT-jar-with-dependencies`'
+
+### Running blueflood
+You can start your blueflood instance from the blueflood directory by running the below command. It uses the config files present under `demo/local/config` which is discussed below.
+
+```
+bin/blueflood-start.sh
+```
+
+Blueflood should now be available to send metrics to. Check out the [[10-minute guide for some examples|https://github.com/rackerlabs/blueflood/wiki/10-Minute-Guide#send-a-couple-metrics]].
+
+## Blueflood Configuration
+Some configuration options con be controlled via a blueflood.conf file.  
+
+A sample <code>blueflood.conf</code> resides at [demo/local/config/blueflood.conf](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf).  The file `bin/blueflood-start.sh` is set to read this blueflood.conf file by default.
 
 You can get a good understanding of these settings by examining the defaults stored in the source
 
@@ -91,7 +57,7 @@ You can get a good understanding of these settings by examining the defaults sto
 
 The most important settings (the ones you probably want to change from the defaults) are documented below:
 
-#### CoreConfig.java
+### CoreConfig.java
 *  __CASSANDRA\_HOSTS__: A comma delimited list of host:port tuples. These are the primary hosts that blueflood will communicate with.
 *  __DEFAULT\_CASSANDRA\_PORT__: This should be the same port included in `CASSANDRA_HOSTS`.
 *  __ROLLUP\_KEYSPACE__: The cassandra keyspace to connect to.
@@ -104,22 +70,17 @@ The most important settings (the ones you probably want to change from the defau
 *  __QUERY\_MODE__: Boolean that activates query services.
 *  __ROLLUP\_MODE__: Boolean that activates rollup services.
 
-#### HttpConfig.java
+### HttpConfig.java
 *  __HTTP\_INGESTION\_PORT__: Port where HTTP ingestion will bind.
 *  __HTTP\_INGESTION\_HOST__: Address where HTTP ingestion will listen on.
 *  __HTTP\_METRIC\_DATA\_QUERY\_PORT__: Port where HTTP query will bind.
 *  __HTTP\_QUERY\_HOST__: Address where HTTP query will listen on.
 
-### Logging Configuration
+## Logging Configuration
 A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
 
-### Running blueflood
-You can start your blueflood instance from the blueflood directory by running the below command. It uses the config files present under `demo/local/config`
 
-```
-sh bin/blueflood-start.sh
-```
-### Setting up blueflood on Intellij IDEA
+## Setting up blueflood on Intellij IDEA
 
  * Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
  * Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify like `INGEST_MODE=true`, `ROLLUP_MODE=false` and `QUERY_MODE=false` in your blueflood.conf and then supply as it as a VM argument in the run configuration 
