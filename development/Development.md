@@ -1,11 +1,14 @@
-# Development Dependencies
+# Blueflood Development
 
-Blueflood is written in [Java](http://www.oracle.com/technetwork/java/index.html)
-and uses [Maven 2](http://maven.apache.org) for building.
+Glad that you're interested in Blueflood development.  If it isn't obvious, the Blueflood devs welcome bug reports and pull requests from outside contributors!
+ 
+To get you set up with the necessary requirements, please check this link:
 
-If you develop on a mac, [this knowledge base article](http://support.apple.com/kb/DL1572) may help you with Java.
+  * [[Blueflood Requirements|Deployment-Dependencies]]
+  * [[Blueflood Development Setup|Installing-From-Source]]
+  * [[Blueflood on OSX|Blueflood-on-OSX]]
 
-If it isn't obvious, the Blueflood devs welcome bug reports and pull requests from outside contributors!
+Once you're done installing, you can get to the fun of testing, coding and compiling.
 
 # Testing
 Run the unit tests and integration tests before you check in code:
@@ -24,7 +27,7 @@ mvn integration-test -P skip-unit-tests # Runs integration tests only and skips 
 ```
 
 # Build Package
-If you need to build a package to deploy blueflood following the [10 Minute Guide](./10MinuteGuide), you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
+If you need to build a package to deploy blueflood following the [[10-Minute Guide|10-Minute-Guide]], you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
 ```
 mvn package -Pall-modules
 ```
