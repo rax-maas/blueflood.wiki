@@ -9,39 +9,40 @@ Blueflood has several key requirements to run. We have a couple pages to install
     
 Once these dependencies are installed, we can move on to installing and compiling Blueflood:
  
-## Setting up Blueflood
+## Set up Blueflood for Development
 
-1. Checkout the latest code 
+The latest code will always be on Github.
 
-	```
-	git clone git@github.com:rackerlabs/blueflood.git
-	```
-1. Create a Blueflood [uber jar](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar) by running:
+    git clone https://github.com/rackerlabs/blueflood.git
+    cd blueflood
+    
+You can run the entire suite of tests using Maven:
 
-	```
-	cd blueflood
-	mvn package -P all-modules
-	```
+    mvn test integration-test
 
-   The uber jar will be found here:
+### Building
 
-	```
-	blueflood/blueflood-all/target/blueflood-all-<version>.jar
-	```
-	
-   Note: '`<version>`' will look something like '`2.0.0-SNAPSHOT-jar-with-dependencies`'
+Build an ['uber jar'](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar) using maven:
 
-1. Run Blueflood
+    mvn package -P all-modules
 
-	```
-	bin/blueflood-start.sh
-	```
+The uber jar will be found in ${BLUEFLOOD_DIR}/blueflood-all/target/blueflood-all-${VERSION}-jar-with-dependencies.jar.
+This jar contains all the dependencies necessary to run Blueflood with a very simple classpath.
 
-   This Blueflood instance uses the config values present in `demo/local/config/blueflood.conf` which is discussed below.
+### Run Blueflood
 
-   Blueflood should now be available! Send some metrics! Check out the [[10-minute guide for some examples|https://github.com/rackerlabs/blueflood/wiki/10-Minute-Guide#send-a-couple-metrics]].
+```
+bin/blueflood-start.sh
+```
+
+This Blueflood instance uses the config values present in `demo/local/config/blueflood.conf` which is discussed below.
+
+### Send some metrics!
+
+Blueflood should now be available! Send some metrics! Check out the [[10-minute guide for some examples|https://github.com/rackerlabs/blueflood/wiki/10-Minute-Guide#send-a-couple-metrics]].
 
 ## Blueflood Configuration
+
 Some configuration options con be controlled via a blueflood.conf file.  
 
 A sample <code>blueflood.conf</code> resides at [demo/local/config/blueflood.conf](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf).  The file `bin/blueflood-start.sh` is set to read this blueflood.conf file by default.
@@ -77,20 +78,31 @@ The most important settings (the ones you probably want to change from the defau
 *  __HTTP\_QUERY\_HOST__: Address where HTTP query will listen on.
 
 ## Logging Configuration
-A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
+A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at: 
+
+  * [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
 
 
-## Setting up blueflood on Intellij IDEA
+## Setting up Blueflood on IntelliJ IDEA
 
- * Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
- * Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify like `INGEST_MODE=true`, `ROLLUP_MODE=false` and `QUERY_MODE=false` in your blueflood.conf and then supply as it as a VM argument in the run configuration 
-i.e `-Dblueflood.config=file://path/to/blueflood.conf`
- * Other configurations you might want to supply in VM arguments are 
-```
-  -Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties
-  -Dcom.sun.management.jmxremote.authenticate=false
-  -Dcom.sun.management.jmxremote.ssl=false
-  -Djava.rmi.server.hostname=localhost
-  -Dcom.sun.management.jmxremote.port=9180
-```
- * Supply the main class as `com.rackspacecloud.blueflood.service.BluefloodServiceStarter` for all the run configurations 
+If you use IntelliJ, here are some useful tips for setting up your development environment:
+
+ 1. Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
+ 1. Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify in your blueflood.conf as:
+    * `INGEST_MODE=true`
+    * `ROLLUP_MODE=false`
+    * `QUERY_MODE=false` 
+  1. Then supply blueflood.conf as a VM argument in the run configuration:
+    * `-Dblueflood.config=file://path/to/blueflood.conf`
+
+Other configurations you might want to supply in VM arguments are 
+
+* `-Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties`
+* `-Dcom.sun.management.jmxremote.authenticate=false`
+* `-Dcom.sun.management.jmxremote.ssl=false`
+* `-Djava.rmi.server.hostname=localhost`
+* `-Dcom.sun.management.jmxremote.port=9180`
+
+For all the run configuration, supply the main class as:
+
+  * `com.rackspacecloud.blueflood.service.BluefloodServiceStarter`
