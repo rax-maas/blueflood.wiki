@@ -9,37 +9,37 @@ Blueflood has several key requirements to run. We have a couple pages to install
     
 Once these dependencies are installed, we can move on to installing and compiling Blueflood:
  
-## Setting up blueflood
+## Setting up Blueflood
 
-### Checkout the latest source code from github 
+1. Checkout the latest code 
 
-`git clone git@github.com:rackerlabs/blueflood.git`
+	```
+	git clone git@github.com:rackerlabs/blueflood.git
+	```
+1. Create a Blueflood [uber jar](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar) by running:
 
-### Packaging the Blueflood [uber jar file](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar)
+	```
+	cd blueflood
+	mvn package -P all-modules
+	```
 
-Create a <code>blueflood-all-<version>.jar</code>, that contains blueflood and its libraries by running:
+   The uber jar will be found here:
 
-```
-cd blueflood
-mvn package -P all-modules
-``` 
+	```
+	blueflood/blueflood-all/target/blueflood-all-<version>.jar
+	```
+	
+   Note: '`<version>`' will look something like '`2.0.0-SNAPSHOT-jar-with-dependencies`'
 
-The uber jar will be found here:
+1. Run Blueflood
 
-```
-blueflood/blueflood-all/target/blueflood-all-<version>.jar
-```
+	```
+	bin/blueflood-start.sh
+	```
 
-Note: '`<version>`' will look something like '`2.0.0-SNAPSHOT-jar-with-dependencies`'
+   This Blueflood instance uses the config values present in `demo/local/config/blueflood.conf` which is discussed below.
 
-### Running blueflood
-You can start your blueflood instance from the blueflood directory by running the below command. It uses the config files present under `demo/local/config` which is discussed below.
-
-```
-bin/blueflood-start.sh
-```
-
-Blueflood should now be available to send metrics to. Check out the [[10-minute guide for some examples|https://github.com/rackerlabs/blueflood/wiki/10-Minute-Guide#send-a-couple-metrics]].
+   Blueflood should now be available! Send some metrics! Check out the [[10-minute guide for some examples|https://github.com/rackerlabs/blueflood/wiki/10-Minute-Guide#send-a-couple-metrics]].
 
 ## Blueflood Configuration
 Some configuration options con be controlled via a blueflood.conf file.  
