@@ -15,32 +15,36 @@ As mentioned, we will detail the slightly different instructions to install Elas
 
 ##### APT
 
-1. ###### Add Elasticsearch Repo
-```
-wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
-echo "deb http://packages.elastic.co/elasticsearch/1.7/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-1.7.list
-```
-1. ###### Update apt
-```
-sudo apt-get update
-```
-1. ###### Install apps
-```
-sudo apt-get install elasticsearch
-```
-1. ###### Start Elasticsearch automatically and start server
-```
-sudo update-rc.d elasticsearch defaults 95 10
-sudo service elasticsearch start
-```
+1. Add Elasticsearch Repo
+
+	```
+	wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+	echo "deb http://packages.elastic.co/elasticsearch/1.7/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-1.7.list
+	```
+1. Update apt
+
+	```
+	sudo apt-get update
+	```
+1. Install apps
+
+	```
+	sudo apt-get install elasticsearch
+	```
+1. Start Elasticsearch automatically and start server
+
+	```
+	sudo update-rc.d elasticsearch defaults 95 10
+	sudo service elasticsearch start
+	```
 
 ##### YUM
+1. Download and install the public signing key:
 
-1. ###### Download and install the public signing key:
-```
-rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
-```
-1. ###### Create elasticsearch.repo
+	```
+	rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
+	```
+1. Create elasticsearch.repo
 Add the following in your /etc/yum.repos.d/ directory in a file with a .repo suffix, for example elasticsearch.repo
 
 	```
@@ -52,14 +56,16 @@ Add the following in your /etc/yum.repos.d/ directory in a file with a .repo suf
 	enabled=1
 	```
 
-1. ###### Install Elasticsearch
-```
-yum install elasticsearch
-```
-1. ###### Start Elasticsearch automatically and start server
-```
-chkconfig --add elasticsearch
-```
+1. Install Elasticsearch
+
+	```
+	yum install elasticsearch
+	```
+1. Start Elasticsearch automatically and start server
+
+	```
+	chkconfig --add elasticsearch
+	```
 
 #### OSX
   * Alternatively for OSX, you can use homebrew (http://brew.sh), an OSX package manager.  
