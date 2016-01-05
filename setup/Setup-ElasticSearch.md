@@ -1,59 +1,116 @@
-Blueflood indexes all metric names in Elastic Search (ES). While this is an optional dependency, to get a list of metrics you will need to have ES set up. 
+Blueflood indexes all metric names in Elastic Search (ES). While this is an optional dependency, to get a list of metrics you will need to have Elasticsearch set up. 
 
-1. There are APT (and YUM) based repos for ES. Follow instructions given in the following link to add those repositories and install ElasticSearch using your favorite package manager.  
 
-  *  [Ubuntu ES Download Instructions](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html) 
+### Install Elasticsearch
 
-  * Alternatively for OSX, you can use homebrew (http://brew.sh/), an OSX package manager.  
-    ```
-    brew update
+At the moment, Blueflood is tested to work with Elasticsearch 1.7.  Because the instructions for installing this older version of Elasticsearch differ slightly from the process to install the latest version of Elasticsearch, we'll detail the process below.
 
-    brew install elasticsearch17
+#### Linux
 
-    brew info elasticsearch
-    ```  
+General information about installing Elastcsearch for Linux can be found here:
+
+* [Ubuntu ES Download Instructions](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html)
+
+As mentioned, we will detail the slightly different instructions to install Elasticsearch 1.7:
+
+##### APT
+
+1. ###### Add Elasticsearch Repo
+```
+wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+echo "deb http://packages.elastic.co/elasticsearch/1.7/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-1.7.list
+```
+1. ###### Update apt
+```
+sudo apt-get update
+```
+1. ###### Install apps
+```
+sudo apt-get install elasticsearch
+```
+1. ###### Start Elasticsearch automatically and start server
+```
+sudo update-rc.d elasticsearch defaults 95 10
+sudo service elasticsearch start
+```
+
+##### YUM
+
+1. ###### Download and install the public signing key:
+```
+rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
+```
+1. ###### Create elasticsearch.repo
+Add the following in your /etc/yum.repos.d/ directory in a file with a .repo suffix, for example elasticsearch.repo
+
+	```
+	[elasticsearch-1.7]
+	name=Elasticsearch repository for 1.7 packages
+	baseurl=http://packages.elastic.co/elasticsearch/1.7/centos
+	gpgcheck=1
+	gpgkey=http://packages.elastic.co/GPG-KEY-elasticsearch
+	enabled=1
+	```
+
+1. ###### Install Elasticsearch
+```
+yum install elasticsearch
+```
+1. ###### Start Elasticsearch automatically and start server
+```
+chkconfig --add elasticsearch
+```
+
+#### OSX
+  * Alternatively for OSX, you can use homebrew (http://brew.sh), an OSX package manager.  
+
+	```
+	brew update	
+	brew install elasticsearch17
+	brew info elasticsearch
+	```  
    
-  After downloading and installing ES, you should see a directory containing ES. In my case, for eg, it is 
-elasticsearch-1.7.3
+### Prepare Blueflood
 
-2.  (Optional) To configure ES:
-  Locate the ```elasticsearch.yaml``` file. This should be in the ```/usr/local/etc/elasticsearch``` directory, if you are using brew. 
-  Optionally, you can change your Elastic Search cluster name by changing the ```cluster.name``` property. 
+#### Set cluster name
 
-3.  To run ES: 
-      ```
-      cd elasticsearch-1.7.3
-      bin/elasticsearch
-      ```  
-    Note: When installed thru brew, elastic search is already in the path, so we can just type `elasticsearch` from the command line.
+1. Run the health check to verify that the service is started and to retrieve the cluster name.
 
-4. Run this script to init the BF aliases, and mappings in ES:
-      ```
-      blueflood-elasticsearch/src/main/resources/init-es.sh
-      ```
-5.  Setting up blueflood to use elasticsearch  
+	```curl -X GET http://localhost:9200/_cluster/health?pretty```
 
-  * Run the health check to verify that the service is started and to retrieve the cluster name.
+	Example output:
+
+	```
+	{
+	  "cluster_name" : "elasticsearch_brew",
+	  "status" : "yellow",
+	  "timed_out" : false,
+	  "number_of_nodes" : 1,
+	  "number_of_data_nodes" : 1,
+	  "active_primary_shards" : 10,
+	  "active_shards" : 10,
+	  "relocating_shards" : 0,
+	  "initializing_shards" : 0,
+	  "unassigned_shards" : 10
+	}
+	```
+
+
+1. Edit your blueflood.conf file and add the following properties.  The cluster name should match the name(cluster_name) from the curl command output above.
+
     ```
-    curl -X GET http://localhost:9200/_cluster/health?pretty
-    # example output
-    {
-      "cluster_name" : "elasticsearch_brew",
-      "status" : "yellow",
-      "timed_out" : false,
-      "number_of_nodes" : 1,
-      "number_of_data_nodes" : 1,
-      "active_primary_shards" : 10,
-      "active_shards" : 10,
-      "relocating_shards" : 0,
-      "initializing_shards" : 0,
-      "unassigned_shards" : 10
-    }
-    ```  
-
-  * Edit your blueflood.conf file and add the following properties.  The cluster name should match the name(cluster_name) from the curl command output above.
-    ```
-    ELASTICSEARCH_HOSTS=localhost:9300
     ELASTICSEARCH_CLUSTERNAME=<cluster_name>
     ```  
 
+	With the previous example output of the ```_cluster/health``` API, you would use ```elasticsearch_brew``` for ```<cluster_name>```.
+
+
+1. Finally, run this script to initialize Blueflood aliases and mappings in Elasticsearch:
+
+	```
+	blueflood-elasticsearch/src/main/resources/init-es.sh
+	```
+	
+### Well Done!
+
+That _should_ be all you have to do to get Elasticsearch working for Blueflood.  If you have any problems, [[talk to us|Talk to us]]!
