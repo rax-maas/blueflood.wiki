@@ -20,7 +20,6 @@
 
 **General**
 - [[Performance]]
-- [[Project Structure]]
 - [[Rollups|Rollup]]
 
 **[[Our community|Blueflood-project-and-community]]**
