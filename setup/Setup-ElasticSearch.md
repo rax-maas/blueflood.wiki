@@ -39,7 +39,7 @@ As mentioned, we will detail the slightly different instructions to install Elas
 	```
 
 ##### YUM
-1. Download and install the public signing key:
+1. Download and install the public signing key
 
 	```
 	rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
@@ -61,19 +61,26 @@ Add the following in your /etc/yum.repos.d/ directory in a file with a .repo suf
 	```
 	yum install elasticsearch
 	```
-1. Start Elasticsearch automatically and start server
+1. Start Elasticsearch automatically and start the server
 
 	```
 	chkconfig --add elasticsearch
 	```
 
 #### OSX
-  * Alternatively for OSX, you can use homebrew (http://brew.sh), an OSX package manager.  
+For OSX, we recommend using homebrew (http://brew.sh). 
+
+1. Install Elasticsearch
 
 	```
 	brew update	
 	brew install elasticsearch17
-	brew info elasticsearch
+	```
+1. Start Elasticsearch automatically and start the server
+
+	```
+	ln -sfv /usr/local/opt/elasticsearch/*.plist ~/Library/LaunchAgents
+	launchctl load ~/Library/LaunchAgents/homebrew.mxcl.elasticsearch.plist
 	```  
    
 ### Prepare Blueflood
