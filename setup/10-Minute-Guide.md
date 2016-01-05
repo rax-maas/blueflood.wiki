@@ -1,9 +1,3 @@
-# Get Started with Blueflood
-
-Here is a quick set of steps that will get Blueflood set up and running.
-
-## Install the Blueflood Demo
-
 There are a couple different ways that you can get started with Blueflood:
 
 ### Method 1: Docker
