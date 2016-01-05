@@ -9,7 +9,7 @@ Blueflood has several key requirements to run. We have a couple pages to install
     
 Once these dependencies are installed, we can move on to installing and compiling Blueflood:
  
-## Setting up blueflood
+## Setting up Blueflood
 
 ### Checkout the latest source code from github 
 
@@ -32,8 +32,9 @@ blueflood/blueflood-all/target/blueflood-all-<version>.jar
 
 Note: '`<version>`' will look something like '`2.0.0-SNAPSHOT-jar-with-dependencies`'
 
-### Running blueflood
-You can start your blueflood instance from the blueflood directory by running the below command. It uses the config files present under `demo/local/config` which is discussed below.
+### Running Blueflood
+
+You can start your Blueflood instance from the blueflood directory by running the below command. It uses the config files present under `demo/local/config` which is discussed below.
 
 ```
 bin/blueflood-start.sh
