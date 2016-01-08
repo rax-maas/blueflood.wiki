@@ -66,11 +66,11 @@ curl -i -XPOST 'http://localhost:19000/v2.0/540561/ingest/aggregated' -d '
 ```
 
 **Query Enums Example:**
+The response contains a sum of the counts of the occurrences of each of the enum values and the timestamp of the last value seen. 
 
 ```
 curl -i -X GET 'http://localhost:20000/v2.0/540561/views/xyz_api_response?from=1449620600000&to=1449620800000&resolution=full' 
 
-The response contains a sum of the counts of the occurrences of each of the enum values and the timestamp of the last value seen. 
 {
   "unit": "unknown",
   "values": [
