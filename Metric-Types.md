@@ -20,7 +20,7 @@ Enums are metrics that can have a range of string values. Enum metrics are perfe
 
 **xyz_api_response** : **200_OK**, **500_ERROR**, **400_BADREQUEST**, **401_UNAUTHORIZED**
 
-**Ingest Enums example:**
+**Ingest example:**
 
 In this example, tenant 540561 is sending an enum 'xyz_api_response' with 3 different values. 
 
@@ -65,7 +65,7 @@ curl -i -XPOST 'http://localhost:19000/v2.0/540561/ingest/aggregated' -d '
   }'
 ```
 
-**Query Enums Example:**
+**Query Example:**
 The response contains a sum of the counts of the occurrences of each of the enum values and the timestamp of the last value seen. 
 
 ```
