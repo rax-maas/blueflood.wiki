@@ -16,8 +16,9 @@ Enums are metrics that can have a range of string values. Enum metrics are perfe
 
 **Examples:**
 
-database_master_states : running, error, ok
-xyz_api_response: 200_OK, 500_ERROR, 400_BADREQUEST, 401_UNAUTHORIZED
+**database_master_states** : **running**, **error**, **ok**
+
+**xyz_api_response** : **200_OK**, **500_ERROR**, **400_BADREQUEST**, **401_UNAUTHORIZED**
 
 **Ingest Enums example:**
 
@@ -69,6 +70,7 @@ curl -i -XPOST 'http://localhost:19000/v2.0/540561/ingest/aggregated' -d '
 ```
 curl -i -X GET 'http://localhost:20000/v2.0/540561/views/xyz_api_response?from=1449620600000&to=1449620800000&resolution=full' 
 
+The response contains a sum of the counts of the occurrences of each of the enum values and the timestamp of the last value seen. 
 {
   "unit": "unknown",
   "values": [
