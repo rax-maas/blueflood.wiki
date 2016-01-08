@@ -76,7 +76,7 @@ curl -i -X GET 'http://localhost:20000/v2.0/540561/views/xyz_api_response?from=1
   "values": [
     {
       "numPoints": 1,
-      "timestamp": 1452115989001,
+      "timestamp": 1449620610001,
       "enum_values": {
         "200_OK": 2,
         "500_ERROR": 1
