@@ -24,7 +24,7 @@ These instructions will get Blueflood set up as a demo with the latest Blueflood
 	curl -s -O https://raw.githubusercontent.com/rackerlabs/blueflood/enums-feature/src/cassandra/cli/load.cdl
 	```
 
-1. Make blueflood-start.sh exeuctable
+1. Make blueflood-start.sh executable
 
 	```
 	chmod +x bin/blueflood-start.sh
