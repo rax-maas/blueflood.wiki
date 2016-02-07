@@ -3,11 +3,10 @@ There are a couple different ways that you can get started with Blueflood:
 ### Method 1: Docker
 
 ```
-git clone -b goru97/docker --single-branch https://github.com/rackerlabs/blueflood.git
+git clone https://github.com/rackerlabs/blueflood.git
 cd blueflood/contrib/blueflood-docker/
 docker-compose up &
 ```
-* this will be in the master branch as soon as [PR 558](https://github.com/rackerlabs/blueflood/pull/558) gets merged
 
 ### Method 2: Vagrant
 
