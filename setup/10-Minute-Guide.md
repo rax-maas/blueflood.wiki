@@ -3,9 +3,9 @@ There are a couple different ways that you can get started with Blueflood:
 ### Method 1: Docker
 
 ```
-git clone https://github.com/rackerlabs/blueflood.git
+git clone -b goru97/docker1 --single-branch https://github.com/rackerlabs/blueflood.git
 cd blueflood/contrib/blueflood-docker/
-docker-compose up &
+docker-compose up -d
 ```
 
 ### Method 2: Vagrant
