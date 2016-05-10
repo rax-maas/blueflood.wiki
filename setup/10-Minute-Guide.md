@@ -43,8 +43,8 @@ curl -i -X POST 'http://localhost:19000/v2.0/100/ingest' -d   '[
 Query the metrics you just ingested like this:
 
 ```
-curl -i -X GET 'http://localhost:20000/v2.0/100/views/example.metric.one?from=1376933843000&to=1376933903000&resolution=full'
-curl -i -X GET 'http://localhost:20000/v2.0/100/views/example.metric.two?from=1376933843000&to=1376933903000&resolution=full'
+curl -i -X GET 'http://localhost:20000/v2.0/100/views/example.metric.one?from=1450830038000&to=1450830049000&resolution=full'
+curl -i -X GET 'http://localhost:20000/v2.0/100/views/example.metric.two?from=1450830038000&to=1450830049000&resolution=full'
 ```
 You should see some json returned with the values for the metrics you sent to the ingestion endpoint.  the curl for ```example.metric.one``` should retrn this, for example:
 
@@ -57,12 +57,12 @@ Content-Length: 321
   "values": [
     {
       "numPoints": 1,
-      "timestamp": 1376933843000,
+      "timestamp": 1450830038000,
       "average": 1337
     },
     {
       "numPoints": 1,
-      "timestamp": 1376933903000,
+      "timestamp": 1450830048000,
       "average": 1338
     }
   ],
