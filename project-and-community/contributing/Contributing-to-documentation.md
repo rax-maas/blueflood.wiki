@@ -25,7 +25,7 @@ All the wiki documentation is stored in [Markdown](https://en.wikipedia.org/wiki
 <a name="website" />
 ## 2. Contributing to the website
 
-The Blueflood website is hosted also hosted on Github (via [Github Pages][github-pages]).
+The Blueflood website is also hosted on Github (via [Github Pages][github-pages]).
 
 1. fork the Blueflood repo: [https://github.com/rackerlabs/blueflood.github.com](https://github.com/rackerlabs/blueflood.github.com)
 2. clone it locally
