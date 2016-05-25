@@ -5,7 +5,7 @@ We welcome contributors to the Blueflood documentation with open arms - just as 
 Our wiki is here:
 
 * Our wiki: [https://github.com/rackerlabs/blueflood/wiki](https://github.com/rackerlabs/blueflood/wiki)
-* Our website: [https://blueflood.io](https://blueflood.io)
+* Our website: [http://blueflood.io](https://blueflood.io)
 
 <a name="wiki" />
 ## 1. Contributing to the wiki
