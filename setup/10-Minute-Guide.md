@@ -95,6 +95,6 @@ There are a couple different paths you could take now:
 
 1. Play around with more and different requests to the server.  You can find more information on our [Query and Ingest In Depth](query-and-ingest-in-depth) page.
 1. Start sending metrics to Blueflood from your existing infastructure.
-1. Set up [Grafana](http://grafana.org) to visualize your metrics.
+1. Set up [Grafana](https://github.com/rackerlabs/blueflood/wiki/Grafana-3.0-with-Blueflood-datasource.) to visualize your metrics.
 2. Set up a local Blueflood development environment.  Check out the [Installing from Source](installing-from-source) page.
 3. Set up multi-server Blueflood environment.  Something with Cassandra and Elasticsearch clusters, perhaps, so you can run this thing at scale.
