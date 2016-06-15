@@ -133,3 +133,16 @@ In createOrUpdateForSlotAndMillisecond(), if a metric is ingested for which data
 * 4h rollups = 6
 * 1d rollups = 1
 * Total = 391
+
+# TTL
+
+Different values of TTL are set for each granularity as shown below.
+
+* Full: TTL of 5 days (unless configured with properties ARE_TTLS_FORCED=true, TTL_CONFIG_CONST=3 in which case its 3 days)
+* 5m: TTL of 10 days
+* 20m: TTL of 20 days
+* 60m: TTL of 155 days
+* 240m: TTL of 10 months approximately
+* 1440m: TTL of 5 years approximately
+
+Note: The TTL configurations are hard coded in [CassandraModel.java](https://github.com/rackerlabs/blueflood/blob/665b13a4d4963ad8985784e12068848403d1ee8c/blueflood-core/src/main/java/com/rackspacecloud/blueflood/io/CassandraModel.java#L57) and [SafetyTtlProvider.java](https://github.com/rackerlabs/blueflood/blob/f24a8ba3990dd38e26e29da1d3ec234285c478f1/blueflood-core/src/main/java/com/rackspacecloud/blueflood/cache/SafetyTtlProvider.java#L50). `SafetyTtlProvider` takes the values set in CassandraModel and multiplies them 5 which result in the values displayed above.
