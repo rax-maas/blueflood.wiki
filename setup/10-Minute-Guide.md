@@ -3,8 +3,8 @@ There are a couple different ways that you can get started with Blueflood:
 ### Method 1: Docker
 
 ```
-git clone -b goru97/docker1 --single-branch https://github.com/rackerlabs/blueflood.git
-cd blueflood/contrib/blueflood-docker/
+git clone https://github.com/rackerlabs/blueflood.git
+cd blueflood/contrib/blueflood-docker-compose/
 docker-compose up -d
 ```
 
