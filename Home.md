@@ -50,7 +50,7 @@ The length of time Blueflood keeps data is configurable and is longer for coarse
 
 Blueflood is a time-series datastore with APIs. It currently does not have a UI component.
 
-Instead, Blueflood integrates with existing metrics UI's, notably grafana and graphite (See <a href="https://github.com/rackerlabs/blueflood-grafana/wiki/Getting-started" target="_blank">Grafana setup</a>).
+Instead, Blueflood integrates with existing metrics UI's, notably grafana and graphite (See [Blueflood plugin for Grafana](https://github.com/rackerlabs/blueflood-grafana/)).
 
 
 
