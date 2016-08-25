@@ -2,6 +2,9 @@ There are a couple different ways that you can get started with Blueflood:
 
 ### Method 1: Docker
 
+Use the instructions for running blueflood, graphite-api & Grafana using the docker image outlined on https://github.com/rackerlabs/blueflood-grafana/
+
+Alternatively you can run the sample Dockerfile:
 ```
 git clone https://github.com/rackerlabs/blueflood.git
 cd blueflood/contrib/blueflood-docker-compose/
