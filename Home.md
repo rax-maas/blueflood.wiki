@@ -52,7 +52,9 @@ Blueflood is a time-series datastore with APIs. It currently does not have a UI 
 
 Instead, Blueflood integrates with existing metrics UI's, notably grafana and graphite (See [Blueflood plugin for Grafana](https://github.com/rackerlabs/blueflood-grafana/)).
 
+### Blueflood is not a logging service
 
+Blueflood support Annotations and numeric values.  It is not a service where you can send log messages or status codes.
 
 [travis-image]: https://secure.travis-ci.org/rackerlabs/blueflood.png?branch=master
 [travis]: http://travis-ci.org/rackerlabs/blueflood
