@@ -2,6 +2,7 @@
 ## Make sure you can run Docker
 ## Start Graphite API
 
+```
 export RAX_APIKEY=
 
  docker run \
@@ -12,13 +13,15 @@ export RAX_APIKEY=
         -e RAX_USERNAME=cmdemo \
         -e RAX_APIKEY=`echo $RAX_APIKEY` \
         rackerlabs/graphite-api-blueflood-finder
-
+```
 To test: 
-curl -i -XGET 'http://localhost:8888/metrics/find?query=*'
+
+    curl -i -XGET 'http://localhost:8888/metrics/find?query=*'
 
 ## Start Grafana
-
+```
 grafana-server --config=/usr/local/etc/grafana/grafana.ini --homepath /usr/local/share/grafana cfg:default.paths.logs=/usr/local/var/log/grafana cfg:default.paths.data=/usr/local/var/lib/grafana cfg:default.paths.plugins=/usr/local/var/lib/grafana/plugins
+```
 
 # Use Heat Template
 (to be finished)
