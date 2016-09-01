@@ -9,8 +9,8 @@ export RAX_APIKEY=
         -d -p 8888:8888 \
         -e GRAFANA_URLS=http://localhost:3000,http://127.0.0.1:3000 \
         -e BLUEFLOOD_QUERY_URL=https://global.metrics.api.rackspacecloud.com \
-        -e TENANT_ID=737305 \
-        -e RAX_USERNAME=cmdemo \
+        -e TENANT_ID=<tenant id> \
+        -e RAX_USERNAME=<user name> \
         -e RAX_APIKEY=`echo $RAX_APIKEY` \
         rackerlabs/graphite-api-blueflood-finder
 ```
