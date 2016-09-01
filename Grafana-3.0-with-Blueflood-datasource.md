@@ -12,17 +12,24 @@ RAX_APIKEY=<api key>
 ```
 
 Use docker to create graphite API instance:
+
     docker run -d -p 8888:8888 --env-file graphite.env  rackerlabs/graphite-api-blueflood-finder
 
 To test: 
 
     curl -i -XGET 'http://localhost:8888/metrics/find?query=*'
 
-## Start Grafana
+## Set up Grafana
 
-Install Grafana
+Install Grafana from here: http://grafana.org/download/
 
-Install Plugin
+Inside Grafana plugin directory, download plugin
+
+    git clone https://github.com/rackerlabs/blueflood-grafana-plugin.git
+
+Start Grafana
+
+The following command is for Mac:
 
 ```
 grafana-server --config=/usr/local/etc/grafana/grafana.ini --homepath /usr/local/share/grafana cfg:default.paths.logs=/usr/local/var/log/grafana cfg:default.paths.data=/usr/local/var/lib/grafana cfg:default.paths.plugins=/usr/local/var/lib/grafana/plugins
