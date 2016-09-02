@@ -4,6 +4,7 @@
 - [[Deployment Dependencies|Deployment-Dependencies]]
 - [[Installing for Development|Installing-From-Source]]
 - [[Setup Elasticsearch|Setup-ElasticSearch]]
+- [[Grafana 3.0|Grafana-3.0-with-Blueflood-datasource]]
 
 **API**
 - [[Blueflood v1.0|v1.0-endpoints]]
