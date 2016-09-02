@@ -23,9 +23,19 @@ To test:
 
 Install Grafana from here: http://grafana.org/download/
 
-Inside Grafana plugin directory, download plugin
+Look for "Blueflood" datasource and follow the instruction to download it.  
 
-    git clone https://github.com/rackerlabs/blueflood-grafana-plugin.git
+(Note, for Mac you need to use the --pluginsDir path to install it correctly)
+
+```
+$ grafana-cli --pluginsDir /usr/local/var/lib/grafana/plugins plugins install  rackerlabs-blueflood-datasource
+installing rackerlabs-blueflood-datasource @ 0.0.2
+from url: https://grafana.net/api/plugins/rackerlabs-blueflood-datasource/versions/0.0.2/download
+into: /usr/local/var/lib/grafana/plugins
+
+Failed downloading. Will retry once.
+✔ Installed rackerlabs-blueflood-datasource successfully
+```
 
 Start Grafana
 
