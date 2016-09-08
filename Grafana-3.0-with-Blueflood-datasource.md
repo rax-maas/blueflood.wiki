@@ -31,4 +31,4 @@ grafana-server --config=/usr/local/etc/grafana/grafana.ini --homepath /usr/local
 ```
 
 # Use Heat Template
-(to be finished)
+(to be finished and updated here: https://github.com/rackspace-orchestration-templates/grafana)
