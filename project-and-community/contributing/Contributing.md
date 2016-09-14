@@ -12,7 +12,7 @@ Let's build Blueflood together. You can find other ways of joining the conversat
 [blueflood-discuss]: https://groups.google.com/forum/#!forum/blueflood-discuss
 [new-issue]: https://github.com/rackerlabs/blueflood/issues/new
 
-h1. Community
+# Community
 Blueflood has a young community from teams sharing the same mission, to bring the power of metrics to the world at large.
 * [Metrics Query Engine](https://github.com/square/metrics) from Square
 * [Snap agent](https://github.com/intelsdi-x/snap/) publisher from Staples: https://github.com/Staples-Inc/snap-plugin-publisher-blueflood
