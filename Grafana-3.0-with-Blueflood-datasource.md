@@ -8,7 +8,7 @@ See [plugin README](https://github.com/rackerlabs/docker-graphite-api-blueflood-
 
 Install Grafana from here: http://grafana.org/download/
 
-Look for "Blueflood" datasource and follow the instruction to download it.  
+Look for "[Blueflood](https://grafana.net/plugins/rackerlabs-blueflood-datasource)" datasource and follow the instruction to download it.  
 
 (Note, for Mac you need to use the --pluginsDir path to install it correctly)
 
