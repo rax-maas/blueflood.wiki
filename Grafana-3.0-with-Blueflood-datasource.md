@@ -1,12 +1,18 @@
-# Use Docker
-## Make sure you can run Docker
-## Start Graphite API
+In order to use Grafana 3, you need to do the following:
+* Use docker to spin up Graphite API
+* Download and install Grafana 3
+* Install and configure Blueflood plugin for Grafana
+
+# Use Docker to spin up Graphite API
+Make sure you can run Docker and use it to start Graphite API
 
 See [plugin README](https://github.com/rackerlabs/docker-graphite-api-blueflood-finder/blob/master/README.md) page for instructions.
 
-## Set up Grafana
+# Download and Install Grafana 3
 
 Install Grafana from here: http://grafana.org/download/
+
+# Insall and configure Blueflood plugin for Grafana
 
 Look for "[Blueflood](https://grafana.net/plugins/rackerlabs-blueflood-datasource)" datasource and follow the instruction to download it.  
 
@@ -18,11 +24,10 @@ installing rackerlabs-blueflood-datasource @ 0.0.2
 from url: https://grafana.net/api/plugins/rackerlabs-blueflood-datasource/versions/0.0.2/download
 into: /usr/local/var/lib/grafana/plugins
 
-Failed downloading. Will retry once.
 ✔ Installed rackerlabs-blueflood-datasource successfully
 ```
 
-Start Grafana
+# Start Grafana
 
 The following command is for Mac:
 
