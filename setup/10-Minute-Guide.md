@@ -24,7 +24,7 @@ vagrant up
 ### Send a couple metrics
 
 ```
-curl -i -X POST 'http://localhost:19000/v2.0/100/ingest' -d   '[
+curl -i -H 'Content-Type: application/json' -X POST 'http://localhost:19000/v2.0/100/ingest' -d   '[
       {
         "collectionTime": 1450830038000,
         "ttlInSeconds": 172800,
