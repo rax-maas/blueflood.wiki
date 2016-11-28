@@ -7,9 +7,9 @@ At the moment, Blueflood is tested to work with Elasticsearch 1.7.  Because the 
 
 #### Linux
 
-General information about installing Elastcsearch for Linux can be found here:
+General information about installing ElasticSearch can be found here:
 
-* [Ubuntu ES Download Instructions](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html)
+* https://www.elastic.co/downloads/elasticsearch
 
 As mentioned, we will detail the slightly different instructions to install Elasticsearch 1.7:
 
