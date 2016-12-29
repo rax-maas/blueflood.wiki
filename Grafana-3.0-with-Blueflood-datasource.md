@@ -12,7 +12,7 @@ See [plugin README](https://github.com/rackerlabs/docker-graphite-api-blueflood-
 
 Install Grafana from here: http://grafana.org/download/
 
-# Insall and configure Blueflood plugin for Grafana
+# Install and configure Blueflood plugin for Grafana
 
 Look for "[Blueflood](https://grafana.net/plugins/rackerlabs-blueflood-datasource)" datasource and follow the instruction to download it.  
 
