@@ -23,3 +23,13 @@ Make sure value is `-Dblueflood.config=file:////Users/mrit1806/workspace/blueflo
 
 *NOTE:* Please replace above this path (/Users/mrit1806/workspace) with your corresponding path.
 
+## Change in *Project Structure...*
+* Click "File -> Project Structure..." to open Project configuration window
+* Go to *Libraries* 
+* Click "+" and then select "Java"
+* Select the file `~/blueflood/blueflood-all/target/blueflood-all-2.1.0-SNAPSHOT-jar-with-dependencies.jar`
+* Select "blueflood-core" in "Choose Modules" window
+* Click *OK* to add the dependency jar file
+* Click *OK* again to close the "Project configuration" window
+
+Once "Project Structure..." window is done, you can click "debug" button to debug the code.
