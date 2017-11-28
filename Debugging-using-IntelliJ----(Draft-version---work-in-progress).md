@@ -42,7 +42,7 @@ Once "Project Structure..." window is done, you can click "debug" button to debu
 * Url: http://localhost:19000/v2.0/100/ingest
 * Header: [{"key":"Content-Type","value":"application/json","description":""}]
 * Body:
-    [
+    `[
       {
         "collectionTime": 1511847675000,
         "ttlInSeconds": 172800,
@@ -55,4 +55,4 @@ Once "Project Structure..." window is done, you can click "debug" button to debu
         "metricValue": 69,
         "metricName": "example.metric.one"
       }
-    ]
+    ]`
