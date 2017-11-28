@@ -1,3 +1,6 @@
+## Run Cassandra and Elasticsearch using docker-compose
+Comment out "blueflood" service in the `~/blueflood/contrib/blueflood-docker-compose/docker-compose.yml` file. This action will make sure that you are running *only* Cassandra and Elasticsearch using docker containers. Blueflood will not run. The sole purpose for doing this is to make sure you use docker containers for Cassandra and Elasticsearch while you are debugging Blueflood code using IntelliJ.
+
 This script contains the starter of the blueflood services: `~/blueflood/bin/blueflood-start.sh`
 
 If you don't have *maven* installed, install it using `brew install maven`
@@ -9,7 +12,7 @@ If you don't have *maven* installed, install it using `brew install maven`
 NOTE: If you want to simply run the services, then run - "bin/blueflood-start.sh"
 
 ## To debug it through IntelliJ
-* Open blueflood * project in IntelliJ
+* Open blueflood project in IntelliJ
 * Go to file ~/blueflood/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/BluefloodServiceStarter.java
 You will see *main* method which is the starting point of the services.
 NOTE: I am not sure if it will work, but somebody please validate.
