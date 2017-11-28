@@ -19,14 +19,21 @@ NOTE: I am not sure if it will work, but somebody please validate.
 	Right click on *main* method and click "Debug 'BluefloodServi...main()'". I am pretty sure, this will fail, however this will create "BluefloodServiceStarter" config in the drop-down menu. Now, click "Edit Configurations..."
 	
 ## In Configuration window, make sure following entries are there
+![RunDebugConfigurations](images/bluefloodDebugUsingIntelliJ/RunDebugConfigurations.png)
 ### Field "Main class:" 
 Make sure value is `com.rackspacecloud.blueflood.service.BluefloodServiceStarter`
 ### Field "VM options:" 
+![VM Options](images/bluefloodDebugUsingIntelliJ/VMOptions.png)
 Make sure value is `-Dblueflood.config=file:////Users/mrit1806/workspace/blueflood/demo/local/config/blueflood.conf -Dlog4j.configuration=file:////Users/mrit1806/workspace/blueflood/demo/local/config/blueflood-log4j.properties -Xms1G -Xmx1G -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Djava.rmi.server.hostname=localhost -Dcom.sun.management.jmxremote.port=9180`
 
 *NOTE:* Please replace above this path (/Users/mrit1806/workspace) with your corresponding path.
 
 ## Change in *Project Structure...*
+![Project Structure Settings](images/bluefloodDebugUsingIntelliJ/ProjectStructureSettings.png)
+![Project Settings Libraries](images/bluefloodDebugUsingIntelliJ/ProjectSettingsLibraries.png)
+![Libraries](images/bluefloodDebugUsingIntelliJ/LibrariesSelectJava.png)
+![Select Blueflood Core](images/bluefloodDebugUsingIntelliJ/SelectBluefloodCore.png)
+
 * Click "File -> Project Structure..." to open Project configuration window
 * Go to *Libraries* 
 * Click "+" and then select "Java"
@@ -38,6 +45,8 @@ Make sure value is `-Dblueflood.config=file:////Users/mrit1806/workspace/blueflo
 Once "Project Structure..." window is done, you can click "debug" button to debug the code.
 
 ## Using Postman rest client to send request
+![Postman](images/bluefloodDebugUsingIntelliJ/Postman.png)
+
 * HTTP Method: POST
 * Url: http://localhost:19000/v2.0/100/ingest
 * Header: [{"key":"Content-Type","value":"application/json","description":""}]
