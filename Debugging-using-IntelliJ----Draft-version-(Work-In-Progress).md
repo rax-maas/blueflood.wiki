@@ -1,0 +1,25 @@
+This script contains the starter of the blueflood services: `~/blueflood/bin/blueflood-start.sh`
+
+If you don't have *maven* installed, install it using `brew install maven`
+
+- Change directory to ~/blueflood
+- Build the dependency jar file
+	run `mvn clean package -P all-modules` (this will build the dependency jar file blueflood-all-2.1.0-SNAPSHOT-jar-with-dependencies.jar in the folder ~/blueflood/blueflood-all/target/)
+
+NOTE: If you want to simply run the services, then run - "bin/blueflood-start.sh"
+
+## To debug it through IntelliJ
+* Open blueflood * project in IntelliJ
+* Go to file ~/blueflood/blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/BluefloodServiceStarter.java
+You will see *main* method which is the starting point of the services.
+NOTE: I am not sure if it will work, but somebody please validate.
+	Right click on *main* method and click "Debug 'BluefloodServi...main()'". I am pretty sure, this will fail, however this will create "BluefloodServiceStarter" config in the drop-down menu. Now, click "Edit Configurations..."
+	
+## In Configuration window, make sure following entries are there
+### Field "Main class:" 
+Make sure value is `com.rackspacecloud.blueflood.service.BluefloodServiceStarter`
+### Field "VM options:" 
+Make sure value is `-Dblueflood.config=file:////Users/mrit1806/workspace/blueflood/demo/local/config/blueflood.conf -Dlog4j.configuration=file:////Users/mrit1806/workspace/blueflood/demo/local/config/blueflood-log4j.properties -Xms1G -Xmx1G -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Djava.rmi.server.hostname=localhost -Dcom.sun.management.jmxremote.port=9180`
+
+*NOTE:* Please replace above this path (/Users/mrit1806/workspace) with your corresponding path.
+
