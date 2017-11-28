@@ -38,10 +38,10 @@ Make sure value is `-Dblueflood.config=file:////Users/mrit1806/workspace/blueflo
 Once "Project Structure..." window is done, you can click "debug" button to debug the code.
 
 ## Using Postman rest client to send request
-HTTP Method: POST
-Url: http://localhost:19000/v2.0/100/ingest
-Header: [{"key":"Content-Type","value":"application/json","description":""}]
-Body:
+* HTTP Method: POST
+* Url: http://localhost:19000/v2.0/100/ingest
+* Header: [{"key":"Content-Type","value":"application/json","description":""}]
+* Body:
     [
       {
         "collectionTime": 1511847675000,
