@@ -3,7 +3,7 @@ Comment out "blueflood" service in the `~/blueflood/contrib/blueflood-docker-com
 
 This script contains the starter of the blueflood services: `~/blueflood/bin/blueflood-start.sh`
 
-If you don't have *maven* installed, install it using `brew install maven`
+Make sure, you have `maven` installed. If you don't have *maven* installed, install it using `brew install maven`
 
 - Change directory to ~/blueflood
 - Build the dependency jar file
