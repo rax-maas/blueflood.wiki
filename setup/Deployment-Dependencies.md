@@ -2,16 +2,14 @@ There are several required and optional dependencies that Blueflood uses.  This 
 
 ### Java
 
-Blueflood is tested to run against Java 7.
+Blueflood is tested to run against Java 8.
 
-However, Blueflood is _almost_ working against Java 8, save for a problem with JMX.
-
-##### Install Java 7 for Ubuntu/Debian
+##### Install Java 8 for Ubuntu/Debian
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
-sudo apt-get install oracle-java7-installer
+sudo apt-get install oracle-java8-installer
 ```
 
 ##### Install for OSX: 
