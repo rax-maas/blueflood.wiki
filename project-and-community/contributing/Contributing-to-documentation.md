@@ -8,7 +8,8 @@ Our wiki is here:
 * Our website: [http://blueflood.io](http://blueflood.io)
 
 <a name="wiki" />
-## 1. Contributing to the wiki
+
+## 1. Contributing to the wiki ##
 
 To make edits to the wiki:
 
@@ -21,9 +22,9 @@ The wiki is powered by [Gollum] [gollum].  For information on Gollum, see the [G
 
 All the wiki documentation is stored in [Markdown](https://en.wikipedia.org/wiki/Markdown) format. Good tools for editing markdown include [Markdownpad](http://markdownpad.com/) on Windows, or [Mou](http://mouapp.com/) for Mac. We also like [Sublime Text](http://www.sublimetext.com/).
 
-
 <a name="website" />
-## 2. Contributing to the website
+
+## 2. Contributing to the website ##
 
 The Blueflood website is also hosted on Github (via [Github Pages][github-pages]).
 
