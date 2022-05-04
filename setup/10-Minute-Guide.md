@@ -1,54 +1,123 @@
-There are a couple different ways that you can get started with Blueflood:
+This guide is to help you get Blueflood running and make some API calls to it so you can see it working.
 
-### Method 1: Docker
+**Table of Contents**
 
-Use the instructions for running blueflood, graphite-api & Grafana using the docker image outlined on https://github.com/rackerlabs/blueflood-grafana/
+1. [Running Blueflood](#running-blueflood)
+1. [Trying Blueflood](#trying-blueflood)
 
-Alternatively you can run the sample Dockerfile:
-```
+## Running Blueflood
+
+### Quickest: docker-compose
+
+Quickly start a Blueflood instance that you can interact with via API. This just lets you get a feel for how it works. Note that this uses a [Docker Hub Blueflood image](https://hub.docker.com/r/rackerlabs/blueflood) that hasn't been updated in a while. Maintainers needed!
+
+```bash
 git clone https://github.com/rackerlabs/blueflood.git
-cd blueflood/contrib/blueflood-docker-compose/
-docker-compose up -d
+docker-compose -f blueflood/contrib/blueflood-docker-compose/docker-compose.yml up
 ```
 
-### Method 2: Vagrant
+You can stop the docker containers by pressing Ctrl+C in the terminal where they're running or by sending the `down` command in the same way you sent the `up` command. Delete them with the `rm` command, like
+
+```bash
+docker-compose -f blueflood/contrib/blueflood-docker-compose/docker-compose.yml rm
+```
+
+---
+
+### For tinkering: build from source
+
+Not quite as simple as docker-compose, this is the surest way to get it running and lets you easily change configuration or code and restart it.
+
+Clone the project, and build it.
+
+```bash
+git clone https://github.com/rackerlabs/blueflood.git
+cd blueflood
+mvn package -P skip-unit-tests,skip-integration-tests
+```
+
+Blueflood requires a Cassandra database. In another terminal, switch to the `blueflood` directory, and create a temporary database with docker.
+
+```bash
+docker run --name cass-bf -p 9042:9042 -v $(pwd)/src/cassandra/cli/load.cdl:/load.cdl cassandra:4
+```
+
+Cassandra takes a little time to start the first time. Wait for the line with `Starting listening for CQL clients on /0.0.0.0:9042` to show up. This means Cassandra is ready to accept connections. Then create the initial schema.
+
+```bash
+docker exec cass-bf cqlsh -f /load.cdl
+```
+
+Then you can start Blueflood.
 
 ```
+version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+java -cp blueflood-all/target/blueflood-all-${version}-jar-with-dependencies.jar \
+    -Dblueflood.config=file:contrib/getting-started/blueflood.properties \
+    -Dlog4j.configuration=file:contrib/getting-started/log4j.properties \
+    com.rackspacecloud.blueflood.service.BluefloodServiceStarter
+```
+
+After a few moments, you should see `All blueflood services started`.
+
+Ctrl+C will stop Blueflood. Stop Cassandra with `docker stop cass-bf`. You can start the same container again later with `docker start cass-bf`. Delete it with `docker rm cass-bf`.
+
+---
+
+### Older methods
+
+These are ways of running Blueflood that were done in the past and may or may not work anymore. Maintainers needed!
+
+#### Vagrant
+
+There's a [Blueflood Vagrant box](https://app.vagrantup.com/blueflood/boxes/blueflood), but it hasn't been updated in some time.
+It needs maintenance. There's a [packer build in Blueflood](https://github.com/rax-maas/blueflood/tree/master/contrib/blueflood-packer) that's likely the source of the box.
+
+```bash
 mkdir blueflood_demo; cd blueflood_demo
 vagrant init blueflood/blueflood
 vagrant up
 ```
+---
 
-## Test the Blueflood Demo
+## Trying Blueflood
 
-### Send a couple metrics
+Now that you have Blueflood running, send it some metrics.
+
+```bash
+now=$(date +%s%3N)
+before=$((now-10000))
+after=$((now+10000))
+curl -i -H 'Content-Type: application/json' 'http://localhost:19000/v2.0/100/ingest' -d "
+[
+  {
+    \"collectionTime\": $((now-1000)),
+    \"ttlInSeconds\": 172800,
+    \"metricValue\": 1337,
+    \"metricName\": \"example.metric.one\"
+  },
+  {
+    \"collectionTime\": $((now+1000)),
+    \"ttlInSeconds\": 172800,
+    \"metricValue\": 1338,
+    \"metricName\": \"example.metric.one\"
+  },
+  {
+    \"collectionTime\": $((now+1000)),
+    \"ttlInSeconds\": 172800,
+    \"metricValue\": 90210,
+    \"metricName\": \"example.metric.two\"
+  }
+]"
+```
+
+You can query the metrics you just ingested like this:
 
 ```
-curl -i -H 'Content-Type: application/json' -X POST \
-           'http://localhost:19000/v2.0/100/ingest' -d   '[
-      {
-        "collectionTime": 1450830038000,
-        "ttlInSeconds": 172800,
-        "metricValue": 66,
-        "metricName": "example.metric.one"
-      },
-      {
-        "collectionTime": 1450830048000,
-        "ttlInSeconds": 172800,
-        "metricValue": 69,
-        "metricName": "example.metric.one"
-      }
-    ]'
+curl -i "http://localhost:20000/v2.0/100/views/example.metric.one?from=$before&to=$after&resolution=full"
+curl -i "http://localhost:20000/v2.0/100/views/example.metric.two?from=$before&to=$after&resolution=full"
 ```
 
-### Query your metrics
-
-Query the metrics you just ingested like this:
-
-```
-curl -i -X GET 'http://localhost:20000/v2.0/100/views/example.metric.one?from=1450830038000&to=1450830049000&resolution=full'
-curl -i -X GET 'http://localhost:20000/v2.0/100/views/example.metric.two?from=1450830038000&to=1450830049000&resolution=full'
-```
 You should see some json returned with the values for the metrics you sent to the ingestion endpoint.  the curl for ```example.metric.one``` should retrn this, for example:
 
 ```
@@ -60,12 +129,12 @@ Content-Length: 321
   "values": [
     {
       "numPoints": 1,
-      "timestamp": 1450830038000,
+      "timestamp": <a recent time value in milliseconds>,
       "average": 1337
     },
     {
       "numPoints": 1,
-      "timestamp": 1450830048000,
+      "timestamp": <a more recent time value in milliseconds>,
       "average": 1338
     }
   ],
@@ -77,11 +146,15 @@ Content-Length: 321
   }
 }
 ```
+
+---
+
 ### List your metrics
 
 ```
 curl -X GET http://localhost:20000/v2.0/100/metrics/search?query=*
 ```
+
 This should return the list of all the metrics you ingested.  There should be two so far: ```example.metric.one``` and ```example.metric.two```:
 
 ```
@@ -102,3 +175,15 @@ There are a couple different paths you could take now:
 4. Set up a local Blueflood development environment.  Check out the [Installing from Source](installing-from-source) page.
 5. Set up multi-server Blueflood environment.  Something with Cassandra and Elasticsearch clusters, perhaps, so you can run this thing at scale.
 6. [Debug blueflood using intelliJ](../wiki/blueflood-debug-using-intellij)
+
+
+## Configuring Blueflood
+
+You can find all configuration options and their default values
+in the implementations of [ConfigDefaults](
+blueflood-core/src/main/java/com/rackspacecloud/blueflood/service/ConfigDefaults.java). Configuration
+values can be set in the given `blueflood.config` or as a Java
+system property on the command line:
+
+    -DCONFIG_OPTION=NEW_VALUE
+
