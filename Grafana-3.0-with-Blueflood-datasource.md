@@ -1,7 +1,7 @@
 In order to use Grafana 3, you need to do the following:
 * Use docker to spin up Graphite API
 * Download and install Grafana 3
-* Install and configure Blueflood plugin for Grafana
+* Install and configure [Blueflood plugin for Grafana](https://github.com/rax-maas/blueflood-grafana)
 
 # Use Docker to spin up Graphite API
 Make sure you can run Docker and use it to start Graphite API
