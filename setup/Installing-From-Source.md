@@ -32,7 +32,7 @@ This jar contains all the dependencies necessary to run Blueflood with a very si
 ### Run Blueflood
 
 ```
-bin/blueflood-dev.sh
+bin/blueflood-start.sh
 ```
 
 This Blueflood instance uses the config values present in `contrib/getting-started/blueflood.properties` which is discussed below.
@@ -45,7 +45,7 @@ Blueflood should now be available! Send some metrics! Check out the [[10-minute 
 
 Some configuration options con be controlled via a blueflood.properties file.  
 
-A sample `blueflood.properties` resides at [contrib/getting-started/blueflood.properties](https://github.com/rax-maas/blueflood/tree/master/contrib/getting-started/blueflood.properties). The file `bin/blueflood-dev.sh` is set to read this `blueflood.properties` file by default.
+A sample `blueflood.properties` resides at [contrib/getting-started/blueflood.properties](https://github.com/rax-maas/blueflood/tree/master/contrib/getting-started/blueflood.properties). The file `bin/blueflood-start.sh` is set to read this `blueflood.properties` file by default.
 
 You can get a good understanding of these settings by examining the defaults stored in the source
 
@@ -79,7 +79,7 @@ The most important settings (the ones you probably want to change from the defau
 
 ## Logging Configuration
 
-`bin/blueflood-dev.sh` also uses a sample log4j properties file found at: [contrib/getting-started/log4j.properties](https://github.com/rax-maas/blueflood/tree/master/contrib/getting-started/log4j.properties).
+`bin/blueflood-start.sh` also uses a sample log4j properties file found at: [contrib/getting-started/log4j.properties](https://github.com/rax-maas/blueflood/tree/master/contrib/getting-started/log4j.properties).
 
 ## Setting up Blueflood on IntelliJ IDEA
 
