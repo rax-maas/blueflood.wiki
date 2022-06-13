@@ -1,13 +1,13 @@
 ## Environment Requirements
 
-Blueflood has several key requirements to run. We have a couple pages to install these requirements.
+Blueflood has several key requirements to run. We have a couple pages to install these requirements. If you prefer to run these in containers, check out the [[10 Minute Guide]], which has those instructions.
 
   * Installing Java, Cassandra, git and maven are explained here:
     * [[Blueflood Dependencies|Deployment-Dependencies]]
   * While installing Elasticsearch for Blueflood is explained here:
     * [[Install Elasticsearch for Blueflood|Setup-ElasticSearch]]
     
-Once these dependencies are installed, we can move on to installing and compiling Blueflood:
+Once these dependencies are ready to go, we can move on to installing and compiling Blueflood:
  
 ## Set up Blueflood for Development
 
