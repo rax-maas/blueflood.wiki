@@ -30,7 +30,7 @@ Integration tests: (Spins up an embedded Cassandra cluster)
 mvn verify -P skip-unit-tests # Runs integration tests only and skips unit tests
 ```
 
-# Build Package
+# Packaging
 
 If you need to build a package to deploy blueflood, it's as simple as
 
@@ -46,15 +46,28 @@ mvn package -P skip-unit-tests,skip-integration-tests
 
 This will generate the uber jar file in `blueflood-all/target`. Look for a file named `blueflood-all-${VERSION}-jar-with-dependencies.jar`.
 
+# Running
+
+To run Blueflood after packaging it, there are instructions elsewhere, like in the [[10 Minute Guide]]. Just run the uber-jar with a good configuration.
+
+To run from source, you can set up an IntelliJ Run Configuration as follows:
+
+- Use the classpath of the `blueflood-all` module.
+- Use `com.rackspacecloud.blueflood.service.BluefloodServiceStarter` as the main class.
+- Give the necessary configuration files **as "VM Options", NOT as "Program Arguments"**: `-Dblueflood.config=file:contrib/getting-started/blueflood.properties -Dlog4j.configuration=file:contrib/getting-started/log4j.properties`
+- Be sure to pick a supported JVM version.
+
 # Debugging
 
-Maven supports debugging tests during a normal build by passing it a flag. To debug blueflood itself while running, just set the environment variable `DEBUG=true`, and run the startup script:
+Maven supports debugging tests during a normal build by passing it a flag. To debug Blueflood itself, you can pass the environment variable `DEBUG=true` to the startup script:
 
 ```bash
 DEBUG=true bin/blueflood-start.sh
 ```
 
 The JVM will wait for you to attach a debugger to port 5005 before starting up Blueflood.
+
+To debug without building the Blueflood jar, just set up an IntelliJ Run Configuration as mentioned previously, and you can also use it as a Debug Configuration.
 
 # Code Coverage Report
 
