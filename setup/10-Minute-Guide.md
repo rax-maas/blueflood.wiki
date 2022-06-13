@@ -28,7 +28,7 @@ docker-compose -f blueflood/contrib/blueflood-docker-compose/docker-compose.yml 
 
 Not quite as simple as docker-compose, this is the surest way to get it running and lets you easily change configuration or code and restart it.
 
-Clone the project, and build it.
+Clone the project, and build it. Blueflood currently requires JDK 8 to build.
 
 ```bash
 git clone https://github.com/rackerlabs/blueflood.git
