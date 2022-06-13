@@ -46,6 +46,16 @@ mvn package -P skip-unit-tests,skip-integration-tests
 
 This will generate the uber jar file in `blueflood-all/target`. Look for a file named `blueflood-all-${VERSION}-jar-with-dependencies.jar`.
 
+# Debugging
+
+Maven supports debugging tests during a normal build by passing it a flag. To debug blueflood itself while running, just set the environment variable `DEBUG=true`, and run the startup script:
+
+```bash
+DEBUG=true bin/blueflood-dev.sh
+```
+
+The JVM will wait for you to attach a debugger to port 5005 before starting up Blueflood.
+
 # Code Coverage Report
 
 The code coverage report will be generated at `blueflood-core/target/site/cobertura` as part of the `verify` phase.
