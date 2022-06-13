@@ -85,7 +85,7 @@ The most important settings (the ones you probably want to change from the defau
 
 If you use IntelliJ, here are some useful tips for setting up your development environment:
 
- 1. Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
+ 1. IntelliJ can open Maven projects natively. Just tell it to open `pom.xml`, and it will set everything up properly.
  1. Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify in your blueflood.properties as:
     * `INGEST_MODE=true`
     * `ROLLUP_MODE=false`
