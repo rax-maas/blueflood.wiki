@@ -11,33 +11,43 @@ To get you set up with the necessary requirements, please check this link:
 Once you're done installing, you can get to the fun of testing, coding and compiling.
 
 # Testing
+
 Run the unit tests and integration tests before you check in code:
 
 ```
 mvn verify -Pcassandra-1.2
 ```
+
 Just the unit tests:
+
 ```
 mvn test
 ```
+
 Integration tests: (Spins up an embedded Cassandra cluster)
+
 ```
-mvn integration-test
-mvn integration-test -P skip-unit-tests # Runs integration tests only and skips unit tests
+mvn verify -P skip-unit-tests # Runs integration tests only and skips unit tests
 ```
 
 # Build Package
-If you need to build a package to deploy blueflood following the [[10-Minute Guide|10-Minute-Guide]], you should run <code>package</code> by turning on the <code>all-modules</code> profile with the following command. This will generate the uber jar file in <code>blueflood-all/target/blueflood-all-2.0.0-SNAPSHOT-jar-with-dependencies.jar</code>
-```
-mvn package -Pall-modules
+
+If you need to build a package to deploy blueflood, it's as simple as
+
+```bash
+mvn package
 ```
 
-If you want to skip tests when building the jar, you can turn on the according profile:
+You can skip all the tests and just build it with
+
+```bash
+mvn package -P skip-unit-tests,skip-integration-tests
 ```
-mvn package -P skip-unit-tests,all-modules
-```
+
+This will generate the uber jar file in `blueflood-all/target`. Look for a file named `blueflood-all-${VERSION}-jar-with-dependencies.jar`.
 
 # Code Coverage Report
-The code coverage report will be generated at <code>blueflood-core/target/site/cobertura</code> as part of the <code>verify</code>
 
-Please note that the code coverage report will run tests second time with instrumented code by design. For details see here: http://maven.40175.n5.nabble.com/Cobertura-and-Surefire-td3338334.html
+The code coverage report will be generated at `blueflood-core/target/site/cobertura` as part of the `verify` phase.
+
+Please note that the code coverage report will run all the tests a second time with instrumented code. For details see here: http://maven.40175.n5.nabble.com/Cobertura-and-Surefire-td3338334.html
