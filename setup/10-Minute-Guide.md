@@ -48,19 +48,29 @@ Cassandra takes a little time to start the first time. Wait for the line with `S
 docker exec cass-bf cqlsh -f /load.cdl
 ```
 
-Then you can start Blueflood.
+Blueflood also requires Elasticsearch. In yet another terminal, switch to the `blueflood` directory, and start an Elasticsearch node.
 
+```bash
+docker run --name es-bf -p "9200:9200" -p "9300:9300" elasticsearch:1.7
 ```
-version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
-java -cp blueflood-all/target/blueflood-all-${version}-jar-with-dependencies.jar \
-    -Dblueflood.config=file:contrib/getting-started/blueflood.properties \
-    -Dlog4j.configuration=file:contrib/getting-started/log4j.properties \
-    com.rackspacecloud.blueflood.service.BluefloodServiceStarter
+
+Once you see the "started" log from Elasticsearch, initialize it with
+
+```bash
+blueflood-elasticsearch/src/main/resources/init-es.sh
+```
+
+You should see `{"acknowledged":true}` printed out several times.
+
+Now you can start Blueflood.
+
+```bash
+bin/blueflood-start.sh
 ```
 
 After a few moments, you should see `All blueflood services started`.
 
-Ctrl+C will stop Blueflood. Stop Cassandra with `docker stop cass-bf`. You can start the same container again later with `docker start cass-bf`. Delete it with `docker rm cass-bf`.
+Ctrl+C will stop Blueflood. Stop Cassandra and Elasticsearch with `docker stop cass-bf` and `docker stop es-bf`. You can start the same containers again later with `docker start <name>`. Delete them with `docker rm <name>`.
 
 ---
 
@@ -118,7 +128,7 @@ curl -i "http://localhost:20000/v2.0/100/views/example.metric.one?from=$before&t
 curl -i "http://localhost:20000/v2.0/100/views/example.metric.two?from=$before&to=$after&resolution=full"
 ```
 
-You should see some json returned with the values for the metrics you sent to the ingestion endpoint.  the curl for ```example.metric.one``` should retrn this, for example:
+You should see some json returned with the values for the metrics you sent to the ingestion endpoint.  the curl for `example.metric.one` should return this, for example:
 
 ```
 HTTP/1.1 200 OK
@@ -155,7 +165,7 @@ Content-Length: 321
 curl -X GET http://localhost:20000/v2.0/100/metrics/search?query=*
 ```
 
-This should return the list of all the metrics you ingested.  There should be two so far: ```example.metric.one``` and ```example.metric.two```:
+This should return the list of all the metrics you ingested.  There should be two so far:
 
 ```
 [{"metric":"example.metric.one"},{"metric":"example.metric.two"}]
@@ -186,4 +196,3 @@ values can be set in the given `blueflood.config` or as a Java
 system property on the command line:
 
     -DCONFIG_OPTION=NEW_VALUE
-
