@@ -18,13 +18,13 @@ The latest code will always be on Github.
     
 You can run the entire suite of tests using Maven:
 
-    mvn test integration-test
+    mvn verify
 
 ### Building
 
 Build an ['uber jar'](http://stackoverflow.com/questions/11947037/what-is-an-uber-jar) using maven:
 
-    mvn package -P all-modules
+    mvn package -P skip-unit-tests,skip-integration-tests
 
 The uber jar will be found in ${BLUEFLOOD_DIR}/blueflood-all/target/blueflood-all-${VERSION}-jar-with-dependencies.jar.
 This jar contains all the dependencies necessary to run Blueflood with a very simple classpath.
@@ -32,10 +32,10 @@ This jar contains all the dependencies necessary to run Blueflood with a very si
 ### Run Blueflood
 
 ```
-bin/blueflood-start.sh
+bin/blueflood-dev.sh
 ```
 
-This Blueflood instance uses the config values present in `demo/local/config/blueflood.conf` which is discussed below.
+This Blueflood instance uses the config values present in `contrib/getting-started/blueflood.properties` which is discussed below.
 
 ### Send some metrics!
 
@@ -43,9 +43,9 @@ Blueflood should now be available! Send some metrics! Check out the [[10-minute 
 
 ## Blueflood Configuration
 
-Some configuration options con be controlled via a blueflood.conf file.  
+Some configuration options con be controlled via a blueflood.properties file.  
 
-A sample <code>blueflood.conf</code> resides at [demo/local/config/blueflood.conf](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood.conf).  The file `bin/blueflood-start.sh` is set to read this blueflood.conf file by default.
+A sample `blueflood.properties` resides at [contrib/getting-started/blueflood.properties](https://github.com/rax-maas/blueflood/tree/master/contrib/getting-started/blueflood.properties). The file `bin/blueflood-dev.sh` is set to read this `blueflood.properties` file by default.
 
 You can get a good understanding of these settings by examining the defaults stored in the source
 
@@ -78,24 +78,22 @@ The most important settings (the ones you probably want to change from the defau
 *  __HTTP\_QUERY\_HOST__: Address where HTTP query will listen on.
 
 ## Logging Configuration
-A sample log4j properties file, <code>blueflood-log4j.properties</code> is located at: 
 
-  * [demo/local/config/blueflood-log4j.properties](https://github.com/rackerlabs/blueflood/blob/master/demo/local/config/blueflood-log4j.properties).
-
+`bin/blueflood-dev.sh` also uses a sample log4j properties file found at: [contrib/getting-started/log4j.properties](https://github.com/rax-maas/blueflood/tree/master/contrib/getting-started/log4j.properties).
 
 ## Setting up Blueflood on IntelliJ IDEA
 
 If you use IntelliJ, here are some useful tips for setting up your development environment:
 
  1. Run `mvn idea:idea` from the root of your project checkout to create IDEA project files
- 1. Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify in your blueflood.conf as:
+ 1. Create run configurations for each mode you want to run blueflood in, for example in order to run blueflood in only ingest mode with query and rollup off, specify in your blueflood.properties as:
     * `INGEST_MODE=true`
     * `ROLLUP_MODE=false`
     * `QUERY_MODE=false` 
-  1. Then supply blueflood.conf as a VM argument in the run configuration:
-    * `-Dblueflood.config=file://path/to/blueflood.conf`
+  1. Then supply `blueflood.config` as a system property in the run configuration:
+    * `-Dblueflood.config=file://path/to/blueflood.properties`
 
-Other configurations you might want to supply in VM arguments are 
+Other configurations you might want to supply as system properties are 
 
 * `-Dlog4j.configuration=file:\\path\to\blueflood-log4j.properties`
 * `-Dcom.sun.management.jmxremote.authenticate=false`
@@ -103,6 +101,6 @@ Other configurations you might want to supply in VM arguments are
 * `-Djava.rmi.server.hostname=localhost`
 * `-Dcom.sun.management.jmxremote.port=9180`
 
-For all the run configuration, supply the main class as:
+For any run configuration, supply the main class as:
 
   * `com.rackspacecloud.blueflood.service.BluefloodServiceStarter`
