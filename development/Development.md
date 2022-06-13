@@ -51,7 +51,7 @@ This will generate the uber jar file in `blueflood-all/target`. Look for a file 
 Maven supports debugging tests during a normal build by passing it a flag. To debug blueflood itself while running, just set the environment variable `DEBUG=true`, and run the startup script:
 
 ```bash
-DEBUG=true bin/blueflood-dev.sh
+DEBUG=true bin/blueflood-start.sh
 ```
 
 The JVM will wait for you to attach a debugger to port 5005 before starting up Blueflood.
