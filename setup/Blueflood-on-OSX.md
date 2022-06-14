@@ -1,3 +1,7 @@
+> **TODO**: Move the first part of this page to the [[10 Minute Guide]] as a quick way to get started. Move the installation instructions to [[Deployment Dependencies]], probably. That's where all the other installation instructions are, although a "Dev dependencies" page might be more appropriate.
+
+> **ARCHIVE**: These are old instructions. See [[Installing From Source]] instead.
+
 These instructions will get Blueflood set up as a demo with the latest Blueflood release.
 
 ## Get necessary files
