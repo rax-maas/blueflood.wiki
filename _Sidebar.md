@@ -1,6 +1,5 @@
 **Setup**
 - [[10-Minute Guide|10-Minute-Guide]]
-- [[Blueflood on OSX|Blueflood-on-OSX]]
 - [[Deployment Dependencies|Deployment-Dependencies]]
 - [[Installing for Development|Installing-From-Source]]
 - [[Setup Elasticsearch|Setup-ElasticSearch]]
