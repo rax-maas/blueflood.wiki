@@ -7,7 +7,7 @@ Make sure, you have `maven` installed. If you don't have *maven* installed, inst
 
 - Change directory to ~/blueflood
 - Build the dependency jar file
-	run `mvn clean package -P all-modules` (this will build the dependency jar file blueflood-all-2.1.0-SNAPSHOT-jar-with-dependencies.jar in the folder ~/blueflood/blueflood-all/target/)
+	run `mvn clean package` (this will build the dependency jar file blueflood-all-2.1.0-SNAPSHOT-jar-with-dependencies.jar in the folder ~/blueflood/blueflood-all/target/)
 
 NOTE: If you want to simply run the services, then run - "bin/blueflood-start.sh"
 
