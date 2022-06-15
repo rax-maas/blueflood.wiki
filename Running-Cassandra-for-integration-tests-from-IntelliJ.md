@@ -1,5 +1,10 @@
-Running Blueflood Integration Tests from IntelliJ
-=================================================
+> **NOTE:** This guide might have some useful applications, but in general,
+I think it's simple enough to use Docker containers for Cassandra and
+Elasticsearch for integrations tests. See the [[10 Minute Guide]] for
+appropriate Docker commands.
+
+# Running Blueflood Integration Tests from IntelliJ
+
 
 Blueflood integration tests need a running instance of cassandra in order to
 work. It is possible to use the maven ``verify`` lifecycle phase from IntelliJ,
@@ -24,11 +29,11 @@ bunch of work.
 The easiest solution is to just have IntelliJ spin up an instance of cassandra.
 
 
-Steps to run Cassandra
-----------------------
+## Steps to run Cassandra
 
-Prerequisites and Assumptions
-+++++++++++++++++++++++++++++
+
+### Prerequisites and Assumptions
+
 - Requires blueflood OSS repository to be past the commit
   d91b1178d8faa7ee5fd167b73421afb796bc5b8c. This commit has been merged into
   master, so if you create your feature branch off of the most recent copy of
@@ -39,8 +44,8 @@ Prerequisites and Assumptions
   have been rearranged.
 
 
-Setup Cassandra 1.1
-+++++++++++++++++++
+### Setup Cassandra 1.1
+
   - Expand 'Maven Projects' sidebar
   - Expand trees Blueflood->Plugins->cassandra
   - Right click on the ``cassandra:run`` maven goal and select the popup item
@@ -55,8 +60,8 @@ Setup Cassandra 1.1
   - Click the Apply and OK buttons to finish and save.
 
 
-Setup Cassandra 1.2
-+++++++++++++++++++
+### Setup Cassandra 1.2
+
   - Do the steps for Cassandra 1.1
   - Click on the Run menu and select "Edit Configurations"
   - Highlight the "Cassandra 1.1" configuration and then click on the copy icon
@@ -70,8 +75,8 @@ Setup Cassandra 1.2
   - Click the Apply and OK buttons to finish and save.
 
 
-Running Cassandra
-+++++++++++++++++
+### Running Cassandra
+
 To use select one of the cassandra profiles and click on the green arrow to run
 it. The db from the last run will be deleted, cassandra will start up and
 automaticaly load the schema. When you see the text "Cassandra started in 3s",
