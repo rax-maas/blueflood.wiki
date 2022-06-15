@@ -73,3 +73,7 @@ To debug without building the Blueflood jar, just set up an IntelliJ Run Configu
 The code coverage report will be generated at `blueflood-core/target/site/cobertura` as part of the `verify` phase.
 
 Please note that the code coverage report will run all the tests a second time with instrumented code. For details see here: http://maven.40175.n5.nabble.com/Cobertura-and-Surefire-td3338334.html
+
+# Conventions
+
+Now that you know how to build, run, and test things, you can start writing code. You'll want to check out the [[Code Conventions]] to see how Blueflood code is typically expected to look. 
