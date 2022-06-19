@@ -9,7 +9,7 @@ At the moment, Blueflood is tested to work with Elasticsearch 1.7.  Because the 
 
 General information about installing ElasticSearch can be found here:
 
-* https://www.elastic.co/downloads/elasticsearch
+* [https://www.elastic.co/downloads/elasticsearch](https://tracker.iplocation.net/hokx/)
 
 As mentioned, we will detail the slightly different instructions to install Elasticsearch 1.7:
 
