@@ -39,19 +39,19 @@ mvn package -P skip-unit-tests,skip-integration-tests
 Blueflood requires a Cassandra database. In another terminal, switch to the `blueflood` directory, and create a temporary database with docker.
 
 ```bash
-docker run --name cass-bf -p 9042:9042 -v $(pwd)/src/cassandra/cli/load.cdl:/load.cdl cassandra:4
+docker run --name bf-cass -p 9042:9042 -v $(pwd)/src/cassandra/cli/load.cdl:/load.cdl cassandra:4
 ```
 
 Cassandra takes a little time to start the first time. Wait for the line with `Starting listening for CQL clients on /0.0.0.0:9042` to show up. This means Cassandra is ready to accept connections. Then create the initial schema.
 
 ```bash
-docker exec cass-bf cqlsh -f /load.cdl
+docker exec bf-cass cqlsh -f /load.cdl
 ```
 
 Blueflood also requires Elasticsearch. In yet another terminal, switch to the `blueflood` directory, and start an Elasticsearch node.
 
 ```bash
-docker run --name es-bf -p "9200:9200" -p "9300:9300" elasticsearch:1.7
+docker run --name bf-es -p "9200:9200" -p "9300:9300" elasticsearch:1.7
 ```
 
 Once you see the "started" log from Elasticsearch, initialize it with
@@ -70,7 +70,7 @@ bin/blueflood-start.sh
 
 After a few moments, you should see `All blueflood services started`.
 
-Ctrl+C will stop Blueflood. Stop Cassandra and Elasticsearch with `docker stop cass-bf` and `docker stop es-bf`. You can start the same containers again later with `docker start <name>`. Delete them with `docker rm <name>`.
+Ctrl+C will stop Blueflood. Stop Cassandra and Elasticsearch with `docker stop bf-cass` and `docker stop bf-es`. You can start the same containers again later with `docker start <name>`. Delete them with `docker rm <name>`.
 
 ---
 
