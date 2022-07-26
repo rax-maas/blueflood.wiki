@@ -45,6 +45,16 @@ mvn package -P skip-unit-tests,skip-integration-tests
 
 This will generate the uber jar file in `blueflood-all/target`. Look for a file named `blueflood-all-${VERSION}-jar-with-dependencies.jar`.
 
+# Docker
+
+The `blueflood-all` module has a docker build configured that uses the [`contrib/docker` directory](contrib/docker) as its build context. After you've built the Blueflood package, you can build a Docker image with
+
+```bash
+mvn docker:build
+```
+
+This is the image that's pushed to https://hub.docker.com/r/rackerlabs/blueflood, but I don't know how to push new images there.
+
 # Running
 
 To run Blueflood after packaging it, there are instructions elsewhere, like in the [[10 Minute Guide]]. Just run the uber-jar with a good configuration.
