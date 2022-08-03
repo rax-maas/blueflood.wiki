@@ -95,7 +95,7 @@ vagrant up
 Now that you have Blueflood running, send it some metrics.
 
 ```bash
-now=$(date +%s%3N)
+now="$(date +%s)000"
 before=$((now-10000))
 after=$((now+10000))
 curl -i -H 'Content-Type: application/json' 'http://localhost:19000/v2.0/100/ingest' -d "
@@ -162,7 +162,7 @@ Content-Length: 321
 ### List your metrics
 
 ```
-curl -X GET http://localhost:20000/v2.0/100/metrics/search?query=*
+curl -X GET "http://localhost:20000/v2.0/100/metrics/search?query=*"
 ```
 
 This should return the list of all the metrics you ingested.  There should be two so far:
