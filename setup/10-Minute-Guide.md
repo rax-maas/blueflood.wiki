@@ -39,7 +39,8 @@ mvn package -P skip-unit-tests,skip-integration-tests
 Blueflood requires a Cassandra database. In another terminal, switch to the `blueflood` directory, and create a temporary database with docker.
 
 ```bash
-docker run --name bf-cass -p 9042:9042 -v $(pwd)/src/cassandra/cli/load.cdl:/load.cdl cassandra:4
+docker run --name bf-cass -p 9042:9042 -v $(pwd)/src/cassandra/cli/load.cdl:/load.cdl \
+    -e 'JVM_EXTRA_OPTS=-Dcassandra.skip_wait_for_gossip_to_settle=0' cassandra:4
 ```
 
 Cassandra takes a little time to start the first time. Wait for the line with `Starting listening for CQL clients on /0.0.0.0:9042` to show up. This means Cassandra is ready to accept connections. Then create the initial schema.
