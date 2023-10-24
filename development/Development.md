@@ -90,4 +90,4 @@ Now that you know how to build, run, and test things, you can start writing code
 
 # Monitoring - SPLUNK
 
-As part of the monitoring tool we use SPLUNK to track logs, a guide to how to send logs to SPLUNK are here (https://github.com/rax-maas/blueflood/wiki/How-to-make-server-LOGS-to-SPLUNK)
+As part of the monitoring tool we use SPLUNK to track logs, a guide to how to send logs to SPLUNK its here (How to make server LOGS to SPLUNK)
