@@ -87,3 +87,7 @@ Please note that the code coverage report will run all the tests a second time w
 # Conventions
 
 Now that you know how to build, run, and test things, you can start writing code. You'll want to check out the [[Code Conventions]] to see how Blueflood code is typically expected to look. 
+
+# Monitoring - SPLUNK
+
+As part of the monitoring tool we use SPLUNK to track logs, a guide to how to send logs to SPLUNK are here (https://github.com/rax-maas/blueflood/wiki/How-to-make-server-LOGS-to-SPLUNK)
