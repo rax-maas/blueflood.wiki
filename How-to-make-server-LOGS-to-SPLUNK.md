@@ -33,4 +33,6 @@ using "[SailPoint IdentityIQ](https://sailpoint.rackspace.corp/identityiq/access
 SPLUNK dashboard at https://sage.rackspace.com:8000/en-US/app/mmi/search
 
 You can use the following search commands:
-- `index=rax_it_mmi_sage`  (it will show you all logs for that index.)
+- `index=rax_it_mmi_sage`  (INTELLIGENCE)
+- `index=rax_metrics_bluefloodstaging`  (BLUEFLOOD STAGING)
+- `index=rax_metrics_bluefloodproduction`  (BLUEFLOOD STAGING)
